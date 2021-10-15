@@ -12,6 +12,12 @@ LP 中的预训练技术是一步一步如何发展到 Bert 模型的，从中�
 
 
 
+BERT 只使用了 Transformer 的 encoder 部分，其下游任务也主要是适用于自然语言理解（NLU），对于类似文本摘要、机器翻译、对话应答生成等自然语言生成（NLG）任务显然是不太合适的。 
+
+
+
+
+
 参考文献
 
 https://mp.weixin.qq.com/s/FHDpx2cYYh9GZsa5nChi4g

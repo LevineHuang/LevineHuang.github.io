@@ -1,4 +1,13 @@
-设置pandas参数
+Numpy参数设置
+
+```python
+# Make numpy values easier to read.
+np.set_printoptions(precision=3, suppress=True)
+```
+
+
+
+Pandas参数设置
 
 ```python
 import pandas as pd
@@ -33,3 +42,23 @@ loc, iloc，[]的区别
 
 
 https://blog.csdn.net/Xw_Classmate/article/details/51333646
+
+
+
+
+
+```python
+def convert_columns(df):
+    """Convert pandas data types for memory reduction."""
+  for col in df.columns:
+    col_type = df[col].dtype
+    col_items = df[col].count()
+    col_unique_itmes = df[col].nunique()
+    if (col_type == 'object') and (col_unique_itmes < col_items):
+            df[col] = df[col].astype('category')
+    if (col_type == 'int64'):
+            df[col] = df[col].astype('int32')
+    if (col_type == 'float64'):
+            df[col] = df[col].astype('float32')
+  return df
+```

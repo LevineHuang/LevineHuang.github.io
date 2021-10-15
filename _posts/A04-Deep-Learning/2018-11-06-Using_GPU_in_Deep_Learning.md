@@ -111,6 +111,24 @@ print(sess.run(sum))
 
  nvidia-smi： NVIDIA System Management Interface 
 
+实时查看资源使用状态
+
+```
+nvidia-smi -l 1
+```
+
+This will loop and call the view at every second.
+
+If you do not want to keep past traces of the looped call in the console history, you can also do:
+
+```
+watch -n0.1 nvidia-smi
+```
+
+Where 0.1 is the time interval, in seconds.
+
+
+
 **python接口方式**
 
 基于C语言的底层函数库，提供python封装的接口(http://pypi.python.org/pypi/nvidia-ml-py/)。

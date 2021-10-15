@@ -65,6 +65,44 @@ Commands:
 
 
 
+## MAC的Python PIP源设置成阿里云
+
+在终端进入目录：cd ~/
+
+mac用户家目录如果没有 .pip 文件夹，那么就要新建这个文件夹
+
+ mkdir .pip
+
+然后在.pip 文件夹内新建一个文件 
+
+ vi pip.conf，
+
+编辑 pip.conf 文件，写入阿里云
+
+[global]
+index-url = http://mirrors.aliyun.com/pypi/simple/
+
+[install]
+
+trusted-host=mirrors.aliyun.com
+
+
+
+源速度排序：
+
+阿里云 速度最快 http://mirrors.aliyun.com/pypi/simple/ 
+中国科技大学 https://pypi.mirrors.ustc.edu.cn/simple/
+豆瓣(douban) http://pypi.douban.com/simple/
+Python官方 https://pypi.python.org/simple/
+v2ex http://pypi.v2ex.com/simple/
+中国科学院 http://pypi.mirrors.opencas.cn/simple/
+
+清华大学 https://pypi.tuna.tsinghua.edu.cn/simple/
+
+
+
+
+
 #### 常见问题
 1. 官方的pypi不稳定，很慢甚至访问不了
 

@@ -1,3 +1,7 @@
+---
+typora-root-url: ../A04-Deep-Learning
+---
+
 # RNN应用总结
 
 ## 时间序列回归预测
@@ -77,7 +81,7 @@
 
 4. 预测。对于需要预测的sku，基于自编码模型得到其latent vector，输入步骤2中的多分类模型得到其label；根据label匹配对应的回归模型，进行预测。
 
-   ​
+   
 
 - http://timeseriesclassification.com
 - http://www.cs.ucr.edu/~eamonn/time_series_data/

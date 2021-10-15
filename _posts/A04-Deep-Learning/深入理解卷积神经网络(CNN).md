@@ -1,3 +1,7 @@
+---
+typora-root-url: ./imgs
+---
+
 # 卷积神经网络(CNN)
 
 ## CNN简介

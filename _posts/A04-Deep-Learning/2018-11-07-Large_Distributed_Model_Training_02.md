@@ -126,7 +126,49 @@ Client用来build一个TensorFlow Graph，并构建一个tensorflow::Session用�
 
 每个Task对应一个TensorFlow Server，对应一个单独的进程。一个Task属于某个Job，通过一个index来标记它在对应Job的tasks中的位置。每个TensorFlow均实现了Master service和Worker service。Master service用来与集群内的worker services进行grpc交互。Worker service则是用local device来计算subgraph。
 
-##### TensorFlow集群定义
+
+
+#### 容错性（Fault tolerance）
+
+##### 定期保存checkpoint
+
+使用`saver`来不断把参数检查点存储到磁盘上。
+
+![img](/assets/imgs/A04/TF_save_checkpoints.PNG)
+
+1. `Saver`的`sharded`参数设置为`True`, 也就是设置分片数据。如上图所示，我们这个例子中有3个PS任务，所以分片为3份来并行写入。
+2. 如果你使用的是图间复制，你可以选择一个或多个worker任务来回应写入要求。一般来说我们用woker task0来执行一些额为的任务，因为worker是从0开始计数，所以总有worker0存在。这个任务我们称为`chief task`， 主要负责一些重要的维护任务，比如写入检查点，初始化参数，以及在tensor board中记录一些总结。
+3. `Saver`现在支持分布式文件系统，比如Google ML, 或者如果你跑在一个Hadoop集群上，你可以写入一个HDFS。
+
+##### 容错恢复
+
+**`非Chief`的worker task失败**
+
+因为非 Chief worker task实际上是无状态的，恢复的时候，它会重新与它的PS task中建立连接，并且重新开始之前崩溃过的进程。
+
+![img](/assets/imgs/A04/non-chief_worker_failure.PNG)
+
+**`PS task`失败**
+
+因为PS task是有状态的，所有的worker task需要依赖PS task来发送它们的梯度并且取得新的参数值。`chief worker task`负责监测这种错误，如果发生了这种错误，`chief worker task`就打断整个训练，并从上一个检查点恢复所有的PS tasks。
+
+![img](/assets/imgs/A04/ps_task_failure.PNG)
+
+**`chief worker task`失败**
+
+因为 chief worker task 负责其他所有的任务，需要确保它失败时能够让集群里所有的任务都回到一个很好的状态。如果发生了这种错误，打断训练，并在当它恢复了时候从上一个好的检查点恢复。
+
+![img](/assets/imgs/A04/chief_work_task_failure.PNG)
+
+> 可以使用一个配置比如Hadoop ZooKeeper 或Etcd来选举`chief worker task`而不是简单地定义为task0。
+
+
+
+#### ps-worker模式
+
+##### 原始方式
+
+TensorFlow集群定义
 
 ```python
 import tensorflow as tf
@@ -231,36 +273,106 @@ if __name__ == "__main__":
     tf.app.run()
 ```
 
-#### 容错性（Fault tolerance）
 
-##### 定期保存checkpoint
 
-使用`saver`来不断把参数检查点存储到磁盘上。
+##### 基于Arena
 
-![img](/assets/imgs/A04/TF_save_checkpoints.PNG)
+tf.train.ClusterSpec等不需要自己指定节点，平台在运行环境配置好相关变量。
 
-1. `Saver`的`sharded`参数设置为`True`, 也就是设置分片数据。如上图所示，我们这个例子中有3个PS任务，所以分片为3份来并行写入。
-2. 如果你使用的是图间复制，你可以选择一个或多个worker任务来回应写入要求。一般来说我们用woker task0来执行一些额为的任务，因为worker是从0开始计数，所以总有worker0存在。这个任务我们称为`chief task`， 主要负责一些重要的维护任务，比如写入检查点，初始化参数，以及在tensor board中记录一些总结。
-3. `Saver`现在支持分布式文件系统，比如Google ML, 或者如果你跑在一个Hadoop集群上，你可以写入一个HDFS。
+```
+#集群配置
+tf_config_json = os.environ.get("TF_CONFIG", "{}")
+tf_config = json.loads(tf_config_json)
+cluster_spec = tf_config.get("cluster", {})
+cluster_spec_object = tf.train.ClusterSpec(cluster_spec)
+#节点配置
+task = tf_config.get("task", {})
+job_name = task["type"]
+task_id = task["index"]
+#启动server
+server =tf.train.Server(cluster_spec_object, job_name=job_name, task_index=task_id)
+```
 
-##### 容错恢复
+提交任务
 
-**`非Chief`的worker task失败**
+```shell
+arena submit tf \
+       --name=test-tf-imagenet-ps-worker \
+       --image=/path/to/tensorflow:1.9.0-gpu \
+       --syncMode=local \
+       --syncSource=tensorflow-sample-code.zip \
+       --ps=1\
+       --psImage=/path/to/tensorflow:1.9.0\
+       --workers=3\
+       --pythonEnv=/usr/local/anaconda3/bin \
+       --gpus=1\
+       --tensorboard \
+       --logdir=/path/to/logs \
+       "python -u tensorflow-sample-code/tfjob/docker/ImageNet/tf_cnn_benchmarks.py --local_parameter_device=cpu --model=resnet50 --variable_update=parameter_server --data_name=imagenet --device=gpu --num_gpus=1 --data_format=NHWC --num_batches=20 --train_dir=hdfs://ns1/user/path/to/train_dir --eval_dir=hdfs://ns1/user/path/to/eval_dir --display_every=1 --summary_verbosity=3 --save_summaries_steps=1;"
+```
 
-因为非 Chief worker task实际上是无状态的，恢复的时候，它会重新与它的PS task中建立连接，并且重新开始之前崩溃过的进程。
+#### all-reduce模式
 
-![img](/assets/imgs/A04/non-chief_worker_failure.PNG)
+##### 基于Arena
 
-**`PS task`失败**
+```sh
+arena submit tf \
+  --name=test-tf-imagenet-all-reduce \
+  --image=/path/to/horovod:0.13.10-tf1.9.0-torch0.4.0-py3.5 \
+  --syncMode=hdfs \
+  --syncSource=hdfs://ns7/user/mart_bag/.arena/code/benchmarks-cnn_tf_v1.9_compatible.zip \
+  --workers=2 \
+  --gpus=1 \
+  --tensorboard \
+  --logdir=/path/to/logs \
+  "python -u benchmarks-cnn_tf_v1.9_compatible/scripts/tf_cnn_benchmarks/tf_cnn_benchmarks.py --horovod_device=gpu --batch_size=8 --model=resnet50 --variable_update=horovod --data_name=imagenet --data_dir=hdfs://ns7/user/mart_bag/test_data/fake_tf_record_data --data_format=NHWC --num_batches=1000 --train_dir=hdfs://ns1/user/path/to/train_dir --eval_dir=hdfs://ns1/user/path/to/eval_dir --num_gpus=1 --display_every=1 --summary_verbosity=3 --save_summaries_steps=50 --num_learning_rate_warmup_epochs=0 --init_learning_rate=0.02 --learning_rate_decay_factor=0.2 --num_epochs_per_decay=10 --minimum_learning_rate=0.00001 --print_training_accuracy=true;"
+```
 
-因为PS task是有状态的，所有的worker task需要依赖PS task来发送它们的梯度并且取得新的参数值。`chief worker task`负责监测这种错误，如果发生了这种错误，`chief worker task`就打断整个训练，并从上一个检查点恢复所有的PS tasks。
 
-![img](/assets/imgs/A04/ps_task_failure.PNG)
 
-**`chief worker task`失败**
+### Pytorch分布式训练
 
-因为 chief worker task 负责其他所有的任务，需要确保它失败时能够让集群里所有的任务都回到一个很好的状态。如果发生了这种错误，打断训练，并在当它恢复了时候从上一个好的检查点恢复。
+分布式架构：[Ring-Allreduce](https://via.hypothes.is/https://pytorch.org/tutorials/intermediate/dist_tuto.html#our-own-ring-allreduce)
 
-![img](/assets/imgs/A04/chief_work_task_failure.PNG)
+https://zhuanlan.zhihu.com/p/76638962
 
-> 可以使用一个配置比如Hadoop ZooKeeper 或Etcd来选举`chief worker task`而不是简单地定义为task0。
+
+
+#### Arena
+
+![image-20200330221127059](/_posts/A04-Deep-Learning/assets/image-20200330221127059.png)
+
+
+
+![image-20200330221225748](/_posts/A04-Deep-Learning/assets/image-20200330221225748.png)
+
+
+
+![image-20200330221308905](/_posts/A04-Deep-Learning/assets/image-20200330221308905.png)
+
+
+
+
+
+CPU/GPU集群
+
+- 基于Arena提交TF-Job，以ps-worker或ring all reduce方式进行分布式模型训练
+
+- 基于Arena提交Pytorch-Job，以ring all reduce方式进行分布式模型训练
+
+训练过程状态监控：Tensorboard、运行日志
+
+训练数据来源：Ceph、HDFS
+
+基础镜像：基于TF、Pytorch框架进行分布式训练的基础镜像
+
+硬件资源配额管理：专属/公共资源池 任务排队机制
+
+
+
+训练代码来源：个人云盘（Ceph）或HDFS
+
+
+
+
+
