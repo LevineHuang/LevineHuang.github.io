@@ -1,5 +1,3 @@
-
-
 #### 20200602
 
 参会人员：王志、王兴鹏、张龙、 黄绿君
@@ -12,33 +10,22 @@
 
 1. 分布式训练（同步通信模式）流程打通后，KuAI团队、钼媒团队分别从平台性能、业务效果两个维度对分布式训练能力进行评测实验设计与评测，评测先从小范围几个点展开。
 
-
-
 1. 训练结果符合预期。用相同的一批数据测试单机版tf搭建的模型与之前用的其他框架测试的auc效果对比基本一致，auc 0.700 vs 0.698。
 
 2. 确认测试、对比方法，实验设计？
-
+   
    - 业界模型选取、公开数据集
    - 业务效果、性能
 
-   
-
    单机、分布式：
 
-   - 时间每个epoch
-   - 相同的epoch，达到的模型效果
-
-   
-
-   
-
+- 时间每个epoch
+- 相同的epoch，达到的模型效果
 2. 同步、异步？
-
-   先跑一个overfit，epoch
-
-   定制化IO设计，op、数据prefetch
-
    
+   先跑一个overfit，epoch
+   
+   定制化IO设计，op、数据prefetch
 
    业务结果效果、扩展效率
 
@@ -47,21 +34,13 @@
 - layer wise 部分层做梯度更新 梯度 / norm
 - local 梯度，积累到一定数量或 阈值 / norm
 
-
-
 infer
-
-
 
 下一步：
 
 - 实验方案设计
 
-
-
 模型工程团队-
-
-
 
 平台方 提供 增值 建议服务
 
@@ -71,10 +50,6 @@ infer
 
 任务运行状态、Pod运行日志查看、任务终止
 
-
-
-
-
 容错、回滚的单位：epoch、batch数 打点保存
 
 CI/CD
@@ -82,8 +57,6 @@ CI/CD
 模型训练：AB test、实验
 
 gAUC Qcure
-
-
 
 单机模式
 
@@ -97,40 +70,36 @@ gAUC Qcure
 ## 分布式AI计算需求
 
 1. 深度学习框架方面
-
+   
    如支持tensorflow、pytorch、caffee等主流深度学习框架的模型分布式训练和推理
 
 2. 并行方式方面
-
+   
    数据并行、模型并行、混合并行
-
+   
    因为模型并行各个部分存在一定的依赖，规模伸缩性差（意思是不能随意增加 GPU 的数量），在实际训练中用的不多。而数据并行，则各部分独立，规模伸缩性好，实际训练中更为常用，提速效果也更好。
 
 3. 分布式策略方面
-
+   
    分布式任务调度分发、消息通信。
-
+   
    tensorflow和pytorch自带的分布式后端，Horovod、Dask等
-
+   
    容错
 
 4. 性能方面
-
+   
    数据IO、节点之间消息通信效率
-
+   
    Horovod 随着规模增大，性能损失远小于 TensorFlow，基本是线性增加的。
 
 5. 资源方面
-
-   vGPU、异构
    
+   vGPU、异构
+
 6. 简单、易用，代码修改量小，易扩展
 
 7. 分布式训练任务编排、集群规模属性配置
-
-
-
-
 
 大规模分布式深度学习模型训练平台搭建及优化；
 
@@ -143,10 +112,6 @@ gAUC Qcure
 自动进行并行工作的最优决策，比如数据并行或者模型并行等等
 
 针对于大的或者小batch size，都有非常良好的可扩展性，而且能够选择最优的消息通讯算法来减少消息通讯的量
-
-
-
-
 
 ## 分布式训练加速技术
 
@@ -191,8 +156,6 @@ All-Reduce：它的作用是将规约出来的结果发送给所有的进程。
 
 ### 分布式训练策略
 
-
-
 ## 分布式训练开源工具
 
 ### Tensorflow
@@ -232,8 +195,6 @@ worker：一个job可以有0到N名workers。 每个worker进程都运行相同�
 PS：一个job可以有0到N个Parameter Server。 Parameter Server可以跨多台计算机扩展model。
 
 https://www.tensorflow.org/deploy/distributed
-
-
 
 ### Horovod
 
@@ -278,21 +239,15 @@ BytePS目前不支持纯的CPU训练。以下特性还没支持：
 
 Straggler-mitigation。
 
- 
-
 ### ray
 
 https://www.infoq.cn/article/distributed-framework-for-AI-applications-ray
 
 ### dask
 
-
-
 ### ElasticDL：弹性分布式深度学习系统
 
 蚂蚁金服2019年9月开源。
-
-
 
 ### Rapids
 
@@ -307,8 +262,6 @@ Amp: Automatic Mixed Precision
 英伟达维护的在Pytoch中进行流水线混合精度和分布式训练的工具。仅需修改3行代码，即可利用apex.amp进行混合精度训练。
 
 ### 混合精度
-
-
 
 ## AI平台分布式训练解决方案
 
@@ -346,13 +299,9 @@ https://help.aliyun.com/document_detail/52692.html
 
 https://docs.microsoft.com/zh-cn/azure/architecture/reference-architectures/ai/training-deep-learning
 
-
-
 ### 腾讯
 
 https://cloud.tencent.com/edu/learning/course-1578-11004
-
-
 
 ### Lambda平台分布式训练
 
@@ -366,19 +315,13 @@ https://cloud.tencent.com/edu/learning/course-1578-11004
 6. 预估时长 控制训练时间的原理，超过设置时长会怎么样？--目前该参数没有起作用
 7. 是否支持模型训练任务的定期启动、上游作业触发启动？ -- 暂不支持，需KuAI实现
 
-
-
 1. 流水线Pipeline模型CICD
-
-   
 
 ==方案做成PPT，作为讨论的基础==
 
 基于Arena进行分布式模型训练任务的提交和管理。
 
 底层资源、环境管理、任务调度和GPU调度分配
-
-
 
 ## 训练加速
 
@@ -389,12 +332,6 @@ https://cloud.tencent.com/edu/learning/course-1578-11004
 ### 梯度压缩
 
 rapids 英伟达官方加速包
-
-
-
-
-
-
 
 参考链接：
 

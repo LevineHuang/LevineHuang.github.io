@@ -27,8 +27,6 @@ leaderboard地址：https://visualcommonsense.com/leaderboard/
 
 从leaderboard上65个模型的评估指标来看，准确度从2018年11月的17.2%稳步提升到了2021年5月的71.4%，但离人类的评测准确率85.0%仍有较大差距。
 
-
-
 ![image-20210527093224678](assets/image-20210527093224678.png)
 
 #### VCR相关数据集
@@ -40,4 +38,3 @@ leaderboard地址：https://visualcommonsense.com/leaderboard/
 [BookCorpus](https://paperswithcode.com/dataset/bookcorpus)：https://paperswithcode.com/dataset/bookcorpus
 [TVQA](https://paperswithcode.com/dataset/tvqa)：https://paperswithcode.com/dataset/tvqa
 [TGIF-QA](https://paperswithcode.com/dataset/tgif-qa)：https://paperswithcode.com/dataset/tgif-qa
-

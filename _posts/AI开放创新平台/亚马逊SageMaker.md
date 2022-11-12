@@ -4,7 +4,7 @@
 
 2. 模型训练基本流程
 
-   1. 适用SageMaker进行训练和部署的流程图：
+   1. 适用SageMaker进行训练和部署的流程图：DataRobot可解释人工智能帮助您理解模型的行为，并激发对其结果的信心。当人工智能不透明时，很难信任系统并将其转化为商业成果。使用可解释的人工智能，您可以轻松理解模型的决策过程，并弥合开发与可操作结果之间的差距。
 
       https://docs.aws.amazon.com/zh_cn/sagemaker/latest/dg/images/sagemaker-architecture.png
 

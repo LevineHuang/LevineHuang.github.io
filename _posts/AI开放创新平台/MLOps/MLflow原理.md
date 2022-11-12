@@ -11,16 +11,12 @@
 
 因此提出一种机器学习全流程管理工具——MLflow。
 
-
-
 ### 2、MLflow功能组件：
 
 - [MLflow Tracking](https://mlflow.org/docs/latest/tracking.html): An API to log parameters, code, and results in machine learning experiments and compare them using an interactive UI.
 - [MLflow Projects](https://mlflow.org/docs/latest/projects.html): A code packaging format for reproducible runs using Conda and Docker, so you can share your ML code with others.
 - [MLflow Models](https://mlflow.org/docs/latest/models.html): A model packaging format and tools that let you easily deploy the same model (from any ML library) to batch and real-time scoring on platforms such as Docker, Apache Spark, Azure ML and AWS SageMaker.
 - [MLflow Model Registry](https://mlflow.org/docs/latest/model-registry.html): A centralized model store, set of APIs, and UI, to collaboratively manage the full lifecycle of MLflow Models.
-
-
 
 ### 3、MLflow Tracking
 
@@ -34,7 +30,7 @@ Mlflow  tracking组件是用来存储机器学习运行中的参数、代码版�
 
 运行结果可以被存储到本地文件，类sql兼容数据库，服务端。默认存储在'./mlruns'文件夹下，随后可以在UI界面内对比结果。
 
-#### 3、logging data to runs 
+#### 3、logging data to runs
 
 - Logging functions 
 - Launching  multiplie runs in one program
@@ -57,7 +53,7 @@ Mlflow  tracking组件是用来存储机器学习运行中的参数、代码版�
 - [Fastai (experimental)](https://www.mlflow.org/docs/latest/tracking.html#fastai-experimental)
 - [Pytorch (experimental)](https://www.mlflow.org/docs/latest/tracking.html#pytorch-experimental)
 
-#### 5、organizing runs in experiments 
+#### 5、organizing runs in experiments
 
 为实验创建名称，方便管理。
 
@@ -83,8 +79,6 @@ UI界面具备一下功能：
 #### 9、system tags
 
 标签命令
-
-
 
 ### 4、MLflow Projects
 
@@ -137,8 +131,6 @@ mlflow提供启动工程的两种方式：
 
 [Multistep Workflow Example project](https://github.com/mlflow/mlflow/tree/master/examples/multistep_workflow)
 
-
-
 ### 5、MLflow Models
 
 MLflow 的模型组件提供了一种将机器学习模型打包成多种格式的规范，这些格式规范被称为“flavor”。MLflow 提供了多种工具来部署不同 flavor 的模型。每个 MLflow 模型被保存成一个目录，目录中包含了任意模型文件和一个 MLmodel 描述符文件，文件中列出了相应的 flavor。
@@ -180,15 +172,13 @@ flavors:
 - run_id：与[MLflow Tracking](https://www.mlflow.org/docs/latest/tracking.html#tracking)的试验运行ID对应，以便向上溯源
 
 - [model signature](https://www.mlflow.org/docs/latest/models.html#model-signature) in JSON format，描述模型的输入、输出schema，支持column-based 或 tensor-based 两种形式，可通过infer_signature从数据集从自动推断或者人工显示定义。模型仓库中可查看。
-
+  
   根据模型的签名检查提供的输入，如果输入不兼容，则会引发异常。 在调用底层模型实现之前，强制校验。
-
+  
   - Name Ordering ：If there are any missing inputs, MLflow will raise an exception. Extra inputs that were not declared in the signature will be ignored. If the input schema in the signature defines input names, input matching is done by name and the inputs are reordered to match the signature. If the input schema does not have input names, matching is done by position
   - Input Type：perform safe type conversions if necessary. If the types cannot be made compatible, MLflow will raise an error.
 
 - input_example,可通过infer_signature从数据集从自动推断或者人工显示定义，以input_example.json保存在运行试验对应输出的模型文件中。
-
-
 
 ### 6、MLflow Model Registry
 
@@ -232,7 +222,7 @@ Dependencies are stored either directly with the model or referenced via conda e
 - Most `python_function` models are saved as part of other model flavors - for example, all mlflow built-in flavors include the `python_function` flavor in the exported models. 
 
 - the [`mlflow.pyfunc`](https://www.mlflow.org/docs/latest/python_api/mlflow.pyfunc.html#module-mlflow.pyfunc) module defines functions for creating `python_function` models explicitly. 
-
+  
   creating MLflow Models with the `python_function` flavor that contain user-specified code and *artifact* (file) dependencies. These artifact dependencies may include serialized models produced by any Python ML library.
 
 如何加载python_function模型？
@@ -241,8 +231,6 @@ Dependencies are stored either directly with the model or referenced via conda e
 - deploy models with automatic dependency management
 
 模型加载后，即可通过 [`predict`](https://www.mlflow.org/docs/latest/python_api/mlflow.pyfunc.html#mlflow.pyfunc.PyFuncModel.predict) 函数调用。
-
-
 
 **MLflow内置部署工具**
 
@@ -294,10 +282,7 @@ print(client.get_deployment("spamDetector"))
 client.update_deployment("spamDetector", "runs:/anotherRunId/myModel")
 # Delete our deployment
 client.delete_deployment("spamDetector")
-
 ```
-
-
 
 ### mlflow总结
 
@@ -317,13 +302,8 @@ client.delete_deployment("spamDetector")
 
 2.模型部署
 
-
-
 疑问：
 
 线上部署模型与模型状态的关系是什么?
 
 基于mlflow模型仓库进行模型管理。如何与KFServing结合，增强模型发布的灵活性和模型服务的高可用？
-
-
-

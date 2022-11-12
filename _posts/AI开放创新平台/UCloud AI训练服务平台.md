@@ -1,15 +1,15 @@
 ### 产品介绍
 
 1. 逻辑实现
-
+   
    1. UCloud AI Train分布式训练采用Parameter Server和Worker Server混部的方法，所有计算节点均由GPU物理云主机组成。PS 仅使用CPU进行计算，Worker Server则同时使用GPU和CPU进行计算，PS 和 Worker的比例为1:1
-
+   
    2. 训练结构
-
+      
       ![image-20200619153635034](assets/image-20200619153635034.png)
-
+   
    3. UAI Train平台支持Tensorflow和MXNet框架的分布式训练
-
+      
       1. Tensorflow分布式训练
          1. Tensorflow分布式训练简介
             1. 使用estimator接口![image-20200623155148115](assets/image-20200623155148115.png)
@@ -20,7 +20,7 @@
       2. MXNet分布式训练（同上：https://docs.ucloud.cn/uai-train/introduction/distributed-job/mxnet）
 
 2. 用户使用（针对平台训练）
-
+   
    1. 向UFile上传训练数据![image-20200623160914454](assets/image-20200623160914454.png)
    2. 下载UFile操作工具并使用工具上传训练数据![image-20200623161005383](assets/image-20200623161005383.png)
    3. 发起训练任务![image-20200623161047139](assets/image-20200623161047139.png)

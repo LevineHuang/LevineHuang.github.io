@@ -1,22 +1,16 @@
 Kubeflow 是一个技术栈，包括机器学习在Kubernetes 云平台上部署的各方面技术，如负责端到端编排的Pipelines、负责超参调优的Katib 等
 
-
-
 ### Kubeflow 是什么
 
 Kubeflow 从2017 年开始在Google 内部使用，用于将TensorFlow 机器学习框架快速地运行和部署到 Kubernetes 集群。Kubeflow 于2018 年初开源，只用了一年时间，就发展成了能够运行整个机器学习Pipelines的多架构、多云框架。
 
 Kubeflow 自开源以来，在2019 年已经有数十家公司做出了贡献，包括Google、IBM、才云、阿里巴巴、Red Hat（已经是IBM 的一家子公司）、Intel、华为、思科等，Google 是发起者，也是贡献最多的公司，其次是IBM。目前已经有数百名贡献者，其中比较活跃的贡献者有一百多人，也有很多Kubeflow 的应用实例。
 
-
-
 **Kubeflow定义**
 
 Kubeflow 是 Kubernetes 的机器学习工具包，是一个为Kubernetes 构建的简单、可组合、便携式、可扩展的机器学习技术栈，作用是方便机器学习的工作流部署。
 
 Kubeflow 的作用是支持机器学习框架在Kubernetes 云平台上运行，它通过提供对应的Operator、基于Kubernetes 的Pod/Headless Service 等基础资源为机器学习框架提供与之相配的更高层次的、自定义的资源。
-
-
 
 在真实的生产环境中，模型训练只是机器学习流程中一个很小的模块，而大部分工作是模型训练之外的工作，如平台的搭建和配置、数据收集、数据检查、数据转换、模型分析、监控、日志收集和分析、服务发布和更新、迁移训练等
 
@@ -25,8 +19,6 @@ Kubeflow 的作用是支持机器学习框架在Kubernetes 云平台上运行，
 机器学习的组成模块
 
 ![image-20210622094658555](assets/image-20210622094658555.png)
-
-
 
 ### Kubeflow 的发展路线图
 
@@ -44,7 +36,7 @@ TFOperator为TensorFlow 提供了Job 维度的生命周期管理能力，以满�
 
 **Kubeflow Pipelines**
 
-将机器学习中的应用代码按照流水线的方式编排，形成可重复的工作流，并且提供平台相关的工作，如编排、部署、管理这些端到端的机器学习工作流。KubeflowPipelines 可以有效地连接机器学习的各个步骤（如数据采集、数据检查、数据预处理、模型分析、模型检验、服务发布等），并且保存上一步的结果供后续步骤使用，也可以用于对比不同的机器学习效果。	
+将机器学习中的应用代码按照流水线的方式编排，形成可重复的工作流，并且提供平台相关的工作，如编排、部署、管理这些端到端的机器学习工作流。KubeflowPipelines 可以有效地连接机器学习的各个步骤（如数据采集、数据检查、数据预处理、模型分析、模型检验、服务发布等），并且保存上一步的结果供后续步骤使用，也可以用于对比不同的机器学习效果。    
 
 **Metadata**
 
@@ -80,8 +72,6 @@ Kubeflow Manifests 是Kubeflow 组件的配置仓库，Kfctl 会使用Kubeflow M
 
 Kubebench 可以在大规模的工作负载和各个机器学习框架、不同的硬件平台上进行基准测试，或者在相同的维度下，对比各个机器学习框架或不同的硬件平台的运行结果。
 
-
-
 ### Kubeflow 的部署与应用
 
 #### Kubeflow 的安装与部署
@@ -108,8 +98,6 @@ KubeflowJupyter Notebook Hub 支持多个用户同时使用Jupyter Notebook。
 
 实际应用案例：https://weread.qq.com/web/reader/40332ce071f94aa94031441k636320102206364d3f0ffdc
 
-
-
 ### Kubeflow Pipelines 流水线式机器学习
 
 #### Kubeflow Pipelines 是什么
@@ -125,8 +113,6 @@ Pipelines实质上是基于Argo 的CRD Workflow，用于对上述机器学习工
 **Pipelines 的每个步骤中都包括一个Docker镜像、输入参数的定义、输出参数的定义等**。Pipelines 的一个重要目标是使各个模块可以重复使用，并且尝试构建一些泛化的模块。例如，构建服务发布模块，只要数据科学家和机器学习工程师提供训练好的模型的地址，就可以通过Pipelines 模块化的镜像快速地发布服务。
 
 Kubeflow Pipelines 分为前台和后台，**用户通过kfp SDK 定义自己的机器学习工作流程**==（有一定的学习成本）==，然后通过API 或用户界面上传并共享。kfp SDK 定义的Python 文件在转换后是一个Workflow（Argo 的CRD），前台可以创建一个实验来运行该Kubeflow Pipelines。
-
-
 
 #### Kubeflow Pipelines 的基本概念
 
@@ -174,27 +160,17 @@ run 可以被重复执行。重复执行的配置包括指定Kubeflow Pipelines 
 
 · Cron：指定的Cron 可以调度运行，与Linux 系统的Cron 概念类似。
 
-
-
 #### Kubeflow Pipelines 的架构
 
 ![image-20210624160922805](assets/image-20210624160922805.png)
-
-
 
 #### Pipelines SDK
 
 Pipelines SDK 是Kubeflow Pipelines 的主要组成部分，用于完成Pipelines 的创建、管理和监控等。
 
-
-
 ### Kubeflow Operator 自定义资源
 
 #### Kubernetes CRD
-
-
-
-
 
 ### KFServing
 
@@ -203,7 +179,7 @@ Pipelines SDK 是Kubeflow Pipelines 的主要组成部分，用于完成Pipeline
 - 不同的机器学习框架训练出来的模型格式不同，不能用其他机器学习框架发布服务，如不能用TF Serving 发布PyTorch 模型的服务。在不同的平台上，用户需要使用不同的服务发布模块，有的机器学习框架甚至没有服务发布模块
 
 - 机器学习框架自带的服务发布模块不能提供升级、回退、灰度发布、金丝雀发布、AB 测试等功能，很难在实际生产环境中使用。
-
+  
   例如，发布一个新的服务，按照百分比让业务逐渐运行到新的模型上，如果没有问题，则替代旧的服务；如果有问题，则及时回退
 
 专门用于机器学习服务发布的系统还有很多，如Seldon，但KFServing 的特别之处在于KFServing 是基于Kubernetes CRD（自定义资源）运行的，可以为大部分机器学习框架（如TensorFlow、XGBoost、PyTorch 等）提供高性能的模型服务。
@@ -281,8 +257,6 @@ Knative Serving 的核心功能是使应用运行起来，从而提供服务。K
 Serverless 的一个重要特点是它会Scale to Zero，也就是在没有流量访问应用时，它会自动删除所有相关的Pod，这里可以设置Pod 数量的最小值。例如，设置Pod 数量的最小值为1，那么即使长时间没有流量访问，也不会删除所有Pod，会至少保留一个Pod。如果在默认配置下，将所有Pod 删除，此时有业务需求了，谁来负责处理呢？这里就由Activator发挥作用了。当某个Revision 中的Pod 缩容到0 时，Route 的流量会指向Activator。
 
 Activator 在接收请求之后会自动启动Pod，然后将流量转发过去。Route 对象对应Istio 的DestinationRoute 和VirtualService，可以**决定访问应用的流量的路由分配情况。**
-
-
 
 ### KFServing 的架构分析
 
@@ -365,12 +339,12 @@ spec:
 **KFServing 支持两种Endpoint，分别是Default Endpoint 和Canary Endpoint，允许用户根据百分比控制路由。**在一般情况下，用户只需定义Canary Endpoint 的业务路由比例，剩余的业务会被分配到Default Endpoint 中。Canary Endpoint 是可选的，如果没有配置Canary Endpoint，则全部业务会被分配到Default Endpoint中，为蓝绿发布；如果配置了Canary Endpoint，则为金丝雀发布。这里涉及服务发布的两个重要的方式，分别为蓝绿发布和金丝雀发布。
 
 - 蓝绿发布是最常见的一种零宕机的服务发布方式，目的是减少在服务发布过程中服务停止的时间。蓝绿发布的原理很简单，就是通过冗余解决问题。在通常情况下，生产环境需要两组配置，一组是Active 的生产环境配置（绿配置），一组是Inactive 的生产环境配置（蓝绿配置）。
-
+  
   在用户访问时，只会让用户访问Active 的服务器集群。如果在绿配置中运行当前生产环境中的应用，则发布旧版本应用（Version1）；如果在蓝绿配置中运行当前生产环境中的应用，则发布新版本应用（Version2），并且进行测试，如果测试没问题，就可以将负载均衡器、反向代理、路由存储于蓝绿配置中了。==运维人员手动切换？==随后需要监测新版本应用，即监测Version2 是否有故障和异常，如果运行良好，就可以删除Version1 中使用的资源了；如果运行出现了问题，可以通过负载均衡器快速回滚到绿配置中。==是自动回滚吗？==
 
 - 金丝雀（Canary）发布，又称为灰度发布，该服务发布方式是一种平滑过渡的服务发布方式，是增量发布的一种。金丝雀发布是指在原有版本可用的情况下部署一个新版本应用作为“金丝雀”，用于测试新版本的性能和表现，从而在保障整体系统稳定的情况下，尽早发现、解决问题。
 
-### Kubeflow Fairing 
+### Kubeflow Fairing
 
 Kubeflow Fairing 是一个Python 库，旨在使数据科学家和机器学习工程师能够非常容易地将机器学习的代码构建为Docker 镜像，然后将其快速地部署到Kubernetes 集群中进行模型训练，最后根据模型发布服务。
 
@@ -387,8 +361,6 @@ Kubeflow Fairing 的功能大致如下。
 ==既然已经有了机器学习模型训练的代码，何不直接运行，而是先打包成Docker 镜像，然后在Docker 容器中运行呢？==
 
 这是因为绝大多数机器学习模型都需要很强大的硬件作支撑，在本地往往没有合适的GPU 或TPU 资源。如果部署到云端，借助强大的资源，机器学习的训练时间会大大减少；而且打包成Docker 镜像，通过修改参数或源数据可以再次快速地部署Job，方便数据科学家和机器学习工程师测试模型的性能和准确性等。Kubeflow Fairing 只需知道远端或后台的Kubernetes 集群的配置文件，就可以将机器学习模型一键式部署到Kubernetes 集群中进行训练，并且发布服务。使用Jupyter Notebook 或CLI 即可完成整个机器学习流程，无须运维人员登录远端或后台的Kubernetes 集群，很大程度上节省了数据科学家和机器学习工程师的时间和精力。
-
-
 
 #### Create the InferenceService with HTTP
 
@@ -441,14 +413,7 @@ kubectl apply -f canary.yaml
 kubectl get isvc flower-sample
 NAME            URL                                        READY   PREV   LATEST   PREVROLLEDOUTREVISION                   LATESTREADYREVISION                     AGE
 flower-sample   http://flower-sample.default.example.com   True    80     20       flower-sample-predictor-default-n9zs6   flower-sample-predictor-default-2kwtr   7m15s
-
 ```
-
-
-
-
-
-
 
 #### Kubeflow Fairing 的架构分析
 
@@ -460,41 +425,14 @@ Kubeflow Fairing 主要分为3 部分：预处理、构建和部署。
 
 布置Deployer 部分比较多样化，包括Job、TFJob、Serving、KFServing 等。
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Katib 可以负责超参调优
 
 KFServing 可以负责模型发布和模型解释
 
 tf-operator 项目负责在Kubernetes 云平台上进行分布式模型训练
 
-
-
-
-
 ### 疑问点
 
 K8S中的Job、Operator概念是什么？
 
 Argo是什么？解决什么问题的？
-
-
-
-
-
-
-
