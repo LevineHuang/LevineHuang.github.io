@@ -168,6 +168,15 @@ run 可以被重复执行。重复执行的配置包括指定Kubeflow Pipelines 
 
 Pipelines SDK 是Kubeflow Pipelines 的主要组成部分，用于完成Pipelines 的创建、管理和监控等。
 
+
+#### Pipeline开发
+
+1. 单个节点开发好后如何调试？需要配置节点运营依赖的镜像，而开发时可能在Notebook开发环境基础上安装了新的依赖包。
+2. Pipeline如何调试？
+
+
+2. 模型服务部署，与KServe结合
+
 ### Kubeflow Operator 自定义资源
 
 #### Kubernetes CRD

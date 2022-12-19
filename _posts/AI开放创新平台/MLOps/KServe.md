@@ -1,7 +1,7 @@
 云原生模型推理服务框架KServe
 
 ----
-
+KServe是由谷歌、IBM、彭博社、Nvidia和Seldon合作开发的，是Kubernetes的开源云原生模型服务器。
 
 高度可扩展、标准化的面向可信AI的运行在Kubernetes上的模型推理平台。
 
@@ -52,7 +52,7 @@ InferenceService 数据平面架构由一个静态组件图组成，这些组件
 
 **解释器**：解释器启用了一个可选的备用数据平面，除了预测之外还提供模型解释。用户可以定义自己的解释器容器，其中配置了相关的环境变量，如预测端点。对于常见的场景，KServe 提供了像 Alibi 这样的开箱即用的解释器。
 
-**换器（Transformer）**：转换器使用户能够在预测和解释工作流之前定义预处理和后处理步骤。和解释器一样，它也配置了相关的环境变量。对于常见的场景，KServe 提供了开箱即用的转换器，例如：Feast。
+**转    换器（Transformer）**：转换器使用户能够在预测和解释工作流之前定义预处理和后处理步骤。和解释器一样，它也配置了相关的环境变量。对于常见的场景，KServe 提供了开箱即用的转换器，例如：Feast。
 
 
 
@@ -249,7 +249,7 @@ KServe v2数据平面API已经进行了标准化，以进行推理，这对于�
 - openVINO-model-server：openVINO模型服务器
 
 
-#### KServe集成
+#### KServe与ModelMesh的集成
 
 请注意，KServe与ModelMesh的集成仍处于alpha阶段，在ModelMesh上部署时，仍有一些功能（如转换器和解释器）尚不能使用。
 ModelMesh Serving能够支持使用KServe的推理服务接口部署模型。
@@ -264,20 +264,365 @@ ModelMesh Serving能够支持使用KServe的推理服务接口部署模型。
 
 ### 推理服务解释器(InferenceService Explainer)的基本概念
 
-模型可解释性回答了一个问题：“为什么我的模型会对给定的实例做出这样的预测”。KServe与Alibi Explainer集成，后者实现了一种黑盒算法，通过为给定实例生成大量类似的实例并发送到模型服务器以生成解释。
-此外，KServe还集成了LF AI基金会孵化项目“AI Explainability 360（AIX360）”工具包，这是一个开源库，支持数据集和机器学习模型的可解释性。AI Explainability 360（AIX360） Python包包含一套全面的算法，涵盖不同维度的解释以及代理可解释性度量。除了原生算法，AIX360还提供LIME和Shap等算法。
+模型可解释性回答了一个问题：“为什么我的模型会对给定的实例做出这样的预测”。
+- KServe与Alibi Explain集成，后者实现了一种黑盒算法，通过为给定实例生成大量类似的实例并发送到模型服务器以生成解释。
+- KServe还集成了LF AI基金会孵化项目“AI Explainability 360（AIX360）”工具包，这是一个开源库，支持数据集和机器学习模型的可解释性。AI Explainability 360（AIX360） Python包包含一套全面的算法，涵盖不同维度的解释以及代理可解释性度量。除了原生算法，AIX360还提供LIME和Shap等算法。
+
+#### Alibi Explain
+
+Alibi Explain是一个开源Python库，旨在检查和解释机器学习模型。该库的重点是为分类和回归模型提供黑箱、白箱、局部和全局解释方法的高质量实现。
+
+Alibi Explain帮助用户回答以下问题：
+
+- 对于给定的预测，哪些特征是重要的或不重要的？
+- 每个特征对模型的预测有何贡献？
+- 预测结果的改变如何取决于特征输入？
+- 为了获得您选择的新预测，您需要最少地更改哪些特征集？
+
+![图 5](./assets/2022-12_Alibi-Explain.png)  
+
+Alibi提供了一组被称为explainer的算法或方法。每个explainer都提供了一些关于模型的见解。给定训练模型的可用见解集取决于许多因素。例如,如果模型是一个回归模型，那么询问某个regresser的预测结果如何变化是有意义的。然而，询问获得一个新的类别预测所需的最小变化是没有意义的。通常，给定一个模型，Alibi提供的解释者受到以下约束：
+
+- 模型处理的数据类型。每个explainer适用于以下一些或所有类型的数据：图像、表格或文本。
+- 模型执行的任务。Alibi为回归或分类模型提供解释。
+- 使用的模型类型。如神经网络模型和随机森林等。
+
+#### KServe与Alibi Explain的集成
+
+##### 图像数据Explainer
+
+1. 使用Alibi Explainer创建推理服务
+
+ymal文件示例:
+
+```js
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "cifar10"
+spec:
+  predictor:
+    tensorflow:
+      storageUri: "gs://seldon-models/tfserving/cifar10/resnet32"
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 5Gi   
+        limits:
+          memory: 10Gi
+  explainer:
+    alibi:
+      type: AnchorImages
+      storageUri: "gs://seldon-models/tfserving/cifar10/explainer-py36-0.5.2"
+      config:
+        batch_size: "40"
+        stop_on_first: "True"
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 5Gi 
+        limits:
+          memory: 10Gi
+```
+
+##### 表格数据Explainer
+
+1. 使用Alibi Explainer创建推理服务
+
+ymal文件示例:
+```js
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "income"
+spec:
+  predictor:
+    minReplicas: 1
+    sklearn:
+      storageUri: "gs://seldon-models/sklearn/income/model"
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 1Gi
+        limits:
+          cpu: 1
+          memory: 1Gi   
+  explainer:
+    minReplicas: 1
+    alibi:
+      type: AnchorTabular
+      storageUri: "gs://seldon-models/sklearn/income/explainer-py37-0.6.0"
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 1Gi
+        limits:
+          cpu: 1
+          memory: 4Gi
+
+```
 
 
+##### 文本数据Explainer
+
+1. 使用Alibi Explainer创建推理服务
+
+ymal文件示例:
+```js
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "moviesentiment"
+spec:
+  predictor:
+    minReplicas: 1
+    sklearn:
+      storageUri: "gs://seldon-models/sklearn/moviesentiment"
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 1Gi       
+        limits:
+          cpu: 1
+          memory: 1Gi         
+  explainer:
+    minReplicas: 1
+    alibi:
+      type: AnchorText
+      resources:
+        requests:
+          cpu: 0.1
+          memory: 6Gi
+        limits:
+          memory: 6Gi
+```
+
+
+#### AI Explainability 360（AIX360）
+
+LF人工智能基金会孵化项目AI Explaibility 360工具包是一个开源库，支持数据集和机器学习模型的可解释性。AI Explaibility 360 Python包包含一套全面的算法，涵盖不同维度的解释以及代理可解释性度量。没有一种解释方法是最有效的。该工具包旨在将实验室的算法研究转化为金融、人力资本管理、医疗保健和教育等领域的实际实践。2020年7月，IBM将AI Explaibility 360迁移至LF AI。
+
+主要特性：
+
+- **10多种最先进的解释算法**
+支持越来越多的可解释算法，包括： ProtoDash, Disentangled Inferred Prior VAE, Contrastive Explanations Method, Contrastive Explanations Method with Monotonic Attribute Functions, LIME, SHAP, Teaching AI to Explain its Decisions, Boolean Decision Rules via Column Generation (Light Edition), Generalized Linear Rule Models, and ProfWeight。
+
+- **可解释性指标**
+尽管最终决定解释质量的是消费者，但研究界已经提出了量化指标来代替解释性。提供的指标包括：Faithfulness和Monotonicity(单调性)。
+
+- **工业应用**
+提供了丰富的工业用例的教程和更深入、面向数据科学家的介绍。例如：信用卡审批、医疗支出、皮肤镜检查、健康和营养以及Proactive Retention等。
+
+
+#### KServe与AIX360的集成
+
+1. 使用AIX Explainer创建推理服务
+
+ymal文件示例:
+
+```js
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "aix-explainer"
+  namespace: default
+spec:
+  predictor:
+    containers:
+    - name: predictor
+      image: aipipeline/rf-predictor:0.4.1
+      command: ["python", "-m", "rfserver", "--model_name", "aix-explainer"]
+      imagePullPolicy: Always
+  explainer:
+    aix:
+      type: LimeImages
+      config:
+        num_samples: "100"
+        top_labels: "10"
+        min_weight: "0.01"
+
+```
 
 
 ## 模型监控
 
 支持有效载荷记录、异常值、对抗性和漂移检测，KServe集成了Alibi-detect、AI Fairness 360、Adversarial Robustness Toolbos（ART，对抗性鲁棒性工具箱）等，以帮助监控生产中的ML模型。
 
+### 与Alibi Detector的集成
 
-## 高级部署
+为了信任并可靠地执行模型预测，通过各种不同类型的检测器监控传入请求的分布至关重要。KServe将Alibi Detect与以下组件集成：
 
-KServe推理图支持四种类型的路由节点：Sequence, Switch, Ensemble, Splitter。
+- **漂移检测器**检查传入请求的分布何时偏离诸如训练数据集的参考分布。
+- **异常值检测器**标记不遵循训练分布的单个实例。
+
+通过将KServe中可用的有效载荷日志与KNative中的有效载荷异步处理联系起来，以检测异常值。架构图如下：
+
+![图 6](./assets/2022-12_alibi-detector.png)  
+
+#### 应用示例
+
+请参考：https://github.com/kserve/website/tree/main/docs/modelserving/detect
+
+
+### AIF Bias Detector
+
+AI Fairness 360是一个LF AI孵化项目，是一个可扩展的开源工具包，可以帮助用户在整个AI应用程序生命周期中检查、报告和减轻机器学习模型中的歧视和偏见。
+
+#### 应用示例
+
+请参考：https://github.com/kserve/website/tree/main/docs/modelserving/detect/aif/germancredit
+
+### ART Adversarial Detector
+
+ART提供了一些工具，使开发人员能够评估、防御和验证ML模型和应用程序以抵御对抗性威胁。除了提供设计对抗性攻击的能力外，它还提供了防御攻击的算法。
+
+#### 应用示例
+该示例使用KServe上的对抗性鲁棒性工具箱（ART），展示了对抗性修改的输入如何诱使模型错误预测，以突出模型对对抗性攻击的脆弱性。
+
+改使用MNIST数据集，找到对抗性示例，这些示例可能会使模型错误地预测分类，从而显示模型对对抗性攻击的脆弱性。
+
+请参考：https://github.com/kserve/website/tree/main/docs/modelserving/detect/art/mnist
+
+
+## KServe推理图(服务编排)
+
+### 提出动机
+ML推理系统越来越大，越来越复杂，它通常由多个模型组成以进行一个完整预测。常见的用例是图像分类和自然语言处理管道。例如：
+- 人脸识别流水线可能需要首先找到人脸区域，然后计算人脸的特征以匹配数据库；
+- NLP管道需要首先运行文档分类，然后基于先前的分类结果进行下游命名实体检测。
+
+KServe具有构建分布式推理图的独特优势：图路由器自动缩放、与独立推理服务的集成、用于链接多个模型的标准推理协议。KServe利用这些优势构建推理图，并使用户能够以声明性和可扩展的方式将复杂的ML推理管道部署到生产环境中。
+
+### 相关概念
+
+![图 7](./assets/2022-12_inference-graph.png)  
+
+- **InferenceGraph(推理图)**
+  它由路由Node(节点)列表组成，每个节点由一组路由Step(步骤)组成。每个步骤都可以路由到一个InferenceService(推理服务)或在图上定义的另一个节点，这使得推理图高度可组合。图形路由器部署在HTTP端点之后，可以根据请求量动态缩放。推理图支持四种不同类型的路由节点：Sequence, Switch, Ensemble, Splitter。
+
+- **Sequence Node(序列节点)**
+  它允许用户定义多个步骤，其中推理服务或节点作为序列中的路由目标。步骤按顺序执行，上一步骤的请求/响应可以根据配置作为输入传递到下一步骤。
+
+- **Switch Node(交换机节点)** 
+它允许用户定义路由条件，并选择要执行的步骤。如果该步骤与条件匹配，则一旦找到与条件匹配的第一个步骤，就会返回响应。如果没有匹配的条件，图形将返回原始请求。
+
+- **Ensemble Node(集成节点)**
+模型集成需要分别对每个模型进行评分，然后将结果组合成单个预测响应。可以使用不同的组合方法来生成最终结果。例如，多个分类树通常使用“多数投票”方法进行组合。多元回归树通常使用各种平均技术进行组合。
+
+- **Splitter Node(拆分器节点)**
+它允许用户使用加权分布将流量拆分到多个目标。
+
+
+### 应用示例
+
+#### 使用InferenceGraph部署一个图像分类服务管道
+
+本示例演示如何使用InferenceGraph部署具有多个阶段的图像处理推理管道。该示例将两个模型链接起来，第一个模型是对图像是狗还是猫进行分类，如果是狗，则第二个模型进行犬种分类。
+
+在InferenceGraph请求流中，使用base64格式对图像进行编码。首先将其发送到dog-cat-classifier模型中，如果模型预测是狗，则将dog-cat-classifier 推理服务的图像输入转发到下一阶段的模型，对狗的品种进行分类。
+
+1. 分别训练dog-cat classification 和 dog breed classification模型
+
+2. 将训练好的模型分别打包，并将对应的配置文件上传内置模型存储仓库
+
+```sh
+torch-model-archiver -f --model-name cat_dog_classification --version 1.0 \
+--model-file cat_dog_classification_arch.py \
+--serialized-file cat_dog_classification.pth \
+--handler cat_dog_classification_handler.py \
+--extra-files index_to_name.json --export-path model_store
+
+torch-model-archiver -f --model-name dog_breed_classification --version 1.0 \
+--model-file dog_breed_classification_arch.py \
+--serialized-file dog_breed_classification.pth \
+--handler dog_breed_classification_handler.py \
+--extra-files index_to_name.json --export-path model_store
+```
+
+3. 将模型部署至KServe
+   
+```sh
+kubectl apply -f - <<EOF
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "cat-dog-classifier"
+spec:
+  predictor:
+    pytorch:
+      resources:
+        requests:
+          cpu: 100m
+      storageUri: gs://kfserving-examples/models/torchserve/cat_dog_classification
+---
+apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "dog-breed-classifier"
+spec:
+  predictor:
+    pytorch:
+      resources:
+        requests:
+          cpu: 100m
+      storageUri: gs://kfserving-examples/models/torchserve/dog_breed_classification
+EOF
+
+```
+
+4. 当上一步的推理服务处于就绪状态后，进行推理图的部署，将两个模型服务链接起来以完成最终推理结果的输出
+   
+```sh
+kubectl apply -f - <<EOF
+apiVersion: "serving.kserve.io/v1alpha1"
+kind: "InferenceGraph"
+metadata:
+  name: "dog-breed-pipeline"
+spec:
+  nodes:
+    root:
+      routerType: Sequence
+      steps:
+      - serviceName: cat-dog-classifier
+        name: cat_dog_classifier # step name
+      - serviceName: dog-breed-classifier
+        name: dog_breed_classifier
+        data: $request
+        condition: "[@this].#(predictions.0==\"dog\")"
+EOF
+
+```
+
+推理图定义了两个步骤，每个步骤都指向面部署的单个模型推理服务。这些步骤是按顺序执行的：它首先将图像作为请求发送到cat-dog-classifier模型，然后如果它被分类为第一个模型中的狗，则将其发送到dog-breed-classifier。
+
+请注意，在数据字段中指定了\$request，以指示您要转发上一步的请求并将其作为输入发送到下一步。
+条件是在第二步中指定的，因此只有当响应数据与定义的条件匹配时，才会将请求发送到当前步骤。当条件不匹配时，图形短路并返回上一步的响应。
+
+有关如何写条件表达式，请参阅[gjson语法](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)，目前KServe仅支持REST协议。
+
+
+5. 推理图测试
+
+在测试推理图之前，首先检查图是否处于就绪状态，然后获取发送请求的路由器url。
+```sh
+kubectl get ig  dog-breed-pipeline
+NAME                 URL                                             READY   AGE
+dog-breed-pipeline   http://dog-breed-pipeline.default.example.com   True    17h
+```
+
+然后发送猫、狗图像数据测试推理图
+```sh
+SERVICE_HOSTNAME=$(kubectl get inferencegraph dog-breed-pipeline -o jsonpath='{.status.url}' | cut -d "/" -f 3)
+curl -v -H "Host: ${SERVICE_HOSTNAME}" http://${INGRESS_HOST}:${INGRESS_PORT} -d @./cat.json
+{"predictions": ["It's a cat!"]}
+
+curl -v -H "Host: ${SERVICE_HOSTNAME}" http://${INGRESS_HOST}:${INGRESS_PORT} -d @./dog.json
+{"predictions": [{"Kuvasz": 0.9854059219360352, "American_water_spaniel": 0.006928909569978714, "Glen_of_imaal_terrier": 0.004635687451809645, "Manchester_terrier": 0.0011041086399927735, "American_eskimo_dog": 0.0003261661622673273}]}
+```
+
+可以看到，如果第一个模型将图像分类为狗，则会将图像数据发送到第二个模型，并进一步分类狗的品种，如果图像分类为猫，则推理图路由器返回第一个模型的响应。
+
+
 
 
 
