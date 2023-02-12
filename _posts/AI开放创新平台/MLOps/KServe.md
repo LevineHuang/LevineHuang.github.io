@@ -1,9 +1,7 @@
 云原生模型推理服务框架KServe
 
 ----
-KServe是由谷歌、IBM、彭博社、Nvidia和Seldon合作开发的，是Kubernetes的开源云原生模型服务器。
-
-高度可扩展、标准化的面向可信AI的运行在Kubernetes上的模型推理平台。
+KServe是由谷歌、IBM、彭博社、Nvidia和Seldon合作开发的，是高度可扩展、标准化的面向可信AI的运行在Kubernetes上的模型推理平台。
 
 KServe支持Kubernetes上的无服务器（serverless）推理，并为TensorFlow、XGBoost、scikit learn、PyTorch和ONNX等通用机器学习（ML）框架提供高性能、高抽象接口，以满足生产中模型服务的部署和管理。
 

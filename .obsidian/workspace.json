@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "5185711cb5d5183b",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b268a94dfa6ba48",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "57d138a57ab43e5b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "_posts/未命名.md",
+                "mode": "source",
+                "backlinks": true,
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "75408e6a9c31571c",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.1.9"
+              }
+            }
+          },
+          {
+            "id": "9e13d6643fc06561",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          },
+          {
+            "id": "33c6cffa8765656f",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          },
+          {
+            "id": "4d5c8452df1d8afc",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          },
+          {
+            "id": "9e7631ef35a788b9",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          },
+          {
+            "id": "36eaf3ca34e312ca",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          },
+          {
+            "id": "d0a9569db614fa52",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "dfc0b7996bc2b108",
+    "type": "split",
+    "children": [
+      {
+        "id": "2c2355f8f6d20326",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "84386831634380c3",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "141fccf3d95b216b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "ff7179c43f99800b",
+            "type": "leaf",
+            "state": {
+              "type": "starred",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "fa6a24cbf18c30c8",
+    "type": "split",
+    "children": [
+      {
+        "id": "baad5fc2c937aa81",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a1aed35b692a33f4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "ac40e88f853b2b34",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "5f0994d2463bb24c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "488d43d9f8c6d749",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false
+    }
+  },
+  "active": "9e7631ef35a788b9",
+  "lastOpenFiles": [
+    "2023-01-04.md",
+    "_posts/01-数智化/车企生产数字化.md",
+    "_posts/01-数智化/车企服务数字化.md",
+    "_posts/01-数智化/车企产品数字化.md",
+    "_posts/01-数智化/车企营销数字化.md",
+    "_posts/01-数智化/车企数字化转型.md",
+    "未命名.md",
+    "未命名 1.md",
+    "_posts/01-数智化/企业数智化发展需求新趋势.md",
+    "_posts/01-数智化/汽车工业发展史.md"
+  ]
+}
