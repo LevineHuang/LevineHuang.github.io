@@ -45,6 +45,13 @@ Model-centric AI VS. Data-centric AI
 
 https://www.aminer.cn/pub/64e6d5bd3fda6d7f0652c7f8/instructiongpt-a-instruction-paradigm-for-fine-tuning-minigpt
 
+**提高指令数据集的质量**
+Polite Flamingo 和 LIMA 
+
+
+**过滤低质量数据**
+使用奖励模型、计算指令长度和 ChatGPT 进行评分来过滤低质量数据
+
 ### 对齐训练数据
 
 ### 推理数据
