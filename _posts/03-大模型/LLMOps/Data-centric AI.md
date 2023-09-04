@@ -30,5 +30,22 @@ Model-centric AI VS. Data-centric AI
 
 
 
+## 数据质量
 
+- 预训练数据
+- 指令微调数据
+- 对齐训练啥数据
+- 推理数据
+
+
+
+### 预训练数据
+
+### 指令微调数据
+
+https://www.aminer.cn/pub/64e6d5bd3fda6d7f0652c7f8/instructiongpt-a-instruction-paradigm-for-fine-tuning-minigpt
+
+### 对齐训练数据
+
+### 推理数据
 
