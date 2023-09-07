@@ -96,11 +96,12 @@ https://docs.honeyhive.ai/introduction
 
 
 ### 百度千帆大模型平台
-
+![](images/baidu-qianfan.png)
 
 参考资料：
 
 1. [千帆大模型2.0发布](https://mp.weixin.qq.com/s/ZN9DNGcUP8_Wa-OO1fr6nQ)
+2. https://cloud.baidu.com/product/wenxinworkshop
 
 ### 白海
 
@@ -132,6 +133,29 @@ https://www.zhihu.com/column/c_1465275278654500864
 
 
 ### 火山引擎
+
+#### 产品全景图
+火山方舟是面向开发者的企业级大模型服务平台，提供模型训练、推理、评测、精调等全方位功能与服务，并重点支撑大模型生态。
+![](images/fangzhou2.png)
+
+#### 开放的大模型生态
+火山方舟通过稳定可靠的安全互信方案，保障模型提供方的模型安全与模型使用者的信息安全，加速大模型能力渗透到千行百业，助力模型提供方和使用者实现商业新增长。
+
+![](images/fangzhou1.png)
+
+
+
+https://www.volcengine.com/docs/82379/1099455
+
+### 阿里云-智算服务 PAI-灵骏
+
+智算服务 PAI-灵骏是面向大规模深度学习及融合智算的PaaS产品，支持公共云Serverless版、单租版以及混合云形态，基于软硬件一体优化技术，构建高性能异构算力底座，提供AI工程化全流程能力，具备高性能、高效率、高利用率等核心优势，满足高性能计算等领域需求，在大模型训练、自动驾驶、基础科研、金融等领域广泛应用。
+
+![](images/PAI-1.avif)
+
+https://www.aliyun.com/product/bigdata/learn/pailingjun?spm=5176.28055625.J_3207526240.293.5bd2154a4w1Zac&scm=20140722.M_5276154._.V_1
+
+
 
 ## 参考资料
 
