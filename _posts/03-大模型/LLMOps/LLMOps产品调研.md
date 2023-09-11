@@ -94,6 +94,40 @@ OpenLLM自身未解决部署、升级、运维问题。
 帮助文档是学习LMOps的很好资料。
 https://docs.honeyhive.ai/introduction
 
+#### 项目：
+项目是指一组提示、模型、数据集、评估运行和度量，它们共同完成一个特定任务。
+
+HoneyHive允许您在每个项目中定义、版本和管理提示模板和模型配置。
+这允许您为每个单独的项目标准化数据结构和模式，但允许在每个项目空间中灵活存储多个提示变体。
+
+#### Playground 
+
+使用新的提示、模型、OpenAI功能和外部工具进行试验。
+
+**提示-模型配置**是指特定版本的包含特有的提示、模型和超参数设置的组合。
+
+
+定义prompt、版本管理、测试
+
+![](images/hh-playground2.png)
+
+#### Tools
+添加OpenAI functions和外部工具
+
+添加OpenAI functions
+![](images/hh-playground-function.png)
+
+添加外部工具
+![](images/hh-playground2-ext-tools.png)
+
+#### Logging
+
+Logging模块可以帮助您跟踪应用程序的性能，识别问题，并了解应用程序在运行时的行为。HoneyHive提供强大的日志记录功能，允许您跟踪AI模型和管道的执行情况。
+
+
+#### 评估
+成本、安全、性能。
+
 
 ### 百度千帆大模型平台
 ![](images/baidu-qianfan.png)

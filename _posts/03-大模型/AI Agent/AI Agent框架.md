@@ -66,7 +66,7 @@ Wang L, Ma C, Feng X, et al. A Survey on Large Language Model based Autonomous A
 
 来源：https://github.com/modelscope/modelscope-agent
 
-论文概述：大型语言模型（LLMs）最近展示出了卓越的能力，能够理解人类意图、进行推理，并设计规划类似的行为。为了进一步释放LLMs在完成复杂任务方面的潜力，越来越多的趋势是构建代理框架，为LLMs（如ChatGPT）提供工具使用能力，以连接大规模的外部API。在这项工作中，我们介绍了ModelScope-Agent，这是一个面向实际应用的通用可定制代理框架，以开源LLMs作为控制器。它提供了一个用户友好的系统库，具有可定制的引擎设计，支持在多个开源LLMs上进行模型训练，同时以统一的方式实现与模型API和常用API的无缝集成。为了赋予LLMs工具使用能力，我们提出了一个全面的框架，涵盖了工具使用数据收集、工具检索、工具注册、内存控制、定制模型训练和实际实际应用的评估。最后，我们展示了基于ModelScope-Agent框架的ModelScope Community的真实世界智能助手ModelScopeGPT，它能够将开源LLMs与超过1000个公共AI模型以及ModelScope中的本地社区知识相连接。
+论文概述：大型语言模型（LLMs）最近展示出了卓越的能力，能够理解人类意图、进行推理，并设计规划类似的行为。为了进一步释放LLMs在完成复杂任务方面的潜力，越来越多的趋势是构建代理框架，为LLMs（如ChatGPT）提供工具使用能力，以连接大规模的外部API。在这项工作中，我们介绍了ModelScope-Agent，这是一个面向实际应用的通用可定制代理框架，以开源LLMs作为控制器。它提供了一个用户友好的系统库，具有可定制的引擎设计，支持在多个开源LLMs上进行模型训练，同时以统一的方式实现与模型API和常用API的无缝集成。为了赋予LLMs工具使用能力，我们提出了一个全面的框架，涵盖了工具使用数据收集、工具检索、工具注册、内存控制、定制模型训练和实际应用的评估。最后，我们展示了基于ModelScope-Agent框架的ModelScope Community的真实世界智能助手ModelScopeGPT，它能够将开源LLMs与超过1000个公共AI模型以及ModelScope中的本地社区知识相连接。
 
 ModelScope-Agent旨在帮助开发人员基于开源LLMs构建可定制的代理系统。整体系统架构如图1所示，包括开源LLMs作为控制器，一个工具使用模块和一个内存模块进行交互。在给定人类指令的情况下，代理，采用所选的LLM作为控制器，将自动规划任务，有选择地使用工具，利用内存中的知识，最终为用户提供有用的响应。
 
