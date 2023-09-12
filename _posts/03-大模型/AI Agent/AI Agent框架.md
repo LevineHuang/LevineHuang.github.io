@@ -1,3 +1,6 @@
+https://github.com/ysymyth/awesome-language-agents
+
+
 
 ## 人类与AI协同的三种方式
 
@@ -109,7 +112,6 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 
 5. 智能体与物理世界的交互（具身智能？）
 
-- 
 
 ## 代表性的AI Agent示例
 
@@ -287,12 +289,41 @@ Gorilla 是一种先进的大型语言模型 (LLM)，旨在与各种 API 有效�
 
 雇主可以随时在这个平台上选择一个AI自由职业者，因为AI的优势在于其稳定性。只要AI的风格符合你的需求，它就可以产生高质量的稳定输出。
 
-### 
+### MindOS
 
 产品地址：https://mindos.com/marketplace
 文档地址：https://docs.mindos.com/overview/get-started
 
+## 多智能体协作
 
+### 语言代理的认知架构
+Cognitive Architectures for Language Agents 
+
+近期的努力已经将大型语言模型（LLMs）与外部资源（例如，互联网）或内部控制流（例如，提示链）结合起来，用于需要基础或推理的任务。然而，这些努力主要是零散的，缺乏一个系统性的框架来构建一个完全成熟的语言代理。为了解决这一挑战，我们借鉴了符号人工智能中代理设计的丰富历史，以开发一个新一代认知语言代理的蓝图。我们首先展示LLMs具有与产生系统相同的许多属性，以及改进它们的基础或推理的最新努力反映了围绕产生系统构建的认知架构的发展。然后，我们提出了语言代理的认知架构（CoALA），这是一个概念框架，用于将基于LLMs的推理、基础、学习和决策的多种方法系统化为框架中的语言代理的实例。最后，我们使用CoALA框架来突出显示差距并提出未来更有能力的语言代理的可行方向。
+
+
+
+### ProAgent
+
+ProAgent，这是一个新颖的框架，利用大型语言模型（LLMs）来创建一个主动的代理，具备预测队友即将做出的决策并为自己制定增强计划的能力。ProAgent在合作推理方面表现出色，具有动态调整行为以增强与队友协作努力的能力。此外，ProAgent框架具有很高的模块化性和可解释性，有助于无缝集成，以解决各种协调场景。
+
+我们提出的ProAgent框架概述，包括协调任务工作流程（左侧）和ProAgent管道的内部细节（右侧）。ProAgent开始其操作，将初始状态转化为自然语言。一个大型语言模型（Planner）熟练地分析提供的语言状态，结合存储在内存中的历史信息。这个分析过程允许模型识别队友的意图，并相应地设计代理的高级技能。通过信念校正机制来验证预测的意图，该机制涉及将其与队友代理的实际行为进行比较。在技能失败的情况下，将召唤验证器来评估技能的前提条件，并为遇到的问题提供详细的解释。如果需要，ProAgent将进入重新计划循环，启动重新校准过程。另一方面，如果认为技能是可行的，控制器将进一步将其分解为多个在环境中执行的执行动作。
+
+
+## 与物理世界的交互
+
+Language to Rewards for Robotic Skill Synthesis
+Google DeepMind的研究论文
+
+### AgentSims
+
+AgentSims: An Open-Source Sandbox for Large Language Model
+Evaluation
+http://demo.agentsims.com/
+
+### AI 小镇
+
+关于ai小镇类的agent如果作为一个客户端产品，开放给所有用户，先不考虑成本，真的每个用户有一个agent，抛开好奇心初始的驱动力后，这样的产品生命力在哪里，到底解决什么问题，
 
 
 
