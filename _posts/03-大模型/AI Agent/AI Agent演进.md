@@ -189,6 +189,8 @@ AutoGPT 代表了一种完全自动化的实现方式，试图抵达 AGI 的理�
 GitHub地址：https://github.com/Significant-Gravitas/Auto-GPT
 Auto-GPT Benchmarks：https://github.com/Significant-Gravitas/Auto-GPT-Benchmarks
 
+
+
 ### HugggingGPT
 
 #### 提出初衷
@@ -270,6 +272,40 @@ Gorilla 是一种先进的大型语言模型 (LLM)，旨在与各种 API 有效�
 - API 调用生成：Gorilla 处理用户提示（以及检索到的文档，如果适用）以生成满足用户任务或目标的适当 API 调用。 这是通过 Gorilla 经过微调的 LLaMA-7B 模型实现的，该模型专为 API 调用而设计。
 
 - 输出：Gorilla 将生成的 API 调用返回给用户，然后可用于与所需的 API 进行交互并完成指定的任务。
+
+
+### 
+
+TPTU: Task Planning and Tool Usage of Large Language Model-based AI Agents
+https://cz5waila03cyo0tux1owpyofgoryroob.aminersz.cn/82/2C/80/822C8053CEF12BA489352B68AB3794EE.pdf
+
+
+
+
+
+## 制作工具
+
+利用LLM作为工具创建者，以生成满足不同任务要求的工具。
+
+[84] T. Cai, X. Wang, T. Ma, X. Chen, and D. Zhou, “Large language models as tool makers,” arXiv
+preprint arXiv:2305.17126, 2023.
+[85] R. H. Lewis and J. Jiao, “Computegpt: A computational chat model for numerical problems,”
+arXiv preprint arXiv:2305.06223, 2023.
+[86] L. Gao, A. Madaan, S. Zhou, U. Alon, P. Liu, Y. Yang, J. Callan, and G. Neubig, “Pal: Programaided language models,” in International Conference on Machine Learning. PMLR, 2023, pp.
+10 764–10 799.
+[87] G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, C. Xiao, Y. Zhu, L. Fan, and A. Anandkumar, “Voyager:
+An open-ended embodied agent with large language models,” arXiv preprint arXiv:2305.16291,
+2023.
+[88] C. Qian, C. Han, Y. R. Fung, Y. Qin, Z. Liu, and H. Ji, “Creator: Disentangling abstract
+and concrete reasonings of large language models through tool creation,” arXiv preprint
+arXiv:2305.14318, 2023.
+[89] Y. Cai, S. Mao, W. Wu, Z. Wang, Y. Liang, T. Ge, C. Wu, W. You, T. Song, Y. Xia et al.,
+“Low-code llm: Visual programming over llms,” arXiv preprint arXiv:2304.08103, 2023.
+[90] S. Arora, B. Yang, S. Eyuboglu, A. Narayan, A. Hojel, I. Trummer, and C. Ré, “Language
+models enable simple systems for generating structured views of heterogeneous data lakes,”
+arXiv preprint arXiv:2304.09433, 2023.
+[91] W. Zhang, Y. Shen, W. Lu, and Y. Zhuang, “Data-copilot: Bridging billions of data and humans
+with autonomous workflow,” arXiv preprint arXiv:2306.07209, 2023.
 
 
 ### AutoCorp:自动化品牌营销公司
