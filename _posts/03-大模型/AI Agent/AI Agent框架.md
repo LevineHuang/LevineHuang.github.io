@@ -309,11 +309,18 @@ ProAgent，这是一个新颖的框架，利用大型语言模型（LLMs）来�
 
 我们提出的ProAgent框架概述，包括协调任务工作流程（左侧）和ProAgent管道的内部细节（右侧）。ProAgent开始其操作，将初始状态转化为自然语言。一个大型语言模型（Planner）熟练地分析提供的语言状态，结合存储在内存中的历史信息。这个分析过程允许模型识别队友的意图，并相应地设计代理的高级技能。通过信念校正机制来验证预测的意图，该机制涉及将其与队友代理的实际行为进行比较。在技能失败的情况下，将召唤验证器来评估技能的前提条件，并为遇到的问题提供详细的解释。如果需要，ProAgent将进入重新计划循环，启动重新校准过程。另一方面，如果认为技能是可行的，控制器将进一步将其分解为多个在环境中执行的执行动作。
 
+### AgentVerse
+
+https://github.com/OpenBMB/AgentVerse
+
 
 ## 与物理世界的交互
 
 Language to Rewards for Robotic Skill Synthesis
 Google DeepMind的研究论文
+
+
+
 
 ### AgentSims
 
