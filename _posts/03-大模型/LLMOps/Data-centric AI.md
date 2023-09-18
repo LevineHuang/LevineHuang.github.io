@@ -54,6 +54,25 @@ Polite Flamingo 和 LIMA
 
 MLLM-DataEngine: An Iterative Refinement Approach for MLLM
 
+### MLLM-DataEngine
+
+MLLM-DataEngine，一个新颖的闭环系统，该系统连接数据生成、模型训练和评估。在每个循环迭代中，MLLM-DataEngine 首先根据评估结果分析模型的弱点，然后生成适当的增量数据集以进行下一次训练迭代，并迭代地增强模型能力。与之前与基准测试分离的数据收集方法相比，MLLM-DataEngine 生成的数据在针对性、质量和准确性方面表现更好。
+
+该框架提出了一个自适应不良案例采样模块，该模块根据基准测试结果在每个增量数据集中调整不同类型数据的比率。
+
+疑问：这种方法似乎是在不断的拟合测试集，相当于在猜测试集中的样本，然后生成一些模型判断错误情况下的样本，加到训练集中。如果换一个测试集，效果怎么样，是否降低了模型的泛化能力？
+
+为了提高质量，通过GPT-4 来生成高质量的数据。由于prompt设计对数据生成结果至关重要，该框架提出了一种交互式prompt优化策略，它通过人类和 GPT 之间的多轮交互来优化prompt，从而大大提高了生成的数据的正确性。
+
+【如果该方法好用，可以借助该方法来打造一个AI Agent呀，针对性的自动获取（爬取、生成等方式）模型提升所需的数据】
+
+![](images/MLLM-DataEngine-1.png)
+
+不同DataEngine的比较
+
+
+
+
 ## 使用强化的自训练方法进行语言建模
 
 论文标题：Reinforced Self-Training (ReST) for Language Modeling

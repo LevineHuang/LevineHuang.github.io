@@ -110,7 +110,24 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 
 多个智能体之间相互协作。智能体的所属范围可能是一个组织内或多个组织之间。
 
+1，Lilian Weng提出的智能体框架尽管是里程碑事件，但把LLM放在中间位置存在误导性；
+2，agents的目的是自动化完成实现复杂任务，但不一定仅局限仅依赖LLM，完全可以在其他部件采用其他方案，例如强化
+3，我们目前对智能体的讨论容易默认在单一智能体的讨论语境中，但是多智能体协作其实才是智能体未来的主要使用场景
+4，大型语言模型驱动的agents，很容易让我们形成一种路径依赖，就是过于依赖自然语言让agengts完成对复杂任务的解构与执行；
+
+5，agents的可能形态，其实是八爪鱼，而不是一个人类；
+- 从能耗节约的角度来看，如果局部能解决问题（例如组织的某个分支、国家的某个省市，很多事情当地更了解，更知道怎么处理，不一定都需要上报到一个中心点，有中心点来规划、调度解决，充分授权也是一种调度，还是中心化组织。），
+
+最追求系统最优为目标，实现系统层级的自治。
+
+
 5. 智能体与物理世界的交互（具身智能？）
+
+- Agent与物理环境（无机环境、有机生物）
+- Agent与物理环境中的人
+- 
+
+http://www.aiwaves-agents.com/
 
 
 ## 代表性的AI Agent示例
@@ -240,6 +257,10 @@ LM也许会不听指令
 
 详细介绍各步骤的控制原理：https://zhuanlan.zhihu.com/p/619896296
 
+### GPT4Tools
+
+GPT4Tools: Teaching Large Language Model to Use Tools via Self-instruction
+
 ### ToolLLM
 
 #### 提出背景
@@ -312,6 +333,14 @@ with autonomous workflow,” arXiv preprint arXiv:2306.07209, 2023.
 
 
 ### MetaGPT:软件开发
+
+http://www.aiwaves-agents.com/
+https://github.com/aiwaves-cn/agents
+
+
+- Agent + SOP
+- Agent + Human
+
 
 ### GPTeam：基于Agents的自动化团队
 
