@@ -101,14 +101,19 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 具有丰富的资源，
 识别出最优质资源，并充分利用。
 
+积累工具使用历史数据，指导工具演进，因为基于LLM的工具，给他一些few shot，它能工作得更好。
+
 3. 制作工具
 
 除了调用已有的工具，当没有可用的工具时，调用更强大的模型，生成工具，以后同类任务调用该工具。
 调用已有的工具，完成同类任务，相较于大模型自己直接推理生成答案，稳定性更高、获得结果的成本更低。
 
+- 开发常规软件
+- 开发基于LLM的Agent（DemoGPT + langchain）
+
 4. 群体智能
 
-多个智能体之间相互协作。智能体的所属范围可能是一个组织内或多个组织之间。
+多个智能体之间相互协作（公共记忆）。智能体的所属范围可能是一个组织内或多个组织之间。
 
 1，Lilian Weng提出的智能体框架尽管是里程碑事件，但把LLM放在中间位置存在误导性；
 2，agents的目的是自动化完成实现复杂任务，但不一定仅局限仅依赖LLM，完全可以在其他部件采用其他方案，例如强化
@@ -120,14 +125,20 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 
 最追求系统最优为目标，实现系统层级的自治。
 
+当地时间9月18日，麻省理工学院计算机科学与人工智能实验室（CSAIL）的团队在其官网更新了一项研究：发现多个语言模型协同工作胜过单一模型，多个AI协作有助于提高大型语言模型的推理能力和事实准确性
+https://www.csail.mit.edu/news/multi-ai-collaboration-helps-reasoning-and-factual-accuracy-large-language-models
+https://composable-models.github.io/llm_debate/
+https://arxiv.org/abs/2305.14325
+
 
 5. 智能体与物理世界的交互（具身智能？）
 
 - Agent与物理环境（无机环境、有机生物）
 - Agent与物理环境中的人
-- 
 
 http://www.aiwaves-agents.com/
+
+6. Agent社区、市场
 
 
 ## 代表性的AI Agent示例
@@ -373,6 +384,9 @@ Cognitive Architectures for Language Agents
 ProAgent，这是一个新颖的框架，利用大型语言模型（LLMs）来创建一个主动的代理，具备预测队友即将做出的决策并为自己制定增强计划的能力。ProAgent在合作推理方面表现出色，具有动态调整行为以增强与队友协作努力的能力。此外，ProAgent框架具有很高的模块化性和可解释性，有助于无缝集成，以解决各种协调场景。
 
 我们提出的ProAgent框架概述，包括协调任务工作流程（左侧）和ProAgent管道的内部细节（右侧）。ProAgent开始其操作，将初始状态转化为自然语言。一个大型语言模型（Planner）熟练地分析提供的语言状态，结合存储在内存中的历史信息。这个分析过程允许模型识别队友的意图，并相应地设计代理的高级技能。通过信念校正机制来验证预测的意图，该机制涉及将其与队友代理的实际行为进行比较。在技能失败的情况下，将召唤验证器来评估技能的前提条件，并为遇到的问题提供详细的解释。如果需要，ProAgent将进入重新计划循环，启动重新校准过程。另一方面，如果认为技能是可行的，控制器将进一步将其分解为多个在环境中执行的执行动作。
+
+
+
 
 ### AgentVerse
 

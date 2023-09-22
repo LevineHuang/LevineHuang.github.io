@@ -6,4 +6,8 @@
 
  agents store 
 
- 
+## toB
+
+## toC
+
+https://www.businessinsider.com/ai-personal-virtual-assistant-work-home-chatgpt-deepmind-2023-9

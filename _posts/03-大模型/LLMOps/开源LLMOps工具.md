@@ -81,7 +81,7 @@ PromptBench：https://github.com/microsoft/promptbench
 ## 大模型推理
 
 
-
+https://github.com/NVIDIA/FasterTransformer
 
 ### OpenLLM
 

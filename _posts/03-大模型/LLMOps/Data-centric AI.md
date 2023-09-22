@@ -39,9 +39,20 @@ Model-centric AI VS. Data-centric AI
 
 
 
-### 预训练数据
+## 预训练数据
 
-### 指令微调数据
+## 指令微调数据
+
+对齐的目的是什么？
+
+对齐是一个非常活跃的研究领域。目前，研究界正在讨论如何更好地理解对齐的作用。在GPT-4的分析中，我们看到像RLHF这样的对齐技术的作用是让LLM更加可操纵和有趣，而不是教授模型新的信息。事实上，模型所拥有的大部分知识似乎都来自于预训练。
+
+对齐的数据的要求是什么？如何获得高质量数据？
+
+    
+
+
+
 
 https://www.aminer.cn/pub/64e6d5bd3fda6d7f0652c7f8/instructiongpt-a-instruction-paradigm-for-fine-tuning-minigpt
 
@@ -52,8 +63,8 @@ Polite Flamingo 和 LIMA
 **过滤低质量数据**
 使用奖励模型、计算指令长度和 ChatGPT 进行评分来过滤低质量数据
 
-MLLM-DataEngine: An Iterative Refinement Approach for MLLM
-
+M
+LLM-DataEngine: An Iterative Refinement Approach for MLLM
 ### MLLM-DataEngine
 
 MLLM-DataEngine，一个新颖的闭环系统，该系统连接数据生成、模型训练和评估。在每个循环迭代中，MLLM-DataEngine 首先根据评估结果分析模型的弱点，然后生成适当的增量数据集以进行下一次训练迭代，并迭代地增强模型能力。与之前与基准测试分离的数据收集方法相比，MLLM-DataEngine 生成的数据在针对性、质量和准确性方面表现更好。
