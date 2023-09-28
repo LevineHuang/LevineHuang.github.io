@@ -31,7 +31,7 @@ World是由一定范围内所有对象、对象的状态与执行的动作构成
 
 World确保每个Agent能够收到关于World状态、附近的实体、Agent可获取的与World进行交互的事件的通知。
 
-World可以有多个，
+World可以有多个，具有不同的类型。
 
 以下是一个World定义的示例，包括World中通信的Simulation Socket、World的描述和位置、World中包含的Objects，World中包含的Agent。
 
