@@ -28,6 +28,17 @@ Model-centric AI VS. Data-centric AI
 通过以数据为中心的方法，数据科学家将逐步迭代地完善和增强他们的数据和/或标签，以达到预期的结果。
 
 
+## What Are the Data-Centric AI Concepts behind GPT Models?
+Unpacking the data-centric AI techniques used in ChatGPT and GPT-4
+
+参考：https://towardsdatascience.com/what-are-the-data-centric-ai-concepts-behind-gpt-models-a590071bb727
+
+###  为什么说Data-centric AI使GPT模型取得巨大成功？
+
+Why Data-centric AI Made GPT Models Successful
+
+
+### 对于数据科学社区，从LLM发展浪潮中可以学到什么？
 
 
 ## 数据质量
@@ -43,33 +54,63 @@ Model-centric AI VS. Data-centric AI
 
 ## 指令微调数据
 
+需要解决的问题：
+- 如何自动构建高质量的SFT数据集？
+- 如何评估、诊断已有SFT数据集的质量？
+
 对齐的目的是什么？
 
 对齐是一个非常活跃的研究领域。目前，研究界正在讨论如何更好地理解对齐的作用。在GPT-4的分析中，我们看到像RLHF这样的对齐技术的作用是让LLM更加可操纵和有趣，而不是教授模型新的信息。事实上，模型所拥有的大部分知识似乎都来自于预训练。
 
 对齐的数据的要求是什么？如何获得高质量数据？
 
-    
-
-
-
-
 https://www.aminer.cn/pub/64e6d5bd3fda6d7f0652c7f8/instructiongpt-a-instruction-paradigm-for-fine-tuning-minigpt
 
 **提高指令数据集的质量**
-Polite Flamingo 和 LIMA 
+Polite Flamingo 和 LIMA
+
+https://arxiv.org/pdf/2309.11235.pdf
+
+INSTRUCTION TAGGING：构建更高多样性和复杂性的SFT数据集，有助于提升LLM的指令遵循能力
+https://arxiv.org/pdf/2308.07074.pdf
+
+
+
+SFT数据集的多样性和复杂性是指什么？
+
+为什么SFT数据集的多样性和复杂性会影响LLM的效果？有什么影响和表现？
+
+如何度量SFT数据集的多样性和复杂性？
+
+如何构建更高多样性和复杂性的SFT数据集？
+
+SFT数据集的多样性和复杂性对LLM效果的影响是怎样的？多样性和复杂性提升到什么程度收敛？
+
+
+
+
+
 
 
 **过滤低质量数据**
 使用奖励模型、计算指令长度和 ChatGPT 进行评分来过滤低质量数据
 
-M
+### self-RAG数据提炼
+https://arxiv.org/pdf/2310.11511.pdf
+
+
 LLM-DataEngine: An Iterative Refinement Approach for MLLM
-### MLLM-DataEngine
+### MLLM-DataEngine：一个自我指导、模型驱动的高质量微调数据生成引擎
 
-MLLM-DataEngine，一个新颖的闭环系统，该系统连接数据生成、模型训练和评估。在每个循环迭代中，MLLM-DataEngine 首先根据评估结果分析模型的弱点，然后生成适当的增量数据集以进行下一次训练迭代，并迭代地增强模型能力。与之前与基准测试分离的数据收集方法相比，MLLM-DataEngine 生成的数据在针对性、质量和准确性方面表现更好。
+利用生成的数据提升模型能力，同时又借助模型的反馈提高数据生成质量。
 
-该框架提出了一个自适应不良案例采样模块，该模块根据基准测试结果在每个增量数据集中调整不同类型数据的比率。
+
+
+MLLM-DataEngine，是一个新颖的闭环系统，这个系统能够将数据生成、模型训练和评估3个环节连接起来。
+
+在每个循环迭代中，MLLM-DataEngine 首先根据评估结果分析模型的弱点，然后生成适当的增量数据集以进行下一次训练迭代，并迭代地增强模型能力。与之前与基准测试分离的数据收集方法相比，MLLM-DataEngine 生成的数据在针对性、质量和准确性方面表现更好。
+
+同时，该框架提出了一个自适应不良案例采样模块，该模块根据基准测试结果在每个增量数据集中调整不同类型数据的比率。
 
 疑问：这种方法似乎是在不断的拟合测试集，相当于在猜测试集中的样本，然后生成一些模型判断错误情况下的样本，加到训练集中。如果换一个测试集，效果怎么样，是否降低了模型的泛化能力？
 
@@ -82,14 +123,10 @@ MLLM-DataEngine，一个新颖的闭环系统，该系统连接数据生成、�
 不同DataEngine的比较
 
 
-
-
 ## 使用强化的自训练方法进行语言建模
 
 论文标题：Reinforced Self-Training (ReST) for Language Modeling
 论文地址：https://arxiv.org/pdf/2308.08998.pdf
-
-
 
 
 ## 通过指令反向翻译进行自对齐
