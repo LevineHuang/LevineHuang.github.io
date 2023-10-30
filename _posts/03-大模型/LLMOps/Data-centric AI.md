@@ -86,17 +86,29 @@ SFT数据集的多样性和复杂性是指什么？
 
 SFT数据集的多样性和复杂性对LLM效果的影响是怎样的？多样性和复杂性提升到什么程度收敛？
 
+### Evol-Instruct
 
-
-
-
+WizardLM: Empowering Large Language Models to
+Follow Complex Instructions
+https://arxiv.org/pdf/2304.12244.pdf
 
 
 **过滤低质量数据**
 使用奖励模型、计算指令长度和 ChatGPT 进行评分来过滤低质量数据
 
 ### self-RAG数据提炼
+
+通过检索和自省来提高 LM 的质量和真实性，根据需要自适应地检索段落，并使用特殊标记（称为反思标记）生成和反思检索段落，而不是不分青红皂白地检索并包含固定数量的检索段落，无论检索是否必要，或者段落是否相关。
 https://arxiv.org/pdf/2310.11511.pdf
+
+
+### Table-GPT:理解表格数据，执行表格相关任务
+
+语言模型在许多表格相关任务上仍然不够理想，这可能是由于它们主要是在一维自然语言文本上进行预训练的，而关系表格是二维对象。在本文中，作者提出了一个新的表格调整范式，继续使用来自真实表格的多样化表格任务合成训练数据，以提高语言模型理解表格和执行表格任务的能力。
+
+实验表明，Table-GPT 模型在广泛的表格任务中表现出更好的表格理解能力，包括超出训练任务范围的未见任务，并且具有强大的泛化能力，能够以类似于 GPT-3.5 和 ChatGPT 的方式响应各种人类指令来执行新的表格任务。
+
+### chat-Excel
 
 
 LLM-DataEngine: An Iterative Refinement Approach for MLLM
