@@ -37,5 +37,3 @@
 一个优秀的团队，需要的不仅仅是分工合作，更需要一种有效的“反馈”和“反思”机制。当我们的小组遇到困难时，我们是否也能像这个AI特工队一样，冷静地分析问题出在哪里，坦诚地给同伴提出有建设性的建议，然后一起学习和进步呢？
 
 也许，下一次小组合作，我们也可以试试这种“大脑工作法”，打造出属于我们自己的、会“自我进化”的超级学习团队！
-
-（参考论文：Agentic Neural Networks: Self-Evolving Multi-Agent Systems via Textual Backpropagation, Ma et al., 2025, https://arxiv.org/abs/2506.09046）
