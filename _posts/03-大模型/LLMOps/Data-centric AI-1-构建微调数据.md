@@ -27,7 +27,7 @@ Polite Flamingo 和 LIMA
 
 https://arxiv.org/pdf/2309.11235.pdf
 
-#### INSTRUCTION TAGGING：构建更高多样性和复杂性的SFT数据集，有助于提升LLM的指令遵循能力
+### INSTRUCTION TAGGING：构建更高多样性和复杂性的SFT数据集，有助于提升LLM的指令遵循能力
 
 SFT数据集的多样性和复杂性是指什么？
 
@@ -50,7 +50,7 @@ SFT数据集的多样性和复杂性对LLM效果的影响是怎样的？多样�
 参考资料：
 
 1. https://arxiv.org/pdf/2308.07074.pdf
-
+2. 开源地址：https://github.com/OFA-Sys/InsTag
 
 ### Evol-Instruct
 
@@ -60,11 +60,6 @@ https://arxiv.org/pdf/2304.12244.pdf
 
 **过滤低质量数据**
 使用奖励模型、计算指令长度和 ChatGPT 进行评分来过滤低质量数据
-
-### self-RAG数据提炼
-
-通过检索和自省来提高 LM 的质量和真实性，根据需要自适应地检索段落，并使用特殊标记（称为反思标记）生成和反思检索段落，而不是不分青红皂白地检索并包含固定数量的检索段落，无论检索是否必要，或者段落是否相关。
-https://arxiv.org/pdf/2310.11511.pdf
 
 ### Table-GPT:理解表格数据，执行表格相关任务
 

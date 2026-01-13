@@ -1,0 +1,50 @@
+graph TD
+    %% 节点定义
+    subgraph A["A. 需求输入与价值发现 (赋能获客)"]
+        A1("C端交互行为/数据采集") --> A2("Perception Agent: 实时画像解析");
+        A2 --> O_Portrait;
+        O_Portrait -- 读客需/资源 --> A3("VDA: 智能匹配与组合设计");
+        A3 --> B_Interface("B端界面/BD任务: 差异化方案指导");
+    end
+
+    subgraph B["B. 供给创建与交易履约 (赋能增收)"]
+        B_Interface --> B1("商家: 产品/SOP创建/录入");
+        B1 --> B2{"Governance Agent: 资质与规则审核"};
+        B2 -- 审核通过 --> O_Resource;
+        O_Resource -- 价格建议 --> B3{"Pricing Agent: 动态定价 Copilot"};
+        B3 --> B4("C端交易发起");
+        B4 --> B5("Fulfillment Agent: 资源锁定与交易执行");
+        B5 --> C1; 
+    end
+
+    subgraph C["C. 服务交付与持续进化 (赋能品质)"]
+        C1("交易成功/服务交付") --> C2("OEA: 流程监控与辅助");
+        C2 --> O_SOP;
+        C1 --> C3("C端反馈/服务结果");
+        C3 --> C4("FEA: 评价解析与改进建议");
+        C4 --> C5{"HIL 运营经理: SOP/规则审批"};
+        C5 --> O_SOP;
+        C5 --> O_Policy;
+    end
+
+    %% 数据本体层 (核心)
+    O_Portrait("Ontology: 游客画像/需求本体");
+    O_Resource("Ontology: 文旅资源/库存本体");
+    O_SOP("Ontology: 服务流程/SOP本体");
+    O_Policy("Ontology: 规则/策略本体");
+
+    %% 核心连接与闭环
+    O_Resource --> A3;
+    O_Policy --> B3;
+    O_SOP --> C2;
+
+    %% Evolution Flywheel: FEA -> Governance -> Portrait
+    O_Policy -- 规则更新 --> A3;
+    O_SOP -- 流程优化 --> C2;
+    C2 -- 服务质量数据 --> O_Portrait;
+
+    %% 样式 (保持原样以确保视觉效果)
+    style A3 fill:#E6F0FF,stroke:#3498DB
+    style B3 fill:#F0E68C,stroke:#B8860B
+    style C2 fill:#E6F0FF,stroke:#3498DB
+    style C4 fill:#FFCCCC,stroke:#FF4500

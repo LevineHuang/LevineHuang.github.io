@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>前台接待 · 服务经验网状知识图谱</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #e5e7eb;
+    }
+
+    svg {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .node circle {
+      stroke: #fff;
+      stroke-width: 1px;
+    }
+
+    .node text {
+      font-size: 12px;
+      pointer-events: none;
+      fill: #e5e7eb;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .link {
+      stroke: #64748b;
+      stroke-opacity: 0.7;
+    }
+
+    .legend {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .legend div {
+      margin-bottom: 6px;
+    }
+
+    .legend span {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 6px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="legend">
+  <div><span style="background:#38bdf8"></span>游客表达</div>
+  <div><span style="background:#a78bfa"></span>游客画像特征</div>
+  <div><span style="background:#fbbf24"></span>服务判断</div>
+  <div><span style="background:#4ade80"></span>服务策略</div>
+  <div><span style="background:#fb7185"></span>风险点</div>
+  <div><span style="background:#22d3ee"></span>推荐结果</div>
+</div>
+
+<svg></svg>
+
+<script>
+const nodes = [
+  // 游客表达
+  { id: "随便逛逛就好", type: "expression" },
+  { id: "不想太累", type: "expression" },
+
+  // 游客画像
+  { id: "下午到岛", type: "profile" },
+  { id: "首次来岛", type: "profile" },
+  { id: "体力一般", type: "profile" },
+
+  // 服务判断
+  { id: "真实需求不明确", type: "judgement" },
+  { id: "偏向轻松体验", type: "judgement" },
+  { id: "时间窗口有限", type: "judgement" },
+
+  // 服务策略
+  { id: "减少点位数量", type: "strategy" },
+  { id: "优先近距离玩法", type: "strategy" },
+  { id: "降低决策成本", type: "strategy" },
+
+  // 风险点
+  { id: "行程过满", type: "risk" },
+  { id: "排队时间过长", type: "risk" },
+  { id: "体力透支", type: "risk" },
+
+  // 推荐结果
+  { id: "环岛半日轻游", type: "result" },
+  { id: "日落+咖啡组合", type: "result" }
+];
+
+const links = [
+  { source: "随便逛逛就好", target: "真实需求不明确" },
+  { source: "不想太累", target: "偏向轻松体验" },
+
+  { source: "下午到岛", target: "时间窗口有限" },
+  { source: "首次来岛", target: "真实需求不明确" },
+  { source: "体力一般", target: "偏向轻松体验" },
+
+  { source: "真实需求不明确", target: "降低决策成本" },
+  { source: "偏向轻松体验", target: "减少点位数量" },
+  { source: "时间窗口有限", target: "优先近距离玩法" },
+
+  { source: "减少点位数量", target: "避免体力透支" },
+  { source: "优先近距离玩法", target: "避免排队时间过长" },
+
+  { source: "行程过满", target: "体力透支" },
+
+  { source: "减少点位数量", target: "环岛半日轻游" },
+  { source: "优先近距离玩法", target: "日落+咖啡组合" }
+];
+
+const colorMap = {
+  expression: "#38bdf8",
+  profile: "#a78bfa",
+  judgement: "#fbbf24",
+  strategy: "#4ade80",
+  risk: "#fb7185",
+  result: "#22d3ee"
+};
+
+const svg = d3.select("svg");
+const width = window.innerWidth;
+const height = window.innerHeight;
+
+const simulation = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d => d.id).distance(110))
+  .force("charge", d3.forceManyBody().strength(-300))
+  .force("center", d3.forceCenter(width / 2, height / 2));
+
+const link = svg.append("g")
+  .selectAll(".link")
+  .data(links)
+  .enter()
+  .append("line")
+  .attr("class", "link");
+
+const node = svg.append("g")
+  .selectAll(".node")
+  .data(nodes)
+  .enter()
+  .append("g")
+  .attr("class", "node")
+  .call(d3.drag()
+    .on("start", dragstarted)
+    .on("drag", dragged)
+    .on("end", dragended)
+  );
+
+node.append("circle")
+  .attr("r", 26)
+  .attr("fill", d => colorMap[d.type]);
+
+node.append("text")
+  .text(d => d.id)
+  .attr("dy", "0.35em")
+  .call(wrap, 60);
+
+simulation.on("tick", () => {
+  link
+    .attr("x1", d => d.source.x)
+    .attr("y1", d => d.source.y)
+    .attr("x2", d => d.target.x)
+    .attr("y2", d => d.target.y);
+
+  node
+    .attr("transform", d => `translate(${d.x}, ${d.y})`);
+});
+
+function dragstarted(event, d) {
+  if (!event.active) simulation.alphaTarget(0.3).restart();
+  d.fx = d.x;
+  d.fy = d.y;
+}
+
+function dragged(event, d) {
+  d.fx = event.x;
+  d.fy = event.y;
+}
+
+function dragended(event, d) {
+  if (!event.active) simulation.alphaTarget(0);
+  d.fx = null;
+  d.fy = null;
+}
+
+function wrap(text, width) {
+  text.each(function () {
+    const textSel = d3.select(this);
+    const words = textSel.text().split("").reverse();
+    let word;
+    let line = [];
+    let lineNumber = 0;
+    const lineHeight = 1.1;
+    const y = textSel.attr("y");
+    const dy = 0;
+    let tspan = textSel.text(null).append("tspan").attr("x", 0).attr("y", y).attr("dy", dy + "em");
+
+    while (word = words.pop()) {
+      line.push(word);
+      tspan.text(line.join(""));
+      if (tspan.node().getComputedTextLength() > width) {
+        line.pop();
+        tspan.text(line.join(""));
+        line = [word];
+        tspan = textSel.append("tspan").attr("x", 0).attr("y", y)
+          .attr("dy", ++lineNumber * lineHeight + dy + "em")
+          .text(word);
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>

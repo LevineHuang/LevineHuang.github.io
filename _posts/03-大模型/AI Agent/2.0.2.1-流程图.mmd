@@ -1,0 +1,61 @@
+
+```mermaid
+flowchart TD 
+    %% ====================
+    %% Definitions
+    %% ====================
+    %% classDef process fill:#f9f,stroke:#333,stroke-width:2px;
+    %% classDef decision fill:#ccf,stroke:#333,stroke-width:2px;
+    %% classDef io fill:#cfc,stroke:#333,stroke-width:2px;
+    %% classDef db fill:#fec,stroke:#333,stroke-width:2px;
+    
+    %% ====================
+    %% Subgraph 1: Application Flow (Applying Prototypes)
+    %% ====================
+    subgraph A[推理时应用原型]
+        direction LR
+        T1(新任务/目标) --> T2[1. 分析任务, 生成查询向量];
+        T2 --> T3(DBPL 动态行为原型库);
+        T3 --> T4[2. 语义检索Top-K相关原型];
+        T4 --> T5[3. 动态增强LLM的Prompt];
+        T5 --> T6(LLM Agent 执行);
+    end
+
+    %% ====================
+    %% Subgraph 2: Learning Flow (Building Prototypes)
+    %% ====================
+    subgraph B[在线学习与更新循环]
+        direction TD
+        S1(LLM Agent 完成成功任务) --> S2[1. 记录成功的完整轨迹];
+        S2 --> S3[2. 轨迹预处理与分割];
+        S3 --> S4[3. 轨迹语义嵌入, 生成向量];
+        S4 --> S5{4. 与现有原型相似度判断};
+        
+        S5 -- "距离 < θ (相似)" --> S6[5a. 同化(Assimilation): 更新现有原型];
+        S6 --> S7[增加Utility Score, 微调描述];
+        S7 --> DB[(DBPL)];
+
+        S5 -- "距离 > θ (不相似)" --> S8[5b. 调节(Accommodation): 放入“孵化区”];
+        S8 --> S9{6. 孵化区内是否形成新簇?};
+        S9 -- 是 --> S10[7. 调用“教师LLM”进行原型抽象];
+        S10 --> S11[8. 生成新的行为原型];
+        S11 --> DB[(DBPL)];
+        S9 -- 否 --> S12(等待更多相似轨迹);
+    end
+    
+    %% ====================
+    %% Connections between major flows
+    %% ====================
+    %% CORRECTED: Connect the last node of Application flow to the first node of Learning flow
+    T6 --> S1;
+    %% The Database is shared between flows
+    DB --> T3;
+    
+    %% ====================
+    %% Styling Classes
+    %% ====================
+    %% class T1,T6,S1,S12 io;
+    %% class S5,S9 decision;
+    %% class DB db;
+    %% class T2,T3,T4,T5,S2,S3,S4,S6,S7,S8,S10,S11 process;
+```

@@ -11,11 +11,27 @@
             "id": "da0b677c3a535e2c",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
+                "mode": "source",
+                "backlinks": true,
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "2771be501491656a",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.4.16"
+              }
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -90,7 +106,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "_posts/03-大模型/AI Agent/综述-v2.md",
+                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -107,7 +123,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "_posts/03-大模型/AI Agent/综述-v2.md",
+                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -130,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "_posts/03-大模型/AI Agent/综述-v2.md"
+                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md"
               }
             }
           }
@@ -150,8 +166,10 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "a1aed35b692a33f4",
+  "active": "2771be501491656a",
   "lastOpenFiles": [
+    "2023-10-21.md",
+    "未命名 13.canvas",
     "_posts/03-大模型/LLMOps/工具列表.md",
     "_posts/03-大模型/AI Agent/综述-v2.md",
     "_posts/03-大模型/LLMOps/大模型微调.md",
@@ -194,11 +212,9 @@
     "_posts/Cognitive-Methodology/思维模型.png",
     "_posts/C01-Life/双向养育(02).md",
     "_posts/C01-Life/思维模型.md",
-    "_posts/C01-Life/幸福，也可以很简单.md",
     "未命名 6.canvas",
     "未命名 5.canvas",
     "未命名 4.canvas",
-    "未命名 3.canvas",
     "_posts/03-大模型/images/2023-07-08_pic_1688792332900.png",
     "Pasted image 20230708125843.png",
     "_posts/03-大模型/DeepSpeed Chat.pdf"

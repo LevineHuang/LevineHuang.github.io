@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>微信会话模拟 - AI × 前台接待</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ededed;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+                   Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", sans-serif;
+    }
+
+    .chat-container {
+      width: 420px;
+      margin: 40px auto;
+      background: #ededed;
+      padding: 16px 12px 24px;
+      box-sizing: border-box;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .message.left {
+      flex-direction: row;
+    }
+
+    .message.right {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .avatar.ai {
+      background: #4a90e2;
+    }
+
+    .avatar.front {
+      background: #4caf50;
+    }
+
+    .bubble {
+      max-width: 270px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      line-height: 1.5;
+      font-size: 14px;
+      color: #000;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .left .bubble {
+      margin-left: 10px;
+      background: #ffffff;
+    }
+
+    .right .bubble {
+      margin-right: 10px;
+      background: #95ec69;
+    }
+
+    /* 小三角 */
+    .left .bubble::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 12px;
+      border-width: 6px 6px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    .right .bubble::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 12px;
+      border-width: 6px 0 6px 6px;
+      border-style: solid;
+      border-color: transparent transparent transparent #95ec69;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+
+    <div class="message left">
+      <div class="avatar ai">AI</div>
+      <div class="bubble">
+        游客常说“我们随便逛逛就好”，你通常是如何理解这句话的？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar front">前台</div>
+      <div class="bubble">
+        大多不是真的随便，而是“不想太累、也不想被坑”。
+      </div>
+    </div>
+
+    <div class="message left">
+      <div class="avatar ai">AI</div>
+      <div class="bubble">
+        那你通常会通过哪些问题，快速判断他们适合什么玩法？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar front">前台</div>
+      <div class="bubble">
+        我会问三点：打不打算租电动车、今天想拍照多一点还是休息多一点
+      </div>
+    </div>
+
+    <div class="message left">
+      <div class="avatar ai">AI</div>
+      <div class="bubble">
+        有没有你“明确不推荐”的情况？为什么？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar front">前台</div>
+      <div class="bubble">
+        下午三点以后到岛的，我一般不推荐去远端景点，时间赶会很累，体验反而差。
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,12 +1,9 @@
-
-
-
 # Best LLMOps Tools
+
 https://slashdot.org/software/llmops/
 
-
-
 ## DCAI
+
 斯坦福联合苏黎世联邦理工举办了一个为期 2 天的 Data Centric AI Workshop
 https://zhuanlan.zhihu.com/p/435894738
 
@@ -16,24 +13,21 @@ DCBench:https://www.datacentricai.cc/benchmark/
 
 [DVC](https://github.com/iterative/dvc)
 
-	
 # LLM Apps Are Mostly Data Pipelines
-https://meltano.com/blog/llm-apps-are-mostly-data-pipelines/
 
+https://meltano.com/blog/llm-apps-are-mostly-data-pipelines/
 
 ### 数据标注
 
 https://github.com/HumanSignal/label-studio/
 https://labelstud.io/blog/create-a-high-quality-rlhf-dataset/
 
-
 https://github.com/xtreme1-io/xtreme1
 
 ![](images/Xtreme1.webp)
 https://medium.com/multisensory-data-training/xtreme1-rlhf-annotation-tooling-42b352bd509b
 
-
-## FLowise 
+## FLowise
 
 在LangchainJS基础上打造的开源的UI可视化工具，用于自定义LLM工作流，便捷的构建LLM应用。
 
@@ -47,22 +41,18 @@ Langflow是制作LangChain流原型的简单方法。提供拖拽功能快速轻
 
 Langflow基于react-flow设计。
 
-
 体验地址：https://huggingface.co/spaces/Logspace/Langflow
 
 GitHub地址：https://github.com/logspace-ai/langflow
 
 文档地址：https://langflow.org/getting-started/installation
 
-
-
-##  langchain
+## langchain
 
 吴恩达 x LangChain《基于LangChain的大语言模型应用开发》
 https://juejin.cn/post/7248599585735114789
 
 https://juejin.cn/post/7250669238419439673
-
 
 ## 训练、微调
 
@@ -70,15 +60,17 @@ https://github.com/hiyouga/LLaMA-Efficient-Tuning
 
 https://github.com/OptimalScale/LMFlow
 
-
 ## 大模型评估
 
 https://github.com/MLGroupJLU/LLM-eval-survey
 
 PromptBench：https://github.com/microsoft/promptbench
 
-
 ## 大模型推理
+
+### TensorRT-LLM
+
+https://github.com/NVIDIA/TensorRT-LLM
 
 
 https://github.com/NVIDIA/FasterTransformer
@@ -96,7 +88,7 @@ https://github.com/NVIDIA/FasterTransformer
 ### vLLM
 
 面向LLM的高吞吐量、内存高效利用推理服务引擎。
-  
+
 - 使用PagedAttention进行注意力机制中key、value内存的高效管理
 - 支持对请求进行batching处理
 - 使用不同的decoding算法，如parallel sampling, beam search等，提高吞吐量
@@ -106,20 +98,10 @@ https://github.com/NVIDIA/FasterTransformer
 
 ### LightLLM
 
-
-
 ## 服务监控 & 可观测性
 
 Awesome-LLOps:https://github.com/tensorchord/Awesome-LLMOps#observability
 
-
-
-
-
-
-
 ## 商业化产品
+
 https://www.fiddler.ai/llmops
-
-
-

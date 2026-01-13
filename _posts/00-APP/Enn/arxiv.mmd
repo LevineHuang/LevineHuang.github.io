@@ -1,0 +1,55 @@
+graph TD
+    %% --- 实体定义 (Nodes) ---
+    subgraph Core Assets
+        RP[ResearchProject]:::abstract
+        CA[CodeAsset]:::abstract
+        D[Domain]:::abstract
+    end
+
+    subgraph Participants
+        T["Talent (个人)"]:::party
+        O["Org (组织/投资方)"]:::party
+        K["KOL (专家)"]:::party
+    end
+
+    subgraph Dynamics & Versions
+        PV[PaperVersion]:::instance
+        CV[CodeVersion]:::instance
+        MS[MediaSignal]:::signal
+    end
+    
+    %% --- 核心链接 ---
+    
+    %% 1. 递归关系 (技术谱系与学术谱系)
+    CA -- DEPENDS_ON_CODE[dependency type] --> CA
+    RP -- CITED_BY[citation strength] --> RP
+
+    %% 2. 结构与版本关系
+    PV -- IS_VERSION_OF --> RP
+    CV -- IS_CODE_OF --> CA
+    RP -- HAS_ASSET --> CA
+    
+    %% 3. 所有权与领导力
+    RP -- LED_BY_TALENT --> T
+    O -- INVESTED_IN --> RP
+    RP -- OWNED_BY_ORG --> O
+    
+    %% 4. 贡献与角色
+    T -- AUTHORED_VERSION[is_corresponding] --> PV
+    T -- CONTRIBUTED_TO_CODE[is_owner] --> CV
+    T -- AFFILIATED_WITH --> O
+    T -- PREVIOUSLY_WORKED --> O
+
+    %% 5. 外部信号与同步
+    K -- FOLLOWS_ASSET[signal strength] --> CA
+    RP -- GENERATES_SIGNAL --> MS
+    PV -- SYNCHRONIZES_WITH --> CV
+    
+    %% 6. 领域
+    RP -- APPLIES_TO --> D
+
+    %% --- 样式定义 ---
+    classDef abstract fill:#9ECFFF,stroke:#005AAB,stroke-width:2px;
+    classDef instance fill:#B0F5BC,stroke:#008000,stroke-width:2px;
+    classDef party fill:#FFD699,stroke:#CC6600,stroke-width:2px;
+    classDef signal fill:#FFCCAA,stroke:#D35400,stroke-width:2px;

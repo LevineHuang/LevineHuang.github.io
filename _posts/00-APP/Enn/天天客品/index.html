@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>天天客品 · CEO 驾驶舱一页大屏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text-main: #e5e7eb;
+      --text-sub: #94a3b8;
+      --blue: #3b82f6;
+      --orange: #f59e0b;
+      --purple: #8b5cf6;
+      --green: #10b981;
+      --gray: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Inter", Arial, sans-serif;
+      background: radial-gradient(circle at top, #020617, #020617 40%, #010314);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: grid;
+      grid-template-rows: 80px 1fr 40px;
+      height: 100vh;
+      padding: 20px 28px;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .time {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* Main Grid */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #020617, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      color: #020617;
+    }
+
+    .metric {
+      margin-top: 12px;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Themes */
+    .demand h3 { color: var(--blue); }
+    .demand .tag { background: var(--blue); }
+
+    .supply h3 { color: var(--orange); }
+    .supply .tag { background: var(--orange); }
+
+    .delivery h3 { color: var(--purple); }
+    .delivery .tag { background: var(--purple); }
+
+    .outcome h3 { color: var(--green); }
+    .outcome .tag { background: var(--green); }
+
+    .action h3 { color: var(--gray); }
+    .action .tag { background: var(--gray); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="title">天天客品 · CEO 驾驶舱</div>
+      <div class="time">数据更新时间：2025-03-31 10:00</div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="card demand" onclick="location.href='ceo-demand-detail.html'" style="cursor:pointer;">
+        <h3>客户需求 <span class="tag">Demand</span></h3>
+        <div class="metric">
+          <div class="metric-title">当日活跃需求</div>
+          <div class="metric-value">128,450</div>
+          <div class="metric-sub">+12.6% WoW</div>
+        </div>
+        <div class="metric">
+          <div class="metric-title">体验类需求占比</div>
+          <div class="metric-value">46%</div>
+          <div class="metric-sub">场景 / 氛围 / 打卡</div>
+        </div>
+      </div>
+
+      <div class="card supply" onclick="location.href='ceo-supply-detail.html'" style="cursor:pointer;">
+        <h3>供给能力 <span class="tag">Supply</span></h3>
+        <div class="metric">
+          <div class="metric-title">可售商品数</div>
+          <div class="metric-value">9,860</div>
+          <div class="metric-sub">覆盖 23 个港区</div>
+        </div>
+        <div class="metric">
+          <div class="metric-title">优质商家占比</div>
+          <div class="metric-value">72%</div>
+          <div class="metric-sub">履约评级 A 以上</div>
+        </div>
+      </div>
+
+      <div class="card delivery" onclick="location.href='ceo-delivery-detail.html'" style="cursor:pointer;">
+        <h3>交付效率 <span class="tag">Delivery</span></h3>
+        <div class="metric">
+          <div class="metric-title">I2P 平均周期</div>
+          <div class="metric-value">6.4 天</div>
+          <div class="metric-sub">洞察 → 上架</div>
+        </div>
+        <div class="metric">
+          <div class="metric-title">需求满足率</div>
+          <div class="metric-value">81%</div>
+          <div class="metric-sub">核心需求覆盖</div>
+        </div>
+      </div>
+
+      <div class="card outcome" onclick="location.href='ceo-outcome-detail.html'" style="cursor:pointer;">
+        <h3>经营结果 <span class="tag">Outcome</span></h3>
+        <div class="metric">
+          <div class="metric-title">本月 GMV</div>
+          <div class="metric-value">¥3.28 亿</div>
+          <div class="metric-sub">+18.4% MoM</div>
+        </div>
+        <div class="metric">
+          <div class="metric-title">NPS</div>
+          <div class="metric-value">62</div>
+          <div class="metric-sub">行业领先</div>
+        </div>
+      </div>
+
+      <div class="card action" onclick="location.href='ceo-action-detail.html'" style="cursor:pointer;">
+        <h3>决策行动 <span class="tag">Action</span></h3>
+        <div class="metric">
+          <div class="metric-title">重点加码方向</div>
+          <div class="metric-value">夜游经济</div>
+          <div class="metric-sub">需求增速 Top1</div>
+        </div>
+        <div class="metric">
+          <div class="metric-title">资源调整建议</div>
+          <div class="metric-value">+12% 人力</div>
+          <div class="metric-sub">体验产品线</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>天天客品 · 客需驱动的企业级经营智能系统</div>
+      <div>支持区域 / 时间 / 业务线下钻</div>
+    </div>
+
+  </div>
+  </div>
+</body>
+</html>

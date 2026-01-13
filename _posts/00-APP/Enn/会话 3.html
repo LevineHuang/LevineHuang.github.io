@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>微信会话模拟 - AI × 民宿管家</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ededed;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+                   Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", sans-serif;
+    }
+
+    .chat-container {
+      width: 420px;
+      margin: 40px auto;
+      background: #ededed;
+      padding: 16px 12px 24px;
+      box-sizing: border-box;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .message.left {
+      flex-direction: row;
+    }
+
+    .message.right {
+      flex-direction: row-reverse;
+    }
+
+    /* ---------- 头像 ---------- */
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* AI 机器人头像 */
+    .avatar.ai {
+      background: linear-gradient(135deg, #4a90e2, #357ab8);
+    }
+
+    .avatar.ai::before {
+      content: "";
+      width: 22px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 4px;
+      position: absolute;
+      top: 10px;
+    }
+
+    .avatar.ai::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      background: #4a90e2;
+      border-radius: 50%;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      box-shadow: 8px 0 0 #4a90e2;
+    }
+
+    /* 民宿管家头像 */
+    .avatar.host {
+      background: #4caf50;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ---------- 气泡 ---------- */
+    .bubble {
+      max-width: 270px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      line-height: 1.5;
+      font-size: 14px;
+      color: #000;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .left .bubble {
+      margin-left: 10px;
+      background: #ffffff;
+    }
+
+    .right .bubble {
+      margin-right: 10px;
+      background: #95ec69;
+    }
+
+    /* 小三角 */
+    .left .bubble::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 12px;
+      border-width: 6px 6px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    .right .bubble::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 12px;
+      border-width: 6px 0 6px 6px;
+      border-style: solid;
+      border-color: transparent transparent transparent #95ec69;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+
+    <div class="message left">
+      <div class="avatar ai"></div>
+      <div class="bubble">
+        你在接待刚登岛的游客时，通常会先判断他们“最需要解决的第一件事”是什么？比如休息、吃饭、洗澡、拍照、行程确认等。
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar host">管家</div>
+      <div class="bubble">
+        我会先看他们是几点的船、有没有带孩子或老人。中午到的基本都很累，第一件事不是玩，而是“坐下来 + 喝点东西”。
+      </div>
+    </div>
+
+    <div class="message left">
+      <div class="avatar ai"></div>
+      <div class="bubble">
+        如果是中午到达、天气炎热、行李较多的游客，你通常会如何调整原本的服务流程？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar host">管家</div>
+      <div class="bubble">
+        会先让他们不用急着办手续，先坐下喝冰水或凉茶，行李我们帮忙拿。房间如果没好，会先安排休息区，不会让他们站着等。
+      </div>
+    </div>
+
+    <div class="message left">
+      <div class="avatar ai"></div>
+      <div class="bubble">
+        在你看来，这样做对游客的感受有什么明显变化？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar host">管家</div>
+      <div class="bubble">
+        情绪会明显放松，后面推荐行程他们更愿意听，也更信任我们。
+      </div>
+    </div>
+
+    <div class="message left">
+      <div class="avatar ai"></div>
+      <div class="bubble">
+        如果让你总结一句“中午抵达游客的服务原则”，你会怎么说？
+      </div>
+    </div>
+
+    <div class="message right">
+      <div class="avatar host">管家</div>
+      <div class="bubble">
+        先降温、再安顿、最后再谈体验。
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

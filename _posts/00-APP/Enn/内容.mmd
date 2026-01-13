@@ -1,0 +1,36 @@
+graph TD
+    subgraph A[阶段 I: 需求感知 -> 供给缺口识别 (BD 驱动)]
+        A1(C端: 游客需求输入) --> A2(Perception Agent: 需求洞察);
+        A2 --> O_Core;
+        O_Core -- 对比供给 --> A3(Matching Agent: 识别供需缺口);
+        A3 -- 缺口报告/高优任务 --> A4(Governance Agent: 调度伙伴能力);
+        A4 -- 任务分配 --> A5_BD{伙伴能力: BD 团队执行招商};
+        A5_BD -- 签约成功/录入数据 --> B1_Governance;
+    end
+
+    subgraph B[阶段 II: 渠道生态上架与履约 (智能驱动)]
+        B1_Governance{Governance Agent: 资质合规审核};
+        B1_Governance -- 审核通过 --> B2(Content Agent: 预创建/优化内容);
+        B2 --> O_Core;
+        O_Core -- 待上架产品 --> B3(Listing Agent: 渠道同步);
+        B3 --> B4(外部渠道/生态);
+        B4 -- C端交易触发 --> B5(Fulfillment Agent: 交易履约);
+        B5 --> O_Core;
+    end
+
+    subgraph C[阶段 III: 私域运营与进化 (飞轮循环)]
+        O_Core -- 履约状态 --> C1(Retention Agent: 私域运营/复购推荐);
+        C1 --> C2(C端体验反馈/社区分享);
+        C2 --> C3(Feedback Agent: 品质改善建议);
+        C3 --> A4; 
+    end
+
+    O_Core[Ontology Core: 统一对象中心];
+
+    %% Key Agents/Capabilities Connections
+    A2 & A3 & B5 & C1 & C3 --> O_Core;
+    A4 & B1_Governance & B3 --> O_Core;
+
+    %% BD & System Linkage
+    A5_BD -- 业务结果 --> B1_Governance;
+    C3 -- 改善建议/新任务 --> A4;

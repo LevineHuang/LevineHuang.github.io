@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>前台接待服务经验本体图谱 Schema</title>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 30px;
+}
+h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+h2 {
+    margin-top: 30px;
+    color: #38bdf8;
+}
+.section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+.card {
+    background: #020617;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #1e293b;
+}
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #f8fafc;
+}
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 4px 4px 0 0;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #1e293b;
+    color: #93c5fd;
+}
+.relation {
+    font-size: 13px;
+    color: #a5b4fc;
+    margin-top: 8px;
+}
+.arrow {
+    color: #38bdf8;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>前台接待 · 服务经验本体图谱（Schema 示例）</h1>
+<p>展示从前台对话中自动沉淀的判断逻辑、服务策略与风险规避知识</p>
+
+<h2>游客表达与潜在需求</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">Expression</div>
+        “我们随便逛逛就好”
+        <div class="relation">
+            <span class="arrow">implies →</span> HiddenNeed
+        </div>
+        <span class="tag">模糊表达</span>
+    </div>
+
+    <div class="card">
+        <div class="card-title">HiddenNeed</div>
+        不想太累 / 不想踩雷 / 不想排队
+        <span class="tag">体验安全感</span>
+        <span class="tag">轻松节奏</span>
+    </div>
+</div>
+
+<h2>服务情境</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">Context</div>
+        到达时间：15:30 后
+        <br>天气：炎热
+        <br>人流：中高
+        <span class="tag">下午到岛</span>
+        <span class="tag">体力下降</span>
+    </div>
+</div>
+
+<h2>前台判断经验</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">JudgmentRule</div>
+        下午三点后到达，不推荐远端景点
+        <div class="relation">
+            <span class="arrow">triggered_by →</span> Context
+        </div>
+        <span class="tag">时间约束</span>
+        <span class="tag">体验风险判断</span>
+    </div>
+</div>
+
+<h2>服务策略</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">ServiceStrategy</div>
+        推荐近距离 + 可中途返回的玩法
+        <div class="relation">
+            <span class="arrow">leads_to →</span> Outcome
+        </div>
+        <span class="tag">轻玩法</span>
+        <span class="tag">低负担</span>
+    </div>
+
+    <div class="card">
+        <div class="card-title">ServiceStrategy</div>
+        主动劝退远端景点
+        <div class="relation">
+            <span class="arrow">avoids →</span> Risk
+        </div>
+        <span class="tag">反向推荐</span>
+    </div>
+</div>
+
+<h2>风险与结果</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">Risk</div>
+        行程赶、疲惫、差评风险
+        <span class="tag">体验崩塌</span>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Outcome</div>
+        游客放松、信任前台建议
+        <span class="tag">满意度提升</span>
+        <span class="tag">服务温度</span>
+    </div>
+</div>
+
+<h2>知识来源</h2>
+<div class="section">
+    <div class="card">
+        <div class="card-title">Role</div>
+        前台接待
+        <span class="tag">一线经验</span>
+        <span class="tag">高复用价值</span>
+    </div>
+</div>
+
+</body>
+</html>

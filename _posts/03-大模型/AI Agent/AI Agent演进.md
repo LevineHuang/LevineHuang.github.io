@@ -1,7 +1,5 @@
 https://github.com/ysymyth/awesome-language-agents
 
-
-
 ## 人类与AI协同的三种方式
 
 ![](images/人类-AI协同.png)
@@ -12,8 +10,6 @@ https://github.com/ysymyth/awesome-language-agents
 
 第三种模式是「Agent」模式，由人类设定目标并提供资源，这些资源通常是计算能力，然后监督结果。在这种情况下，Agent 承担了大部分工作。
 
-
-
 参考资料：
 
 清华大学周伯文：ChatGPT火爆揭示新一代协同与交互智能的高度重要性
@@ -21,7 +17,6 @@ https://finance.sina.com.cn/tech/roll/2023-02-10/doc-imyfeuvu2916305.shtml
 
 AI 智能体与人类的未来协作方式、合作组织与生产空间
 https://foresightnews.pro/article/detail/42197
-
 
 ## AI Agent
 
@@ -31,7 +26,7 @@ https://foresightnews.pro/article/detail/42197
 
 沿着基于LLM的自主智能体的方向，人们设计了许多有前景的模型，重点是增强LLM的基本能力，如记忆和规划，使其能够刺激人类行动并熟练地承担一系列任务。
 
-![图 1](images/2023-08-25_pic_1692948377084.png)  
+![图 1](images/2023-08-25_pic_1692948377084.png)
 
 虽然表面大模型很火，但是全世界的大厂都暗暗在智能体发力，从智能体相关的论文发布情况可见一斑。
 
@@ -43,13 +38,11 @@ https://foresightnews.pro/article/detail/42197
 
 基于LLM驱动的Agents系统可以分为四个主要部分：记忆、规划、行动和使用工具。
 
-
 来源：https://lilianweng.github.io/posts/2023-06-23-agent/
-
 
 1. 框架2
 
-![图 2](images/2023-08-25_pic_1692948408394.png)  
+![图 2](images/2023-08-25_pic_1692948408394.png)
 
 框架的总体结构如上图所示，它由一个profile模块、一个内存模块、一个计划模块和一个执行模块组成。
 
@@ -82,10 +75,10 @@ In automatic evaluation, we mainly focus on evaluating agent’s ability to gene
 calling results. Specifically, we use the action exactly match score (Action EM) which measures
 whether the agent uses the correct API as the reference gold API, and the ROUGE-L score which measures the similarity between the generated response and the gold answer.
 
-
 ## AI Agent的演进
 
 1. LLM作为一个工具
+
 - 通过提示激活LLM，提取知识
 - 使用外挂知识库增强自己能力
 
@@ -121,6 +114,7 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 4，大型语言模型驱动的agents，很容易让我们形成一种路径依赖，就是过于依赖自然语言让agengts完成对复杂任务的解构与执行；
 
 5，agents的可能形态，其实是八爪鱼，而不是一个人类；
+
 - 从能耗节约的角度来看，如果局部能解决问题（例如组织的某个分支、国家的某个省市，很多事情当地更了解，更知道怎么处理，不一定都需要上报到一个中心点，有中心点来规划、调度解决，充分授权也是一种调度，还是中心化组织。），
 
 最追求系统最优为目标，实现系统层级的自治。
@@ -129,7 +123,6 @@ whether the agent uses the correct API as the reference gold API, and the ROUGE-
 https://www.csail.mit.edu/news/multi-ai-collaboration-helps-reasoning-and-factual-accuracy-large-language-models
 https://composable-models.github.io/llm_debate/
 https://arxiv.org/abs/2305.14325
-
 
 5. 智能体与物理世界的交互（具身智能？）
 
@@ -140,12 +133,12 @@ http://www.aiwaves-agents.com/
 
 6. Agent社区、市场
 
-
 ## 代表性的AI Agent示例
 
-###  Auto-GPT
+### Auto-GPT
 
 #### 简单介绍
+
 AutoGPT是一款开源人工智能应用程序，利用OpenAI的GPT-4语言模型创建完全自主和可定制的人工智能代理。
 
 它于2023年3月30日由Toran Bruce Richards发行。Toran是一名游戏开发商，他创立了一家名为Significant Gravitas的游戏公司。
@@ -153,6 +146,7 @@ AutoGPT是一款开源人工智能应用程序，利用OpenAI的GPT-4语言模�
 AutoGPT能够独立运行，你写下你的目标，AutoGPT为你完成剩下的工作。因此，AutoGPT正在从根本上改变人工智能与人类之间的互动。
 
 #### 工作原理
+
 ![](images/AutoGPT.png)
 来源：https://writesonic.com/blog/what-is-autogpt/
 
@@ -161,9 +155,7 @@ AutoGPT是如何工作的呢？
 AutoGPT基于自主人工智能机制工作，人工智能系统创建不同的人工智能代理来满足特定任务，包括：
 
 - **任务创建代理**：当您在AutoGPT上输入目标时，它是第一个与任务创建代理交互的AI代理。根据您的目标，它将创建一个任务列表，其中包含实现这些目标的步骤，并将其发送给优先级代理。
-
 - **任务优先级排序代理**：在收到任务列表后，优先级排序AI代理在将其发送给执行代理之前，确保序列正确且具有逻辑意义。
-
 - **任务执行代理**：完成优先级排序后，执行代理将完成一个又一个任务。这涉及到利用GPT-4、互联网和其他资源来获得结果。
 
 上述代理也相互通信。因此，当执行代理完成所有任务，但结果不令人满意时，它可以与任务创建代理通信，以创建新的任务列表。这将成为三个代理之间的迭代循环，直到完成所有用户定义的目标。
@@ -179,7 +171,6 @@ AutoGPT基于自主人工智能机制工作，人工智能系统创建不同的�
 最后，该系统还提出了评估，允许人工智能代理纠正错误并克服任何限制。
 
 通过共享这个计算流，AutoGPT可以深入了解它是如何在没有任何用户干预的情况下处理特定问题并克服这些问题的。
-
 
 #### 使用案例
 
@@ -211,13 +202,9 @@ AutoGPT 代表了一种完全自动化的实现方式，试图抵达 AGI 的理�
 
 当人工智能模型通过访问您的系统和互联网自主运行时，您的数据可能会泄露。由于没有安全代理，这是一个问题，在使用AutoGPT时必须小心。
 
-
-
 官网：https://autogpt.net/
 GitHub地址：https://github.com/Significant-Gravitas/Auto-GPT
 Auto-GPT Benchmarks：https://github.com/Significant-Gravitas/Auto-GPT-Benchmarks
-
-
 
 ### HugggingGPT
 
@@ -255,14 +242,12 @@ HuggingGPT是以ChatGPT为控制器、以 HuggingFace模型库中的专家模型
 #### 局限性
 
 1. 效率
-在每个回合中，HuggingGPT需要至少一次和LLM的交互。这些交互很大程度上增加了response的延迟，并且导致用户体验的下降。
-
+   在每个回合中，HuggingGPT需要至少一次和LLM的交互。这些交互很大程度上增加了response的延迟，并且导致用户体验的下降。
 2. 最大文本限制
-受限于LLM能接受的最大文本数量，HuggingGPT也面临着最大文本长度限制的问题。作者通过只追踪任务规划阶段的对话文本来减少文本。
-
+   受限于LLM能接受的最大文本数量，HuggingGPT也面临着最大文本长度限制的问题。作者通过只追踪任务规划阶段的对话文本来减少文本。
 3. 稳定性
-LM也许会不听指令
-专家模型也许会不受控
+   LM也许会不听指令
+   专家模型也许会不受控
 
 参考资源：
 
@@ -282,7 +267,6 @@ Tool use是语言模型更加高级的能力。Tool learning旨在释放大规�
 
 开源大模型执行高级任务的能力依旧有明显不足，例如遵循人类任务指令去调用外部工具（tool）。造成这种现象的原因是目前开源大模型的instruction tuning很大程度集中于基础语言任务而不是关于关于工具的使用。
 
-
 ### Gorilla LLM
 
 Gorilla 是一种先进的大型语言模型 (LLM)，旨在与各种 API 有效交互，从而增强 LLM 在实际应用中的功能。
@@ -298,22 +282,12 @@ Gorilla 是一种先进的大型语言模型 (LLM)，旨在与各种 API 有效�
 ![](images/Gorilla1.png)
 
 - 用户提示：用户提供自然语言提示，描述他们希望使用 API 实现的特定任务或目标。
-
 - 检索（可选）：在检索模式下，Gorilla 使用文档检索器（例如 BM25 或 GPT-Index）从数据库中获取最新的 API 文档。 然后，该文档会与用户提示连接起来，并附有一条消息，指示 Gorilla 使用它作为参考。
-
 - API 调用生成：Gorilla 处理用户提示（以及检索到的文档，如果适用）以生成满足用户任务或目标的适当 API 调用。 这是通过 Gorilla 经过微调的 LLaMA-7B 模型实现的，该模型专为 API 调用而设计。
-
 - 输出：Gorilla 将生成的 API 调用返回给用户，然后可用于与所需的 API 进行交互并完成指定的任务。
-
-
-### 
 
 TPTU: Task Planning and Tool Usage of Large Language Model-based AI Agents
 https://cz5waila03cyo0tux1owpyofgoryroob.aminersz.cn/82/2C/80/822C8053CEF12BA489352B68AB3794EE.pdf
-
-
-
-
 
 ## 制作工具
 
@@ -339,8 +313,7 @@ arXiv preprint arXiv:2304.09433, 2023.
 [91] W. Zhang, Y. Shen, W. Lu, and Y. Zhuang, “Data-copilot: Bridging billions of data and humans
 with autonomous workflow,” arXiv preprint arXiv:2306.07209, 2023.
 
-
-###  Agent 思维克隆
+### Agent 思维克隆
 
 思维克隆Agent可以实现人工智能能力的革命性飞跃。 第一次，代理人不仅会盲目地模仿人类行为，还会深入了解这些行为背后的潜在思维过程。 正如语言改变了人类的认知一样，教代理人用自然语言思考可以极大地扩展他们的推理、计划和一般智力。
 
@@ -354,22 +327,15 @@ with autonomous workflow,” arXiv preprint arXiv:2306.07209, 2023.
 
 Github链接：https://github.com/ShengranHu/Thought-Cloning
 
-
-
-
-
 ### AutoCorp:自动化品牌营销公司
-
 
 ### MetaGPT:软件开发
 
 http://www.aiwaves-agents.com/
 https://github.com/aiwaves-cn/agents
 
-
 - Agent + SOP
 - Agent + Human
-
 
 ### GPTeam：基于Agents的自动化团队
 
@@ -398,10 +364,12 @@ https://github.com/aiwaves-cn/agents
 ## Multi-Agent的协调潜力
 
 multi-agent协作完成的任务有以下情形：
+
 1. 多个Agent从不同视角，去完成同一个任务；
 2. 多个Agent协作，去完成一个任务的不同子任务，或任务流程的不同环节。
 
 在multi-agent环节中，Agent之间的交互方式可以分为以下两种：
+
 - 互补性合作交互
 - 对抗性互动促进进步
 
@@ -411,14 +379,11 @@ multi-agent协作完成的任务有以下情形：
 协作多智能体系统是实际应用中部署最广泛的模式。在这样的系统中，Agent评估其他Agent的需求和能力，并积极寻求
 合作行动和与他们共享信息。这种方法产生了许多潜在的好处，包括提高任务效率、集体决策改进，以及解决单个智能体无法独立解决的复杂现实世界问题，最终实现协同互补的目标。在当前基于LLM的多智能体系统中，Agent之间的交流主要采用自然语言，这被认为是最自然、最人性化的互动形式。
 
-
-
     **无序合作**：当系统中有三个或三个以上的Agent时，每个Agent都可以自由地公开表达自己的观点和意见。他们可以提供反馈和建议，以修改与当前任务相关的反应。整个讨论过程不受控制，没有特定的顺序，也没有引入标准化的协作工作流程。
 
     一个潜在的解决方案是在multi-Agent系统中引入一个专门的协调Agent，负责整合和组织所有Agent的响应，从而更新最终答案。然而，整合大量反馈数据并提取有价值的见解对协调Agent来说是一个巨大的挑战。此外，多数表决也可以作为做出适当决策的有效方法。
 
     **有序合作**：当系统中的Agent遵守特定规则时，例如按顺序逐一发表意见，下游Agent只需关注上游的产出。这样，任务完成效率就会大大提高，整个讨论过程也会变得井然有序。
-
 
 **对抗性互动促进式multi-agent系统**
 研究人员越来越认识到，将博弈论中的概念引入系统有助于更稳健、更高效的行为。在竞争环境中，Agent可以通过动态互动快速调整策略，努力选择最有利或最合理的行动来应对其他Agent引起的变化。
@@ -426,7 +391,6 @@ multi-agent协作完成的任务有以下情形：
 ### ChatLLM network
 
 Agent之间如何通信？
-
 
 #### 工作原理
 
@@ -440,14 +404,11 @@ Agent之间如何通信？
 
 与现实生活中的场景类似，领导者能够比员工更早地拿到正确答案验证自己的输出。如果一个领导不正确，他或她会命令他的每个员工修改自己的想法。考虑到这些反馈，员工将更有效地提高相应的反应。
 
-
 3、引入了一种 dropout 机制，以管理每个对话式语言模型的输入，从而防止信息过载。在多次迭代的前向和反向传播之后，所有模型在神经网络中协作，作为领导者或员工，从而提高整体性能。
 
 类似地，如果一个领导者拥有太多的员工，他们可能难以处理所有员工的想法。同样，如果一个员工拥有太多的领导者，他们可能难以满足所有领导者的需求。因此，根据整个网络的结构，通过引入dropout机制，允许每个基于对话的语言模型随机接收来自其他模型数量有限的消息，从而确保总体输入控制在一定范围内。
 
-
 实验中，第一层由三个 ChatGPT 组成，第二层由一个 ChatGPT 组成。
-
 
 #### Agent之间协作方式
 
@@ -456,7 +417,6 @@ Agent之间通信模式比较单一，模型之间通过文本传输通信。
 -- 反向：根据答案正确与否，回传对应的prompt。
 
 同一层的多个Agent是无先后发言顺序的。
-
 
 疑问：
 网络中要学习的参数是什么？
@@ -468,6 +428,7 @@ Agent之间通信模式比较单一，模型之间通过文本传输通信。
 ### Blind Judgement
 
 #### 工作原理
+
 一种基于 Transformer 的多智能体系统，用于模拟 2010-2016 年美国最高法院的司法裁决。
 
 该多智能体系统由9个 GPT-2 模型组成，分别代表9位法官。每个单独的法官模型都使用对应法官大约在 2015 年撰写的意见构建的提示进行训练，提示的结构类似于 Python 字典。
@@ -480,33 +441,24 @@ Agent之间通信模式比较单一，模型之间通过文本传输通信。
 
 在 96 个未用于训练的真实案例中测试了该多智能体系统，系统预测真实世界最高法院的裁决具有比随机更好的准确性。
 
-
 #### Agent之间协作方式
 
 单个Agent做出自己的判断，将结果单向发送给结果汇总节点，进行多数投票决定最终结果。
 
-
 论文标题：Blind Judgement: Agent-Based Supreme Court Modelling With GPT
 下载地址：https://arxiv.org/pdf/2301.05327.pdf
 
-
-
 ### CAMEL
-
-
 
 论文标题：CAMEL: Communicative Agents for "Mind" Exploration of Large Scale Language Model Society
 GitHub地址：https://github.com/camel-ai/camel
 产品官网：https://www.camel-ai.org/home
 
-
-
 ### 语言代理的认知架构
-Cognitive Architectures for Language Agents 
+
+Cognitive Architectures for Language Agents
 
 近期的努力已经将大型语言模型（LLMs）与外部资源（例如，互联网）或内部控制流（例如，提示链）结合起来，用于需要基础或推理的任务。然而，这些努力主要是零散的，缺乏一个系统性的框架来构建一个完全成熟的语言代理。为了解决这一挑战，我们借鉴了符号人工智能中代理设计的丰富历史，以开发一个新一代认知语言代理的蓝图。我们首先展示LLMs具有与产生系统相同的许多属性，以及改进它们的基础或推理的最新努力反映了围绕产生系统构建的认知架构的发展。然后，我们提出了语言代理的认知架构（CoALA），这是一个概念框架，用于将基于LLMs的推理、基础、学习和决策的多种方法系统化为框架中的语言代理的实例。最后，我们使用CoALA框架来突出显示差距并提出未来更有能力的语言代理的可行方向。
-
-
 
 ### ProAgent
 
@@ -514,22 +466,23 @@ ProAgent，这是一个新颖的框架，利用大型语言模型（LLMs）来�
 
 我们提出的ProAgent框架概述，包括协调任务工作流程（左侧）和ProAgent管道的内部细节（右侧）。ProAgent开始其操作，将初始状态转化为自然语言。一个大型语言模型（Planner）熟练地分析提供的语言状态，结合存储在内存中的历史信息。这个分析过程允许模型识别队友的意图，并相应地设计代理的高级技能。通过信念校正机制来验证预测的意图，该机制涉及将其与队友代理的实际行为进行比较。在技能失败的情况下，将召唤验证器来评估技能的前提条件，并为遇到的问题提供详细的解释。如果需要，ProAgent将进入重新计划循环，启动重新校准过程。另一方面，如果认为技能是可行的，控制器将进一步将其分解为多个在环境中执行的执行动作。
 
-
 ### AGENTS
 
-![图 0](images/2023-09-28_pic_1695881941021.png)  
-
+![图 0](images/2023-09-28_pic_1695881941021.png)
 
 ### AgentVerse
 
 https://github.com/OpenBMB/AgentVerse
 
 
+## AutoGen
+
+[AutoGen](./AutoGen.md)
+
 ## 与物理世界的交互
 
 Language to Rewards for Robotic Skill Synthesis
 Google DeepMind的研究论文
-
 
 ## 智能体与人的协作
 
@@ -543,12 +496,9 @@ http://demo.agentsims.com/
 
 关于ai小镇类的agent如果作为一个客户端产品，开放给所有用户，先不考虑成本，真的每个用户有一个agent，抛开好奇心初始的驱动力后，这样的产品生命力在哪里，到底解决什么问题，
 
-
-
 ## 参考资料
 
 LLM Powered Autonomous Agents
 英文：https://lilianweng.github.io/posts/2023-06-23-agent/
 
 中文：https://mp.weixin.qq.com/s/Q9IrNVSN_ol16Ckv7v_VMw
-

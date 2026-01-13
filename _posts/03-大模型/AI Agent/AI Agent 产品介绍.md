@@ -1,5 +1,3 @@
-
-
 商汤AI Agent,任务规划和工具使用能力
 https://mp.weixin.qq.com/s/afvI2ieoLP-pcifXQMAyUQ
 
@@ -17,7 +15,6 @@ Dify
 ## VoiceFlow
 
 ## GenWorlds
-
 
 ### 多智能体存在的空间：World
 
@@ -71,6 +68,3 @@ Agent通过Simulation Socket服务器发送事件来与其环境交互。他们�
 Agent可以是多种多样的，只要他们能够理解World中的通信协议（交流语言），与World通信。
 
 [](images/genworld-agent1.webp)
-
-
-
