@@ -1,0 +1,52 @@
+graph TD
+    %% 定义样式
+    classDef agent fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef env fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+    classDef micro fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    classDef macro fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef optim fill:#ffebee,stroke:#c62828,stroke-width:2px;
+
+    subgraph Interaction_Loop ["""交互循环 (Episode)"""]
+        Start((任务开始)) --> Obs[获取环境状态 S_t]
+        Obs --> Agent[AI Agent 策略网络 Actor]
+        
+        %% 微观层：对抗性预测
+        subgraph Micro_Level_Incentive [微观层：对抗性惊奇奖励]
+            Agent -- 历史上下文 h_t --> Predictor[对抗性预测模型 Predictor]
+            Predictor -- 预测概率分布 P --> CalcSurprise[计算惊奇度 S = -log P]
+            Agent -- 实际动作 a_t --> CalcSurprise
+            CalcSurprise --> StepReward[生成单步内在奖励 r_int]
+        end
+        
+        Agent -- 执行动作 a_t --> Environment[外部交互环境<br>Web/DB/Code]
+        Environment -- 新状态 S_t+1 --> Obs
+        Environment -- 任务进度/状态快照 --> StateCheck{任务结束?}
+    end
+
+    StateCheck -- 否 --> Obs
+    StateCheck -- 是 --> Trajectory[提取完整轨迹 Tau]
+
+    %% 宏观层：拓扑稀缺性
+    subgraph Macro_Level_Incentive [宏观层：行为拓扑稀缺奖励]
+        Trajectory --> GraphBuilder[工具调用拓扑图构建]
+        GraphBuilder --> Encoder[图指纹编码器 GNN]
+        Encoder -- 行为指纹 V --> HistoryDB[(历史成功轨迹库)]
+        HistoryDB -- 计算局部密度 --> ScarcityCalc[稀缺性系数计算 Alpha]
+        ScarcityCalc --> MacroReward[生成轨迹级稀缺奖励 R_scarcity]
+    end
+
+    %% 优化层
+    subgraph Optimization [策略优化]
+        Environment -- 任务成败结果 --> OutcomeReward[结果奖励 R_outcome]
+        StepReward --> TotalCalc[总奖励聚合 R_total]
+        MacroReward --> TotalCalc
+        OutcomeReward --> TotalCalc
+        TotalCalc --> PPO[PPO 强化学习算法]
+        PPO -- 更新参数 Theta --> Agent
+    end
+
+    class Agent agent;
+    class Environment env;
+    class Predictor,CalcSurprise,StepReward micro;
+    class GraphBuilder,Encoder,HistoryDB,ScarcityCalc,MacroReward macro;
+    class PPO,TotalCalc,OutcomeReward optim;

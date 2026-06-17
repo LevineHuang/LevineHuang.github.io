@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant Context as 历史上下文 (h_t)
+    participant Predictor as 预测者模型 (Critic)
+    participant Agent as 执行者 Agent (Actor)
+    participant Reward as 奖励引擎
+
+    Note over Context, Reward: 此时处于第 t 步决策时刻
+
+    par 并行计算
+        Context->>Predictor: 输入当前上下文
+        Predictor->>Predictor: 推理下一步动作概率分布 P(a)
+        Predictor-->>Reward: 输出分布 P
+    and
+        Context->>Agent: 输入当前上下文
+        Agent->>Agent: 策略采样
+        Agent-->>Reward: 输出实际动作 a_real
+    end
+
+    Reward->>Reward: 提取实际动作的预测概率: p = P(a_real)
+    
+    alt 动作落入俗套 (p > 阈值)
+        Reward->>Reward: 计算惊奇度 S = -log(p) (值较小)
+        Reward-->>Agent: 反馈：低内在奖励 (鼓励改变)
+    else 动作出其不意 (p < 阈值)
+        Reward->>Reward: 计算惊奇度 S = -log(p) (值较大)
+        Reward-->>Agent: 反馈：高内在奖励 (High Surprise!)
+    end

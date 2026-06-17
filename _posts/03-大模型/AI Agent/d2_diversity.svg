@@ -1,0 +1,64 @@
+<svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif">
+  <rect width="1100" height="620" fill="#fbfcfe"/>
+
+  <!-- Title -->
+  <text x="550" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#1e293b">图2　多样性即收益：模糊度分解（Ambiguity Decomposition）</text>
+  <text x="550" y="64" text-anchor="middle" font-size="14" fill="#64748b">两个模型的"错误区域"重叠越少，融合后能被互相纠正的部分就越大</text>
+
+  <!-- Panel 1: Model A alone -->
+  <g>
+    <rect x="40" y="100" width="300" height="300" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="190" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">① 模型 A 单独作答</text>
+    <circle cx="190" cy="250" r="95" fill="#ef4444" fill-opacity="0.32" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="190" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">A 犯错的</text>
+    <text x="190" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">任务集合</text>
+    <text x="190" y="370" text-anchor="middle" font-size="12.5" fill="#64748b">个体误差 = 红色区域面积</text>
+    <text x="190" y="388" text-anchor="middle" font-size="12.5" fill="#64748b">（DRACO 上约 35–55%）</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M345,250 L390,250" stroke="#94a3b8" stroke-width="2.5" fill="none" marker-end="url(#arrow2)"/>
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 2: A and B overlap -->
+  <g>
+    <rect x="400" y="100" width="300" height="300" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="550" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">② 引入模型 B（架构/采样不同）</text>
+    <circle cx="510" cy="250" r="95" fill="#ef4444" fill-opacity="0.32" stroke="#dc2626" stroke-width="1.5"/>
+    <circle cx="600" cy="250" r="95" fill="#3b82f6" fill-opacity="0.32" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="475" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">A 错</text>
+    <text x="638" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">B 错</text>
+    <text x="555" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">A∩B</text>
+    <text x="555" y="270" text-anchor="middle" font-size="11" fill="#581c87">两者都错</text>
+    <text x="550" y="378" text-anchor="middle" font-size="12.5" fill="#64748b">非重叠部分 = 至少一个对</text>
+    <text x="550" y="396" text-anchor="middle" font-size="12.5" fill="#64748b">→ 这就是"分歧度"，融合的可纠正空间</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M705,250 L750,250" stroke="#94a3b8" stroke-width="2.5" fill="none" marker-end="url(#arrow2)"/>
+
+  <!-- Panel 3: fused result -->
+  <g>
+    <rect x="760" y="100" width="300" height="300" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="910" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">③ 裁判综合后的残余误差</text>
+    <!-- big light green correct area -->
+    <circle cx="910" cy="250" r="110" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+    <!-- small purple residual overlap -->
+    <ellipse cx="910" cy="250" rx="34" ry="42" fill="#a78bfa" fill-opacity="0.55" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="910" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">A∩B</text>
+    <text x="910" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">残余</text>
+    <text x="910" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">✓ 已被另一模型纠正</text>
+    <text x="910" y="370" text-anchor="middle" font-size="12.5" fill="#64748b">融合误差 ≈ 双方共同犯错的交集</text>
+    <text x="910" y="388" text-anchor="middle" font-size="12.5" fill="#64748b">（远小于任一单模型的误差）</text>
+  </g>
+
+  <!-- Formula box -->
+  <rect x="150" y="450" width="800" height="120" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="550" y="485" text-anchor="middle" font-size="17" font-weight="700" fill="#3730a3">集成误差　≈　个体模型的平均误差　－　多样性（分歧度）</text>
+  <text x="550" y="515" text-anchor="middle" font-size="13.5" fill="#4338ca">分歧度 = 错误集合中"非重叠"的部分；只要有合理的聚合机制（裁判模型），</text>
+  <text x="550" y="538" text-anchor="middle" font-size="13.5" fill="#4338ca">分歧度本身就会被直接"减去"——这正是 Opus+Opus 自融合也能提升 6.7 分的数学根源。</text>
+</svg>

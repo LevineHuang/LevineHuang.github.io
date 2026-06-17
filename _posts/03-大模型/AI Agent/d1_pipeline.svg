@@ -1,0 +1,110 @@
+<svg viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="800" fill="#fbfcfe"/>
+
+  <!-- Title -->
+  <text x="500" y="40" text-anchor="middle" font-size="23" font-weight="700" fill="#1e293b">图1　Fusion 流水线：从并行探索到结构化综合</text>
+  <text x="500" y="66" text-anchor="middle" font-size="14" fill="#64748b">"诊断—综合"两段式架构，对应集成学习中的 stacking（裁判模型即元学习器）</text>
+
+  <!-- User Query -->
+  <rect x="400" y="90" width="200" height="48" rx="10" fill="#1e293b"/>
+  <text x="500" y="120" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">用户 Query</text>
+
+  <!-- arrows query -> panel models -->
+  <path d="M460,138 L210,178" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M500,138 L500,178" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M540,138 L800,178" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Panel models -->
+  <g>
+    <rect x="60" y="178" width="280" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="200" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">面板模型 A</text>
+    <text x="200" y="228" text-anchor="middle" font-size="12" fill="#1e40af">+ Web Search / Web Fetch</text>
+    <text x="200" y="248" text-anchor="middle" font-size="12" fill="#1e40af">独立检索路径 → 草稿 A</text>
+    <text x="200" y="266" text-anchor="middle" font-size="11" fill="#3b82f6">(可信源 / 论证结构 各不相同)</text>
+  </g>
+  <g>
+    <rect x="360" y="178" width="280" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="500" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">面板模型 B</text>
+    <text x="500" y="228" text-anchor="middle" font-size="12" fill="#1e40af">+ Web Search / Web Fetch</text>
+    <text x="500" y="248" text-anchor="middle" font-size="12" fill="#1e40af">独立检索路径 → 草稿 B</text>
+    <text x="500" y="266" text-anchor="middle" font-size="11" fill="#3b82f6">(可信源 / 论证结构 各不相同)</text>
+  </g>
+  <g>
+    <rect x="660" y="178" width="280" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="800" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">面板模型 C ...</text>
+    <text x="800" y="228" text-anchor="middle" font-size="12" fill="#1e40af">+ Web Search / Web Fetch</text>
+    <text x="800" y="248" text-anchor="middle" font-size="12" fill="#1e40af">独立检索路径 → 草稿 C</text>
+    <text x="800" y="266" text-anchor="middle" font-size="11" fill="#3b82f6">(可信源 / 论证结构 各不相同)</text>
+  </g>
+
+  <!-- side label: parallel exploration -->
+  <rect x="60" y="296" width="880" height="2" fill="none"/>
+  <text x="500" y="305" text-anchor="middle" font-size="13" fill="#94a3b8" font-style="italic">① 并行探索：拓宽搜索树覆盖面，错误彼此不完全相关</text>
+
+  <!-- arrows panel -> judge -->
+  <path d="M200,278 L470,355" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M500,278 L500,355" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M800,278 L530,355" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Judge model -->
+  <rect x="340" y="362" width="320" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="500" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">裁判模型（Judge）</text>
+  <text x="500" y="414" text-anchor="middle" font-size="12" fill="#b45309">阅读 A / B / C 全部草稿，逐项比对</text>
+
+  <!-- side label -->
+  <text x="500" y="468" text-anchor="middle" font-size="13" fill="#94a3b8" font-style="italic">② 结构化诊断：把"多份草稿的差异"转译为可操作的元信息</text>
+
+  <!-- arrow judge -> structured analysis -->
+  <path d="M500,436 L500,478" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- structured analysis box -->
+  <rect x="60" y="480" width="880" height="130" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="500" y="506" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">结构化分析（元数据 / Meta-Analysis）</text>
+
+  <!-- 5 tags -->
+  <g>
+    <rect x="80"  y="525" width="158" height="65" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="159" y="552" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">共识点</text>
+    <text x="159" y="572" text-anchor="middle" font-size="10.5" fill="#6d28d9">多个模型一致认同</text>
+
+    <rect x="252" y="525" width="158" height="65" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="331" y="552" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">矛盾点</text>
+    <text x="331" y="572" text-anchor="middle" font-size="10.5" fill="#6d28d9">需核实/取舍的冲突</text>
+
+    <rect x="424" y="525" width="158" height="65" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="503" y="552" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">部分覆盖</text>
+    <text x="503" y="572" text-anchor="middle" font-size="10.5" fill="#6d28d9">谁覆盖了哪部分</text>
+
+    <rect x="596" y="525" width="158" height="65" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="675" y="552" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">独有洞见</text>
+    <text x="675" y="572" text-anchor="middle" font-size="10.5" fill="#6d28d9">某模型独家发现</text>
+
+    <rect x="768" y="525" width="158" height="65" rx="8" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="847" y="552" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">盲点</text>
+    <text x="847" y="572" text-anchor="middle" font-size="10.5" fill="#6d28d9">全员皆未覆盖</text>
+  </g>
+
+  <!-- arrow structured analysis -> synthesizer -->
+  <path d="M500,610 L500,652" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- side label -->
+  <text x="500" y="644" text-anchor="middle" font-size="13" fill="#94a3b8" font-style="italic">③ 二阶反思：基于元分析重写答案，而非简单拼接或投票</text>
+
+  <!-- Synthesizer -->
+  <rect x="340" y="654" width="320" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="500" y="684" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">综合者（Synthesizer）</text>
+  <text x="500" y="706" text-anchor="middle" font-size="12" fill="#b45309">采纳共识、裁决矛盾、补齐盲点、纳入独有洞见</text>
+
+  <!-- arrow synthesizer -> final -->
+  <path d="M500,722 L500,752" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Final answer -->
+  <rect x="370" y="754" width="260" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="500" y="780" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">最终答案（单一、连贯、可追溯）</text>
+</svg>

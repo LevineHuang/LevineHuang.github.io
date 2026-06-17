@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>海岛疗愈 · 爸妈专属度假</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",Arial;
+}
+
+body{
+  background:#f2f4f7;
+  color:#333;
+  padding-bottom:80px;
+}
+
+/* ===== 顶部沉浸式大图 ===== */
+.banner{
+  height:230px;
+  background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600")
+  center/cover no-repeat;
+  position:relative;
+  color:#fff;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.1));
+}
+
+.banner-text{
+  position:absolute;
+  bottom:18px;
+  left:14px;
+}
+
+.banner-text h1{
+  font-size:20px;
+  font-weight:600;
+}
+
+.banner-text p{
+  font-size:13px;
+  opacity:.95;
+}
+
+/* ===== 标题价格区 ===== */
+.header{
+  background:#fff;
+  padding:14px;
+  margin-bottom:10px;
+}
+
+.title{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.desc{
+  font-size:13px;
+  color:#666;
+  line-height:1.4;
+}
+
+.price{
+  margin-top:10px;
+  color:#ff4d30;
+  font-size:22px;
+  font-weight:700;
+}
+
+.price span{
+  font-size:12px;
+  color:#999;
+  font-weight:400;
+}
+
+/* ===== 权益标签 ===== */
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:10px;
+}
+
+.tag{
+  background:#eef6ff;
+  color:#2979ff;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:12px;
+}
+
+/* ===== 卡片模块 ===== */
+.section{
+  background:#fff;
+  padding:12px;
+  margin-bottom:10px;
+}
+
+.section-title{
+  font-size:15px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+/* 图文列表 */
+.item{
+  display:flex;
+  margin-bottom:12px;
+}
+
+.item img{
+  width:90px;
+  height:68px;
+  border-radius:10px;
+  object-fit:cover;
+  margin-right:10px;
+}
+
+.item-text{
+  font-size:13px;
+  color:#444;
+  line-height:1.4;
+}
+
+/* 六要素宫格 */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+
+.badge{
+  background:#fafafa;
+  border-radius:12px;
+  padding:10px 4px;
+  text-align:center;
+  font-size:12px;
+  box-shadow:0 3px 8px rgba(0,0,0,.05);
+}
+
+/* ===== 底部按钮 ===== */
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#fff;
+  padding:10px 12px;
+  box-shadow:0 -2px 8px rgba(0,0,0,.08);
+}
+
+.btn{
+  width:100%;
+  height:46px;
+  border:none;
+  border-radius:26px;
+  background:linear-gradient(90deg,#ff7a45,#ff4d30);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 顶部大图 -->
+<div class="banner">
+  <div class="overlay"></div>
+  <div class="banner-text">
+    <h1>海岛疗愈 · 爸妈专属度假</h1>
+    <p>3天2晚 私享品质 · 慢生活康养假期</p>
+  </div>
+</div>
+
+<!-- 标题价格 -->
+<div class="header">
+  <div class="title">品质私享版｜专为带父母度假设计</div>
+  <div class="desc">
+    海景酒店｜私家商务车｜1v1向导｜旅拍视频｜康养理疗<br>
+    把旅行升级为真正的度假生活方式
+  </div>
+
+  <div class="price">¥4599 起 <span>/人</span></div>
+
+  <div class="tags">
+    <div class="tag">私家车接送</div>
+    <div class="tag">海景酒店</div>
+    <div class="tag">旅拍视频</div>
+    <div class="tag">1v1向导</div>
+    <div class="tag">康养理疗</div>
+  </div>
+</div>
+
+<!-- 六要素 -->
+<div class="section">
+  <div class="section-title">产品包含</div>
+  <div class="grid">
+    <div class="badge">🏨 海景阳台酒店</div>
+    <div class="badge">🍲 私房养生餐</div>
+    <div class="badge">🚘 私家商务车</div>
+    <div class="badge">🌊 火山海岸慢游</div>
+    <div class="badge">📸 旅拍视频</div>
+    <div class="badge">🤝 专属向导</div>
+  </div>
+</div>
+
+<!-- 行程亮点 -->
+<div class="section">
+  <div class="section-title">度假体验亮点</div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1519821172141-b5d8d5d1d1a0?q=80&w=800">
+    <div class="item-text">
+      <b>海景阳台慢生活</b><br>
+      下午茶看海发呆，真正住进度假时光
+    </div>
+  </div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800">
+    <div class="item-text">
+      <b>家庭海鲜私宴</b><br>
+      赶海成果现场加工，全家共享专属晚宴
+    </div>
+  </div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=800">
+    <div class="item-text">
+      <b>康养理疗体验</b><br>
+      沙滩轻按摩/足浴放松，照顾父母身体状态
+    </div>
+  </div>
+
+</div>
+
+<!-- 情感陪伴 -->
+<div class="section">
+  <div class="section-title">情感陪伴服务</div>
+  <div style="font-size:13px;color:#555;line-height:1.6;">
+    ✓ 专属摄影师旅拍 + 家庭纪念短片<br>
+    ✓ 1v1家庭向导全程照顾长辈节奏<br>
+    ✓ 半天游玩 + 半天休息，不赶行程<br>
+    ✓ 离岛前赠送精装家庭纪念相册
+  </div>
+</div>
+
+<!-- 底部按钮 -->
+<div class="footer">
+  <button class="btn">立即咨询 · 定制爸妈专属度假</button>
+</div>
+
+</body>
+</html>

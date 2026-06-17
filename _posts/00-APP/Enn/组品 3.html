@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>陪父母慢慢看海</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",Arial;
+}
+
+body{
+  background:#f5f6f8;
+  color:#333;
+}
+
+/* 顶部大图 */
+.banner{
+  width:100%;
+  height:210px;
+  background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200")
+  center/cover no-repeat;
+  position:relative;
+}
+
+.tag{
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  padding:4px 10px;
+  border-radius:12px;
+  font-size:12px;
+}
+
+/* 标题区域 */
+.header{
+  background:#fff;
+  padding:14px;
+  margin-bottom:10px;
+}
+
+.title{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  font-size:13px;
+  color:#666;
+  line-height:1.4;
+}
+
+.price{
+  margin-top:8px;
+  color:#ff5a3c;
+  font-size:20px;
+  font-weight:700;
+}
+
+/* 模块卡片 */
+.section{
+  background:#fff;
+  margin-bottom:10px;
+  padding:12px;
+}
+
+.section-title{
+  font-size:15px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+/* 行程列表样式 */
+.item{
+  display:flex;
+  margin-bottom:10px;
+}
+
+.item img{
+  width:84px;
+  height:64px;
+  border-radius:8px;
+  object-fit:cover;
+  margin-right:10px;
+}
+
+.item-text{
+  font-size:13px;
+  color:#444;
+  line-height:1.4;
+}
+
+/* 六要素标签 */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+
+.badge{
+  background:#f7f9fb;
+  text-align:center;
+  padding:8px 4px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+/* 底部按钮 */
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#fff;
+  padding:10px;
+  box-shadow:0 -2px 8px rgba(0,0,0,.08);
+}
+
+.btn{
+  width:100%;
+  height:44px;
+  background:linear-gradient(90deg,#ff7a45,#ff5a3c);
+  border:none;
+  border-radius:24px;
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 顶图 -->
+<div class="banner">
+  <div class="tag">涠洲岛 · 慢节奏海岛度假</div>
+</div>
+
+<!-- 标题+价格 -->
+<div class="header">
+  <div class="title">3天2晚「陪父母慢慢看海」轻养陪伴假期</div>
+  <div class="subtitle">
+    慢节奏观光｜康养餐食｜家庭摄影｜1v1陪伴向导<br>
+    专为带父母出游设计的轻松型度假组合
+  </div>
+  <div class="price">¥2999 起 / 人</div>
+</div>
+
+<!-- 六要素一体化 -->
+<div class="section">
+  <div class="section-title">产品包含</div>
+  <div class="grid">
+    <div class="badge">🏡 海景民宿</div>
+    <div class="badge">🍲 养生餐食</div>
+    <div class="badge">🚗 专属观光车</div>
+    <div class="badge">🌊 赶海日落</div>
+    <div class="badge">❤️ 摄影纪念册</div>
+    <div class="badge">🤝 陪伴向导</div>
+  </div>
+</div>
+
+<!-- 行程亮点（图文列表，类似你截图） -->
+<div class="section">
+  <div class="section-title">行程亮点</div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=800">
+    <div class="item-text">
+      <b>滴水丹屏日落散步</b><br>
+      看海发呆、慢慢走，陪父母拍下时光对比照
+    </div>
+  </div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800">
+    <div class="item-text">
+      <b>家庭赶海体验</b><br>
+      全家协作捡海鲜，餐厅加工成专属海鲜宴
+    </div>
+  </div>
+
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=800">
+    <div class="item-text">
+      <b>火山海岸慢游 + 教堂故事</b><br>
+      平缓路线观光，向导讲述老涠洲岛故事
+    </div>
+  </div>
+
+</div>
+
+<!-- 情感价值 -->
+<div class="section">
+  <div class="section-title">情感陪伴服务</div>
+  <div style="font-size:13px;color:#555;line-height:1.6;">
+    ✓ 专属亲子陪伴向导全程照顾长辈节奏<br>
+    ✓ 免费家庭旅拍 + 纪念相册<br>
+    ✓ 半天游玩 + 半天休息，不赶不累<br>
+    ✓ 把旅行变成真正的陪伴时光
+  </div>
+</div>
+
+<!-- 底部CTA -->
+<div class="footer">
+  <button class="btn">立即咨询 / 定制行程</button>
+</div>
+
+</body>
+</html>

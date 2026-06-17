@@ -1,0 +1,27 @@
+graph LR
+    %% 定义阶段
+    subgraph Step1_Abstraction [S1: 动作抽象化]
+        RawLog[原始轨迹日志<br>Search'Apple', Read'Wiki'...] --> Filter[过滤非功能性 Token]
+        Filter --> Norm[参数归一化<br>Search'X' -> Type:SEARCH]
+        Norm --> NodeList[抽象节点序列]
+    end
+
+    subgraph Step2_GraphConstruction [S2: 拓扑图构建]
+        NodeList --> DepAnalysis[数据依赖分析]
+        DepAnalysis -- 输入输出关联 --> Edges[生成有向边]
+        NodeList --> Nodes[生成节点]
+        Nodes & Edges --> DAG[构建工具调用 DAG 图]
+    end
+
+    subgraph Step3_ScarcityCalculation [S3: 指纹与稀缺性计算]
+        DAG --> GNN[图神经网络 / WL-Kernel]
+        GNN --> Vector[行为指纹向量 V_tau]
+        Vector --> KDTree[KD-Tree 近邻搜索]
+        KDTree -- 检索最近 K 个邻居 --> DistCalc[计算平均距离/密度 Rho]
+        DistCalc --> Formula[稀缺奖励公式<br>R = 1 / Rho]
+        Formula --> Output[输出：稀缺性奖励值]
+    end
+
+    style Step1_Abstraction fill:#e3f2fd,stroke:#333,stroke-dasharray: 5 5
+    style Step2_GraphConstruction fill:#fff3e0,stroke:#333,stroke-dasharray: 5 5
+    style Step3_ScarcityCalculation fill:#e8f5e9,stroke:#333,stroke-dasharray: 5 5
