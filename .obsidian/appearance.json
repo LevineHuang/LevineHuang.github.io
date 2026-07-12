@@ -1,4 +1,6 @@
 {
   "accentColor": "",
-  "baseFontSize": 17
+  "baseFontSize": 16,
+  "textFontFamily": "Apple SD Gothic Neo",
+  "baseFontSizeAction": true
 }

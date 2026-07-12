@@ -4,34 +4,34 @@
     "type": "split",
     "children": [
       {
-        "id": "e8862fe0e0396087",
+        "id": "9e48ab8ee92b0790",
         "type": "tabs",
         "children": [
           {
-            "id": "da0b677c3a535e2c",
+            "id": "a35b2a6ac1fbe24f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
+                "file": "content/posts/03-大模型/self-evolving/20260711-AgentLoop.md",
                 "mode": "source",
+                "source": false,
                 "backlinks": true,
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "2771be501491656a",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.4.16"
-              }
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "20260711-AgentLoop"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -50,8 +50,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -60,13 +63,15 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "[\"permalink\"]",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -74,7 +79,9 @@
             "type": "leaf",
             "state": {
               "type": "starred",
-              "state": {}
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "starred"
             }
           },
           {
@@ -82,15 +89,16 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 373.5,
-    "collapsed": true
+    "width": 373.5
   },
   "right": {
     "id": "fa6a24cbf18c30c8",
@@ -106,7 +114,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
+                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +122,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "20260711—AgentLoop 的反向链接列表"
             }
           },
           {
@@ -123,10 +133,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md",
+                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "20260711—AgentLoop 的出链列表"
             }
           },
           {
@@ -136,8 +148,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -146,11 +162,31 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "_posts/AI开放创新平台/百度BML平台/在线服务部署.md"
-              }
+                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "20260711—AgentLoop 的大纲"
+            }
+          },
+          {
+            "id": "89b6b67139fbad21",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -158,6 +194,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "canvas:新建白板": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
@@ -166,57 +203,63 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "2771be501491656a",
+  "active": "a35b2a6ac1fbe24f",
   "lastOpenFiles": [
-    "2023-10-21.md",
+    "content/posts/03-大模型/self-evolving/20260711-AgentLoop.html",
+    "content/posts/03-大模型/self-evolving/1-SkillOS.md",
+    "public/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783815418340.png",
+    "public/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814970843.png",
+    "public/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814938312.png",
+    "public/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814547576.png",
+    "content/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783815418340.png",
+    "content/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814970843.png",
+    "content/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814938312.png",
+    "content/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814547576.png",
+    "public/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814445634.png",
+    "content/posts/03-大模型/self-evolving/image/20260711-AgentLoop/1783814445634.png",
+    "public/tags/self-evolving/page/1/index.html",
+    "public/tags/self-evolving/page/1",
+    "public/tags/self-evolving/index.html",
+    "public/tags/ai-agent/page/1/index.html",
+    "public/tags/ai-agent/page/1",
+    "public/tags/ai-agent/index.html",
+    "public/posts/03-大模型/self-evolving/20260710-harness/index.html",
+    "public/posts/03-大模型/self-evolving/20260710-harness",
+    "public/posts/03-大模型/self-evolving/test/index.html",
+    "public/posts/03-大模型/self-evolving/test",
+    "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
+    "content/posts/03-大模型/self-evolving/20260711-AgentLoop.md",
+    "content/posts/03-大模型/self-evolving/test.md",
+    "_archive/LLMOps/模型市场.md",
+    "_archive/LLMOps/开源LLMOps工具.md",
+    "_archive/LLMOps/字节-火山方舟大模型服务平台.md",
+    "_archive/LLMOps/大模型的事实性问题及应对策略.md",
+    "_archive/LLMOps/大模型数据服务产品.md",
+    "_archive/LLMOps/大模型微调.md",
+    "_archive/LLMOps/大数据数据标注.md",
+    "_archive/LLMOps/可视化编排产品.md",
+    "_archive/LLMOps/dailynotes.md",
+    "_archive/LLMOps/RAG评估.md",
+    "_archive/LLMOps/OpenAI Fine-Tuning GUI.md",
+    "_archive/LLMOps/Langflow.md",
+    "_archive/LLMOps/LMOps平台建设.md",
+    "_archive/LLMOps/LLM应用落地方法2.md",
+    "_archive/LLMOps/LLM应用落地方法1.md",
+    "_archive/LLMOps/LLMs评估.md",
+    "_archive/LLMOps/LLMOps平台建设方法.md",
+    "_archive/LLMOps/LLMOps产品调研.md",
+    "_archive/LLMOps/Data-centric AI.md",
+    "_archive/LLMOps/Data-centric AI-1-构建微调数据.md",
+    "_archive/LLMOps/DCAI-2-微调数据质量.md",
+    "未命名.canvas",
+    "未命名 1.canvas",
     "未命名 13.canvas",
-    "_posts/03-大模型/LLMOps/工具列表.md",
-    "_posts/03-大模型/AI Agent/综述-v2.md",
-    "_posts/03-大模型/LLMOps/大模型微调.md",
-    "_posts/03-大模型/大数据数据标注.md",
-    "_posts/03-大模型/AI Agent/综述.md",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948562028.png",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948529034.png",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948502830.png",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948482034.png",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948408394.png",
-    "_posts/03-大模型/AI Agent/images/2023-08-25_pic_1692948377084.png",
     "未命名 12.canvas",
     "未命名 11.canvas",
-    "_posts/03-大模型/LLMOps/LLMs评估.md",
-    "_posts/03-大模型/AI Agent/综述.dm",
     "未命名 10.canvas",
     "未命名 9.canvas",
     "未命名 7.canvas",
     "未命名 8.canvas",
-    "_posts/03-大模型/AI Agent/资料清单.md",
-    "_posts/03-大模型/AI Agent/images/2023-08-14_pic_1692022174290.png",
-    "_posts/03-大模型/AI Agent/images",
-    "_posts/03-大模型/AI Agent/AI Agent评估.md",
-    "_posts/03-大模型/AI Agent/大模型自主智能体(AI Agent).md",
-    "_posts/03-大模型/prompt.md",
-    "_posts/03-大模型/prompt技巧.md",
-    "_posts/03-大模型/LLMOps/Langflow.md",
-    "_posts/03-大模型/AI Agent",
-    "_posts/03-大模型/大模型中的关键技术.md",
-    "_posts/03-大模型/01-医疗行业大模型.md",
-    "_posts/03-大模型/chatGPT插件.MD",
-    "_posts/03-大模型/chatGPT插件系统.md",
-    "_posts/Cognitive-Methodology/1440min/202006-计划与总结.md",
-    "_posts/Cognitive-Methodology/《好好思考》阅读笔记(一).md",
-    "_posts/Cognitive-Methodology/得到.md",
-    "_posts/Cognitive-Methodology/方法.md",
-    "_posts/Cognitive-Methodology/混沌-李善友.md",
-    "_posts/Cognitive-Methodology/马斯洛锤.md",
-    "_posts/Cognitive-Methodology/思维模型.md",
-    "_posts/Cognitive-Methodology/思维模型.png",
-    "_posts/C01-Life/双向养育(02).md",
-    "_posts/C01-Life/思维模型.md",
-    "未命名 6.canvas",
-    "未命名 5.canvas",
-    "未命名 4.canvas",
-    "_posts/03-大模型/images/2023-07-08_pic_1688792332900.png",
-    "Pasted image 20230708125843.png",
-    "_posts/03-大模型/DeepSpeed Chat.pdf"
+    "未命名 6.canvas"
   ]
 }

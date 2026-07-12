@@ -1,4 +1,8 @@
+layouts/
+public/
+
 .sass-cache
+
 .jekyll-metadata
 
 _site
