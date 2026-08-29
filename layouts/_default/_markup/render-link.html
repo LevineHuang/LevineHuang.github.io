@@ -1,0 +1,29 @@
+{{- $link := .Destination -}}
+{{- $isExternal := strings.HasPrefix $link "http" -}}
+{{- $finalLink := $link -}}
+
+{{- if not $isExternal -}}
+  {{- /* 判断如果链接是以 .md 结尾 */ -}}
+  {{- if strings.HasSuffix $link ".md" -}}
+    {{- /* 获取当前页面所在目录，用于相对路径计算 */ -}}
+    {{- $pageContext := .Page -}}
+    
+    {{- /* 尝试直接通过 GetPage 查找目标页面，这比 ref 更安全，不会导致渲染崩溃 */ -}}
+    {{- $targetPage := $pageContext.GetPage $link -}}
+    
+    {{- if $targetPage -}}
+      {{- /* 如果找到了页面，使用它的真实链接 */ -}}
+      {{- $finalLink = $targetPage.RelPermalink -}}
+    {{- else -}}
+      {{- /* 如果 GetPage 找不到，作为保底方案，直接利用正则表达式将 .md 替换为 / */ -}}
+      {{- /* 例如把 2-SkillOpt.md 变成 2-SkillOpt/ ，交由浏览器去相对路径跳转 */ -}}
+      {{- $finalLink = replaceRE "\\.md$" "/" $link -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<a href="{{ $finalLink | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end -}}>
+  {{- .Text | safeHTML -}}
+</a>

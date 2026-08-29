@@ -1,0 +1,16 @@
+{{- $link := .Destination -}}
+{{- $isExternal := strings.HasPrefix $link "http" -}}
+
+{{- if not $isExternal -}}
+  {{- /* 检查链接是否以 .md 结尾 */ -}}
+  {{- if strings.HasSuffix $link ".md" -}}
+    {{- /* 尝试通过 ref 函数寻找目标文章，如果找到，获取其相对 URL */ -}}
+    {{- $targetPage := "" -}}
+    {{- /* 捕获错误以防引用的 md 文件不存在 */ -}}
+    {{- $targetPage = ref .Page $link | default "" -}}
+    
+    {{- if ne $targetPage "" -}}
+       {{- $link = $targetPage -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

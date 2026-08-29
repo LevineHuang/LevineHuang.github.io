@@ -838,6 +838,16 @@
 
 ---
 
+## Vault 操作面 - Projects / People / Tasks / Daily
+
+`/obsidian-init` 生成时这些目录尚不存在，此处随首次使用同步追加。
+
+### `Projects/`（1 篇）
+
+- [[Projects/自进化智能体写作连载]] - `content/posts/self-evolving/` 写作连载的项目笔记（2026-08-30 由 `/obsidian-project` 创建）
+
+---
+
 ## 附录
 
 ### 重名 basename 清单（23 个，共 59 个文件）

@@ -1,5 +1,6 @@
-layouts/
 public/
+resources/
+.hugo_build.lock
 
 .sass-cache
 

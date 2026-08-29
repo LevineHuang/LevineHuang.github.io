@@ -37,4 +37,5 @@ ai-first: true
 
 ## 近期日志
 
+- [[Logs/2026-08-30]] - 补齐 draft 字段；创建 `Projects/` 与自进化智能体写作连载项目笔记
 - [[Logs/2026-08-29]] - vault 初始化
