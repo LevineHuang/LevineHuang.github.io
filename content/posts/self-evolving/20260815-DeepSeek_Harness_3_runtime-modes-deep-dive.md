@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # 该给模型多大的自由度
 
 ## ——DeepSeek Harness 四种 runtime mode 的设计取舍

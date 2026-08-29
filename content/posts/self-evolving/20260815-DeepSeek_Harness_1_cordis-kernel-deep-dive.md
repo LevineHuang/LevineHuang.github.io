@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # 一切皆插件：拆解 DeepSeek Harness 底下的 Cordis 内核
 
 > DeepSeek Harness 系列调研之一 · 2026 年 8 月

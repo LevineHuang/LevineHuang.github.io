@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # 模型看见的一切，都必须被记下来
 
 ## ——DeepSeek Harness 的会话事件流与 Trajectory

@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # 能自己拆自己的机器
 
 ## ——从一个老问题读懂 DeepSeek Harness 的插件内核

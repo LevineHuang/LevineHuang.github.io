@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # Harness Engineering：当"模型外面那层壳"成为一等优化对象
 
 *技术综述 · 2026 年 8 月*

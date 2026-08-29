@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # 一个人，一家公司：用 Claude Code / Codex 跑通 OPC 的完整工作流
 
 > 本文写给想用 AI 编程工具（Claude Code、Codex 及其同类）独立创办一人公司（One-Person Company, OPC）的人。不讲"AI 会改变世界"这种正确的废话，只讲：你一个人，怎么把工具串成一条能持续出活、出钱的流水线。
