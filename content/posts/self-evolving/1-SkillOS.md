@@ -3,9 +3,11 @@ title: 打破"遗忘症"困境：SkillOS如何让AI智能体学会自我进化
 date: 2026-06-22
 author: 黄绿君
 draft: false
-summary: "探讨AI Agent如何学会自我进化。"
-tags: ["AI Agent"]
-categories: ["Skill"]
+summary: 探讨AI Agent如何学会自我进化。
+tags:
+  - AI Agent
+categories:
+  - Skill
 ShowToc: true
 ---
 # 打破"遗忘症"困境：SkillOS如何让AI智能体学会自我进化

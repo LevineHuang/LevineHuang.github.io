@@ -4,20 +4,165 @@
     "type": "split",
     "children": [
       {
-        "id": "9e48ab8ee92b0790",
+        "id": "a4e43a29c7aab334",
         "type": "tabs",
         "children": [
           {
-            "id": "a35b2a6ac1fbe24f",
+            "id": "9662e27183f6ace3",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "0.1.5.2.1-最近发展区_v4"
+            }
+          },
+          {
+            "id": "1b308adb29a2f819",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "index.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "index"
+            }
+          },
+          {
+            "id": "81b924a7b6ed6929",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "_archive/A04-Deep-Learning/2018-11-06-Using_GPU_in_Deep_Learning.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "2018-11-06-Using_GPU_in_Deep_Learning"
+            }
+          },
+          {
+            "id": "75935e83e97fb82e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "index.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "index"
+            }
+          },
+          {
+            "id": "e8b579c339cd027f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "index.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "index"
+            }
+          },
+          {
+            "id": "81d1edc6e7d6dbd6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "_CLAUDE.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "_CLAUDE"
+            }
+          },
+          {
+            "id": "a59fdc872c974932",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "关系图谱"
             }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -37,7 +182,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": true,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "文件列表"
@@ -49,7 +196,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "[\"permalink\"]",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -75,16 +222,39 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "书签"
+            }
+          },
+          {
+            "id": "5fda86b3b78e18ac",
+            "type": "leaf",
+            "state": {
+              "type": "recent-files",
+              "state": {},
+              "icon": "clock",
+              "title": "Recent files"
+            }
+          },
+          {
+            "id": "e78958004c1ce4d0",
+            "type": "leaf",
+            "state": {
+              "type": "notebook-navigator",
+              "state": {},
+              "icon": "notebook-navigator",
+              "title": "Notebook Navigator"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 373.5
+    "width": 331.38671875
   },
   "right": {
     "id": "fa6a24cbf18c30c8",
@@ -100,7 +270,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
+                "file": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -110,7 +280,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "20260711—AgentLoop 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
@@ -119,12 +289,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
+                "file": "_CLAUDE.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "20260711—AgentLoop 的出链列表"
+              "title": "出链"
             }
           },
           {
@@ -170,13 +340,35 @@
               "icon": "lucide-archive",
               "title": "添加笔记属性"
             }
+          },
+          {
+            "id": "7103c98a270f2651",
+            "type": "leaf",
+            "state": {
+              "type": "wechat-publisher-preview",
+              "state": {},
+              "icon": "newspaper",
+              "title": "WeChat Publisher"
+            }
+          },
+          {
+            "id": "6554b82766e23ef8",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md"
+              },
+              "icon": "lucide-info",
+              "title": "笔记属性"
+            }
           }
         ],
-        "currentTab": 4
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 203.4140625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -186,66 +378,72 @@
       "graph:查看关系图谱": false,
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
-      "command-palette:打开命令面板": false
+      "command-palette:打开命令面板": false,
+      "wechat-publisher:打开微信公众号预览": false,
+      "omnisearch:Omnisearch": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian-git:Open Git source control": false,
+      "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "a35b2a6ac1fbe24f",
+  "active": "81d1edc6e7d6dbd6",
   "lastOpenFiles": [
-    "resources/_gen/images",
-    "resources/_gen/assets",
-    "resources/_gen",
-    "resources",
-    "public/posts/self-evolving/image/20260711—AgentLoop/1783783904021.png",
-    "public/posts/self-evolving/image/20260711—AgentLoop/1783783215464.png",
-    "public/posts/self-evolving/image/20260711—AgentLoop/1783782561439.png",
-    "public/posts/self-evolving/image/20260711—AgentLoop/1783718000768.png",
-    "public/posts/self-evolving/image/20260711—AgentLoop/1783716821439.png",
-    "public/posts/self-evolving/image/20260711-AgentLoop/1783815418340.png",
-    "public/posts/self-evolving/image/20260711-AgentLoop/1783814970843.png",
-    "public/posts/self-evolving/image/20260711-AgentLoop/1783814938312.png",
-    "public/posts/self-evolving/image/20260711-AgentLoop/1783814547576.png",
-    "public/posts/self-evolving/image/20260711-AgentLoop/1783814445634.png",
-    "public/posts/self-evolving/image/20260711—AgentLoop",
-    "public/posts/self-evolving/image/20260711-AgentLoop",
-    "public/posts/self-evolving/image/2-SkillOps",
-    "public/posts/self-evolving/image/1-SkillOS",
-    "public/posts/self-evolving/image",
-    "public/posts/self-evolving/为企业打造私有的Skill管理中心（完整修订版）.pdf",
-    "_archive/03-大模型/应用/image/1.1-TaxoAdapt构建多维分类体系",
+    "CLAUDE.md",
+    "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
+    "index.md",
+    "_CLAUDE.md",
+    "content/posts/self-evolving/SkillLifeCycle.md",
+    "content/posts/self-evolving/harness-engineering-科普.md",
+    "content/posts/self-evolving/harness-engineering-survey.md",
+    "content/posts/self-evolving/Hermes-agent演进路线.md",
+    "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md",
+    "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md",
+    "content/posts/self-evolving/Openclaw 演进路线.md",
+    "content/posts/self-evolving/proactive-memory-long-horizon-agents.md",
+    "content/posts/self-evolving/Skill经济.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md",
+    "content/posts/self-evolving/20260712-Agent环境感知.md",
+    "content/posts/self-evolving/20260710-harness.md",
+    "content/posts/self-evolving/4_harnessX.md",
+    "content/posts/self-evolving/3-MOSS.md",
+    "content/posts/self-evolving/2-SkillOpt.md",
+    "content/posts/self-evolving/image/20260711-AgentLoop/1783813385924.png",
+    "content/posts/self-evolving/image/4_harnessX/1785235291208.png",
+    "content/posts/self-evolving/image/4_harnessX/1785235260356.png",
+    "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md",
+    "content/posts/产业洞察/从WRC2026看机器人产业发展.md",
     "_archive/03-大模型/应用/1.1-TaxoAdapt构建多维分类体系.md",
-    "_archive/03-大模型/大模型原理本质/详细讲解AutoGPT.md",
-    "_archive/03-大模型/大模型原理本质/知识大脑.md",
-    "_archive/03-大模型/大模型原理本质/知识中台.md",
-    "_archive/03-大模型/大模型原理本质/如何借助ChatGPT构建自己的第二大脑.md",
-    "_archive/03-大模型/大模型原理本质/如何使用基于embeddings检索来解决GPT无法处理长文本和最新数据的问题.md",
-    "_archive/03-大模型/大模型原理本质/大模型调研.md",
-    "_archive/03-大模型/大模型原理本质/大模型本质.md",
-    "_archive/03-大模型/大模型原理本质/大模型发展.md",
-    "_archive/03-大模型/大模型原理本质/大模型中的关键技术.md",
-    "_archive/03-大模型/大模型原理本质/大模型个性化服务.md",
-    "_archive/03-大模型/大模型原理本质/大模型业界进展资讯.md",
-    "_archive/03-大模型/大模型原理本质/多模态大模型.md",
-    "_archive/03-大模型/大模型原理本质/prompt技巧.md",
-    "_archive/03-大模型/大模型原理本质/prompt.md",
-    "_archive/03-大模型/大模型原理本质/chatGPT插件系统.md",
-    "_archive/03-大模型/大模型原理本质/chatGPT插件.MD",
-    "_archive/03-大模型/大模型原理本质/New Bing应用示例.md",
-    "_archive/03-大模型/大模型原理本质/LLaMA.md",
-    "_archive/03-大模型/大模型原理本质/GPT-4大模型+工业制造.md",
-    "_archive/03-大模型/大模型原理本质/GPT-4.md",
-    "_archive/03-大模型/大模型原理本质/FreeWilly2.md",
-    "_archive/03-大模型/大模型原理本质/DeepSpeed Chat.md",
-    "_archive/03-大模型/大模型原理本质/ClossalChat.md",
-    "_archive/03-大模型/大模型原理本质/ChatPDF产品.md",
+    "Logs",
+    "Bases/Tasks.base",
+    "Bases/Projects.base",
+    "Bases/People.base",
+    "Bases/Daily.base",
+    "Bases",
+    "content/posts/self-evolving/image/Pasted image 20260823120856.png",
+    "content/posts/self-evolving/image/Agent环境感知/1783868227351.png",
+    "content/posts/self-evolving/image/Agent环境感知/1783868383476.png",
+    "未命名.base",
+    "未命名 1.base",
+    "未命名 4.base",
+    "未命名 2.base",
     "未命名.canvas",
+    "image-20190113172225014.png",
+    "autoML.png",
+    "Pasted image 20230708105635.png",
+    "Pasted image 20230708125843.png",
     "未命名 1.canvas",
+    "未命名 2.canvas",
     "未命名 13.canvas",
     "未命名 12.canvas",
     "未命名 11.canvas",
     "未命名 10.canvas",
     "未命名 9.canvas",
     "未命名 7.canvas",
-    "未命名 8.canvas",
-    "未命名 6.canvas"
+    "未命名 8.canvas"
   ]
 }

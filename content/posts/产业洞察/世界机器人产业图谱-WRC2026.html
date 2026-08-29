@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界机器人产业图谱 · WRC 2026</title>
+<style>
+:root{
+  --paper:#DDE2E5;
+  --panel:#EDF0F1;
+  --panel-2:#F5F7F7;
+  --ink:#101619;
+  --steel:#6D7B82;
+  --rule:#B4BFC4;
+  --sulphur:#C8A02A;
+  --verified:#1F5C55;
+  --flag:#9E3B1C;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.75;
+  letter-spacing:.01em;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 70%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1}
+.num,code,.tag{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+header.mast{padding:56px 0 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);margin:0 0 18px}
+h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(30px,7vw,58px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em;
+}
+h1 em{font-style:normal;display:block;font-family:var(--mono);font-size:clamp(11px,2.4vw,15px);
+  font-weight:400;letter-spacing:.18em;color:var(--steel);margin-top:14px;text-transform:uppercase}
+.standfirst{max-width:62ch;color:#2A3438;font-size:clamp(14px,2.6vw,16.5px);margin:0}
+.meta-strip{
+  display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;
+  font-family:var(--mono);font-size:11.5px;color:var(--steel);letter-spacing:.06em;
+}
+.meta-strip b{color:var(--ink);font-weight:500}
+
+/* ---------- hero: divergence scale ---------- */
+.hero{margin:0 0 8px;padding:36px 0 8px;border-bottom:1px solid var(--rule)}
+.hero h2{font-family:var(--serif);font-size:clamp(20px,4.4vw,30px);margin:0 0 8px;font-weight:700}
+.hero p.lede{max-width:60ch;margin:0 0 34px;color:#334045}
+.scale{position:relative;height:250px;margin:10px 0 4px}
+.axis{position:absolute;left:0;right:0;top:120px;height:2px;background:var(--ink)}
+.tickset{position:absolute;left:0;right:0;top:120px}
+.tick{position:absolute;top:0;transform:translateX(-50%)}
+.tick i{display:block;width:1px;height:8px;background:var(--steel);margin:0 auto}
+.tick span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--steel);margin-top:5px;white-space:nowrap;transform:translateX(-50%);position:absolute;left:50%}
+.mk{position:absolute;transform:translateX(-50%);width:120px;text-align:center;opacity:0;animation:pop .5s cubic-bezier(.2,.8,.3,1) forwards}
+.mk .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);margin:0 auto;box-shadow:0 0 0 4px var(--paper)}
+.mk .stem{width:1px;background:var(--steel);margin:0 auto}
+.mk .val{font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.2}
+.mk .src{font-size:10.5px;color:var(--steel);line-height:1.35;font-family:var(--mono)}
+.mk.up{bottom:132px}
+.mk.up .stem{height:14px}
+.mk.dn{top:120px}
+.mk.dn .stem{height:14px}
+.mk.dn .dot{margin-top:-6px}
+.mk.hi .dot{background:var(--flag)}
+.mk.hi .val{color:var(--flag)}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(6px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.spread{
+  position:absolute;top:88px;height:26px;border-left:1px dashed var(--flag);border-right:1px dashed var(--flag);
+  background:repeating-linear-gradient(45deg,rgba(158,59,28,.07) 0 6px,transparent 6px 12px);
+}
+.spread b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:var(--mono);
+  font-size:11px;letter-spacing:.1em;color:var(--flag);white-space:nowrap}
+.scale-list{display:none;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.scale-list li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid var(--rule)}
+.scale-list .l{font-size:12.5px;color:var(--steel);font-family:var(--mono);flex:1}
+.scale-list .v{font-family:var(--mono);font-weight:600;font-size:15px;white-space:nowrap}
+.scale-list li.hi .v{color:var(--flag)}
+.hero-note{font-size:12.5px;color:var(--steel);max-width:64ch;margin:22px 0 30px;border-left:2px solid var(--sulphur);padding-left:14px}
+
+/* ---------- controls ---------- */
+.controls{position:sticky;top:0;z-index:20;background:rgba(221,226,229,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);margin:0 -20px;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls input{
+  flex:1;min-width:160px;font-family:var(--mono);font-size:13px;padding:9px 12px;
+  border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0;
+}
+.controls input:focus{outline:2px solid var(--sulphur);outline-offset:0;border-color:var(--sulphur)}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;padding:9px 13px;border:1px solid var(--ink);
+  background:transparent;color:var(--ink);cursor:pointer;text-transform:uppercase}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:2px solid var(--sulphur);outline-offset:2px}
+.hitcount{font-family:var(--mono);font-size:11.5px;color:var(--flag);width:100%}
+
+/* ---------- section ---------- */
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sec-head .idx{font-family:var(--mono);font-size:12px;color:var(--sulphur);letter-spacing:.14em;font-weight:600}
+.sec-head h2{font-family:var(--serif);font-size:clamp(19px,4vw,27px);margin:0;font-weight:700}
+.sec-sub{color:var(--steel);font-size:13.5px;margin:14px 0 26px;max-width:66ch}
+
+/* ---------- layer stack ---------- */
+.layer{border:1px solid var(--rule);border-top:none;background:var(--panel)}
+.layer:first-of-type{border-top:1px solid var(--rule)}
+.layer[open]{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--sulphur)}
+.layer>summary{list-style:none;cursor:pointer;display:grid;
+  grid-template-columns:62px 1fr auto;gap:0 18px;align-items:center;padding:18px 18px 18px 0}
+.layer>summary::-webkit-details-marker{display:none}
+.layer>summary:focus-visible{outline:2px solid var(--sulphur);outline-offset:-2px}
+.lcode{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ink);color:var(--paper);font-family:var(--mono);padding:10px 0;min-height:64px}
+.lcode b{font-size:19px;line-height:1;font-weight:600}
+.lcode span{font-size:9px;letter-spacing:.14em;margin-top:5px;color:var(--sulphur)}
+.layer[open] .lcode{background:var(--sulphur);color:var(--ink)}
+.layer[open] .lcode span{color:#5A4708}
+.ltitle{min-width:0}
+.ltitle h3{font-family:var(--serif);font-size:clamp(16px,3.4vw,20px);margin:0 0 3px;font-weight:700}
+.ltitle p{margin:0;font-size:12.5px;color:var(--steel);line-height:1.5}
+.gauges{display:flex;gap:14px;padding-right:4px}
+.g{text-align:right}
+.g em{display:block;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--steel);margin-bottom:5px}
+.bars{display:flex;gap:3px;justify-content:flex-end}
+.bars i{width:7px;height:14px;background:var(--rule)}
+.bars i.on{background:var(--ink)}
+.layer[open] .bars i.on{background:var(--verified)}
+.chev{display:none}
+.lbody{padding:0 18px 26px 18px;border-top:1px dashed var(--rule);margin-top:2px}
+.lnote{font-size:13px;background:#fff;border-left:2px solid var(--verified);padding:12px 14px;margin:20px 0 24px;color:#25333A}
+.lnote b{color:var(--verified)}
+
+/* ---------- group + company ---------- */
+.group{margin-top:20px}
+.group>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+  color:var(--ink);text-transform:uppercase;border-bottom:1px solid var(--ink);padding:8px 0;display:flex;
+  justify-content:space-between;align-items:center;gap:10px}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary:focus-visible{outline:2px solid var(--sulphur);outline-offset:2px}
+.group>summary .cnt{color:var(--steel);font-size:10.5px}
+.group>summary::after{content:"＋";color:var(--sulphur);font-size:14px}
+.group[open]>summary::after{content:"－"}
+.co{display:grid;grid-template-columns:150px 1fr 74px;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.co .nm{font-weight:600;font-size:14px}
+.co .nm i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--steel);margin-top:2px}
+.co .ds{font-size:13px;color:#2C393E;line-height:1.6}
+.co .ds b{font-family:var(--mono);font-weight:600;color:var(--verified);font-size:12.5px}
+.co .bt{font-family:var(--mono);font-size:10.5px;color:var(--steel);text-align:right;padding-top:3px;white-space:nowrap}
+.co mark{background:var(--sulphur);color:var(--ink);padding:0 2px}
+.co.hidden{display:none}
+
+/* ---------- data tables ---------- */
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0 8px}
+.dtable th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--steel);
+  text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+.dtable td{border-bottom:1px solid var(--rule);padding:11px 10px 11px 0;vertical-align:top;line-height:1.55}
+.dtable td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.dtable td.s{color:var(--steel);font-size:11.5px;font-family:var(--mono)}
+.dtable tr.warn td.n{color:var(--flag)}
+
+/* ---------- callouts / judgments ---------- */
+.judge{border:1px solid var(--rule);background:var(--panel);margin-bottom:-1px}
+.judge>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:baseline}
+.judge>summary::-webkit-details-marker{display:none}
+.judge>summary:focus-visible{outline:2px solid var(--sulphur);outline-offset:-2px}
+.judge>summary .jn{font-family:var(--mono);font-size:11px;color:var(--sulphur);font-weight:600;letter-spacing:.1em;flex:none}
+.judge>summary .jt{font-family:var(--serif);font-size:clamp(15px,3.2vw,18px);font-weight:700;flex:1}
+.judge[open]{background:#fff}
+.judge .jb{padding:0 18px 20px 18px;font-size:13.5px;color:#26333A;line-height:1.8}
+.judge .jb p{margin:0 0 12px}
+.judge .jb p:last-child{margin-bottom:0}
+.judge .jb .ev{font-family:var(--mono);font-size:11.5px;color:var(--verified);border-top:1px dashed var(--rule);padding-top:10px;margin-top:14px;display:block}
+
+/* ---------- misc ---------- */
+.flagbox{border:1px solid var(--flag);background:rgba(158,59,28,.05);padding:16px 18px;margin:22px 0;font-size:13.5px}
+.flagbox b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--flag);display:block;margin-bottom:7px;text-transform:uppercase}
+.srcs{columns:2;column-gap:36px;font-size:12px;color:var(--steel);line-height:1.7;margin-top:18px}
+.srcs a{color:var(--steel);text-decoration:none;border-bottom:1px solid var(--rule);word-break:break-all}
+.srcs a:hover{color:var(--ink);border-color:var(--ink)}
+footer{border-top:2px solid var(--ink);margin-top:56px;padding-top:20px;font-family:var(--mono);font-size:11px;color:var(--steel);line-height:1.9}
+
+/* ---------- responsive ---------- */
+@media (max-width:840px){
+  .scale{display:none}
+  .scale-list{display:block}
+  .co{grid-template-columns:1fr;gap:5px}
+  .co .bt{text-align:left;padding-top:0}
+  .srcs{columns:1}
+  .gauges{display:none}
+  .layer>summary{grid-template-columns:50px 1fr 18px;padding:15px 14px 15px 0;gap:0 14px}
+  .chev{display:block;font-family:var(--mono);color:var(--sulphur);font-size:15px;line-height:1}
+  .layer[open] .chev::after{content:"－"}
+  .chev::after{content:"＋"}
+  .lbody{padding:0 14px 22px 14px}
+  .lcode{min-height:54px}
+  .lcode b{font-size:16px}
+  .dtable{display:block;overflow-x:auto;white-space:nowrap}
+  .dtable td{white-space:normal;min-width:120px}
+  .controls{gap:8px}
+  .btn{flex:1;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">World Robot Conference 2026 · Industry Map</p>
+  <h1>世界机器人产业图谱
+    <em>Six layers · 150+ exhibitors · one broken ruler</em>
+  </h1>
+  <p class="standfirst">按<strong>价值链位置</strong>而非自我宣称的赛道，重排 2026 世界机器人大会官方预告中的参展主体。每一层都可以展开到企业与展品级别；每一个数字都标了口径与来源。</p>
+  <div class="meta-strip">
+    <span>主题 <b>人机共生，产需共融</b></span>
+    <span>会期 <b>2026.08.19–23</b></span>
+    <span>地点 <b>北京亦庄 · 北人亦创</b></span>
+    <span>规模 <b>300+ 企业 / 2000+ 展品 / 150+ 首发</b></span>
+    <span>编制 <b>2026.08.18</b></span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <h2>先看这把尺子：同一个 2026 年，八倍分歧</h2>
+  <p class="lede">在读任何一家公司的故事之前，请先接受一个事实——这个产业目前还没有统一的计量单位。以下是六家机构对"2026 年人形机器人有多少台"的公开判断，它们指向同一年，但相差近八倍。</p>
+
+  <div class="scale" id="scale" aria-hidden="true">
+    <div class="spread" id="spread"><b>↔ 8× 分歧</b></div>
+    <div class="axis"></div>
+    <div class="tickset" id="ticks"></div>
+    <div id="marks"></div>
+  </div>
+
+  <ul class="scale-list" id="scaleList"></ul>
+
+  <p class="hero-note">分歧不是统计误差，是定义分歧。MIR DATABANK 的榜单口径明确排除 1 米以下产品与 ToC 消费级产品——正因如此，优必选宣称的 <span class="num">1.3 万台</span> U1 超仿生人形机器人预订量不计入该榜单。同一家公司在不同榜单里可以相差一个数量级。而"出货"之后还有两个无人统计的环节：<strong>部署率</strong>与<strong>在用工时</strong>。</p>
+</div>
+
+<!-- ============ CONTROLS ============ -->
+<div class="controls">
+  <input id="q" type="search" placeholder="搜索企业 / 展品 / 部件，例如：灵巧手、丝杠、四足" aria-label="搜索企业或展品">
+  <button class="btn" id="openAll">全部展开</button>
+  <button class="btn" id="closeAll">全部收起</button>
+  <div class="hitcount" id="hits"></div>
+</div>
+
+<!-- ============ SECTION 1: LAYERS ============ -->
+<section id="map">
+  <div class="sec-head"><span class="idx">MAP</span><h2>六层产业结构</h2></div>
+  <p class="sec-sub">位置决定经济学，赛道只决定故事。左侧色块为层级编号，右侧仪表为编者对该层<strong>拥挤度</strong>与<strong>现金流质量</strong>的判断（三格制，非统计数据）。点击任意一层展开。</p>
+
+  <!-- L1 -->
+  <details class="layer" id="L1">
+    <summary>
+      <span class="lcode"><b>L1</b><span>BODY</span></span>
+      <span class="ltitle"><h3>人形整机 · 双足 / 轮式 / 半人形</h3><p>关注度最高、经济学最差的一层。680+ 家在跑，前 20 家拿走七成的钱。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i></i><i></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <div class="lnote"><b>这一层的经济学：</b>据启信宝《具身智能全景洞察报告》（经 MIR 相关分析引用），国内人形机器人整机企业已超 <span class="num">680 家</span>；而 MIR DATABANK 2026 上半年产量/出货 TOP 15 榜单意味着，99% 以上的玩家仍在陪跑。整机是资本主战场，也是毛利被摊薄最快的一层。</div>
+
+      <details class="group" open>
+        <summary><span>双足 · 全尺寸与开放平台</span><span class="cnt">11 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">星海图<i>Galaxea</i></span><span class="ds">Kengo 双足，主打运控极限动作与动态平衡；官方文案写明具身大脑模型为"<b>后续搭载</b>"。</span><span class="bt">C210</span></div>
+          <div class="co"><span class="nm">动易科技<i>PHYBOT</i></span><span class="ds">PHYBOT M1，<b>180cm / 70kg</b>，32+ 自由度，最大关节扭矩 <b>830N·m</b>，全身自研 PhyArc 关节模组。</span><span class="bt">A221</span></div>
+          <div class="co"><span class="nm">松延动力</span><span class="ds">E1 双足，<b>1.36m / 约40kg</b>，峰值扭矩 150N·m，续航 &gt;4h，最高移动速度 &gt;3.5m/s，快拆电池。</span><span class="bt">B108</span></div>
+          <div class="co"><span class="nm">启灵机器人</span><span class="ds">"神农"系列，<b>175cm / 55kg</b>，最高 43 自由度，自研电机峰值扭矩密度 <b>200Nm/kg</b>，面向科教与工业物流。</span><span class="bt">C115</span></div>
+          <div class="co"><span class="nm">天链机器人</span><span class="ds">天真 Z1，<b>1.67m / 45kg</b>，最高 40 个主动自由度（不含灵巧手），5 自由度颈部 + 5 自由度腰部，模块化骨架支持外观定制。</span><span class="bt">A428</span></div>
+          <div class="co"><span class="nm">逐际动力<i>LimX</i></span><span class="ds">LimX Luna，160cm / 27 自由度，面向演艺交互；配套零代码任务编辑器，支持看视频模仿动作。</span><span class="bt">C316</span></div>
+          <div class="co"><span class="nm">加速进化<i>Booster</i></span><span class="ds">Booster T2，强调运动与环境理解，面向开发者与竞技场景的承载能力。</span><span class="bt">B103</span></div>
+          <div class="co"><span class="nm">北京人形<i>创新中心</i></span><span class="ds">天工 Omni，小型人形<b>开放平台</b>，面向科研、教育与产业生态的轻量化载体。</span><span class="bt">C201</span></div>
+          <div class="co"><span class="nm">西湖机器人</span><span class="ds">西湖 o1，主张打通底层算法—自研具身大模型—硬件本体的技术闭环，破解运控与感知割裂。</span><span class="bt">C138</span></div>
+          <div class="co"><span class="nm">合十思维</span><span class="ds">Humanoid-X 全尺寸双足，搭载"物界 OS"双脑架构，轻量化类脑模型降低云端依赖。</span><span class="bt">D113</span></div>
+          <div class="co"><span class="nm">傅利叶<i>Fourier</i></span><span class="ds">GR-3，首款主打交互陪伴的 Care-bot，柔肤软包覆材 + 全感交互系统。</span><span class="bt">C229</span></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><span>轮式 / 半人形 / 固定式 · 作业型</span><span class="cnt">17 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">千寻智能<i>Spirit AI</i></span><span class="ds">Moz1，<b>26 自由度</b>，负载自重比 <b>1:1</b>，国内首个高性能全身力控机器人，全身 STO 安全功能。</span><span class="bt">B101</span></div>
+          <div class="co"><span class="nm">智平方<i>AI² Robotics</i></span><span class="ds">AlphaBot 2，由自研具身大模型 Alpha Brain 定义的本体形态，强调空间智能与快速环境适应。</span><span class="bt">C306</span></div>
+          <div class="co"><span class="nm">灵初智能<i>PSI</i></span><span class="ds">Ψ-SynRobot 轮式双臂，PSI 基座模型；宣称支持 <b>&gt;30 分钟</b>连续任务、中断后自主恢复、准确率 <b>99.9%</b>。</span><span class="bt">B217</span></div>
+          <div class="co"><span class="nm">跨维智能<i>DexForce</i></span><span class="ds">W1 Pro，纯视觉双目 + Sim2Real VLA，宣称已可全自主完成咖啡制作、划火柴、打螺丝。</span><span class="bt">C303</span></div>
+          <div class="co"><span class="nm">优理奇<i>Uniq</i></span><span class="ds">Panther，上半身 <b>80cm 升降</b>并支持触地作业，底盘横移/原地旋转，48V 平台升级。</span><span class="bt">B105</span></div>
+          <div class="co"><span class="nm">星尘智能<i>Astribot</i></span><span class="ds">T1，绳驱路线，承袭 S1 类人操控与柔顺交互，主打轻量化与低部署门槛。</span><span class="bt">C223</span></div>
+          <div class="co"><span class="nm">智澄 AI</span><span class="ds">TR6，搭载"澄灵"物理世界模型，多目视觉融合力觉传感，端到端驱动免预编程。</span><span class="bt">C231</span></div>
+          <div class="co"><span class="nm">鹿明机器人</span><span class="ds">MOS2 重载轮臂，双臂 <b>30kg 标称 / 50kg 最大</b>负载，<b>275TOPS</b> 边缘算力，电池热插拔。</span><span class="bt">C305</span></div>
+          <div class="co"><span class="nm">无界动力</span><span class="ds">K15 第二代轮式半人形，获<b>工业级 CE 全指令认证</b>，具备进入欧洲产线作业的完整资质。</span><span class="bt">C225</span></div>
+          <div class="co"><span class="nm">卡诺普</span><span class="ds">"灵烁"二代，全身 <b>33 个驱动关节</b>，SLAM 导航底盘 + 双臂协同，面向搬运/上下料/装配/检测。</span><span class="bt">C131</span></div>
+          <div class="co"><span class="nm">机器科学<i>RoboScience</i></span><span class="ds">Rex 全尺寸轮式半人形，Visics 通用具身大模型采用 <b>VLOA</b>（视觉-语言-物体-动作）架构。</span><span class="bt">A513</span></div>
+          <div class="co"><span class="nm">蜘蛛侠机器人</span><span class="ds">重载人形，面向重工制造，以仿人姿态完成 <b>30–50kg</b> 级工件上下料、跨工位搬运与重载装配。</span><span class="bt">A122</span></div>
+          <div class="co"><span class="nm">清卓动力</span><span class="ds">液电混驱超人形，数字液压 + 电机融合架构，宣称 <b>500kgf</b> 抓握力，面向核辐射、深海高压等极端工况。</span><span class="bt">D504</span></div>
+          <div class="co"><span class="nm">知行机器人</span><span class="ds">"撼岳"通用轮式人形，二十余高精度驱动关节，双臂承重 <b>30kg</b>，亚毫米级作业精度。</span><span class="bt">D404</span></div>
+          <div class="co"><span class="nm">新时达</span><span class="ds">SYNDA R2PRO / IR2-06P <b>固定式</b>人形，整机 17DOF，单臂负载 6/12/20kg 可选，重复定位 <b>±0.05mm</b>。</span><span class="bt">A101</span></div>
+          <div class="co"><span class="nm">奇瑞墨甲</span><span class="ds">墨茵 Mornine，11 国语言交互，联动 CRM 构建用户画像，面向汽车门店营销与接待。</span><span class="bt">C106</span></div>
+          <div class="co"><span class="nm">慧仑科技<i>广汽系</i></span><span class="ds">GoMate Mini 第四代，面向园区安防巡检常态化运营；公开报道称已在 7 个项目部署近 50 台。</span><span class="bt">C325</span></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><span>特色形态 · 演艺、康养、教研</span><span class="cnt">8 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">中科慧灵<i>CASBOT</i></span><span class="ds">CASBOT BAND，4 台全尺寸人形分任吉他/贝斯/键盘/鼓，强调"真弹、真演奏、真协同"，探索文旅演艺场景。</span><span class="bt">C315</span></div>
+          <div class="co"><span class="nm">数字华夏</span><span class="ds">夏起 X02，多模态交互 + 自然表情，支持多语种与方言，可在 10 万㎡ 级室内动态环境自主行走。</span><span class="bt">C113</span></div>
+          <div class="co"><span class="nm">天绛芯华</span><span class="ds">文旅"小芯"，<b>44 自由度</b>，7 轴拟人臂，操作高度超 2 米，11 自由度"精灵手"。</span><span class="bt">C116</span></div>
+          <div class="co"><span class="nm">光谷东智</span><span class="ds">Lumen U1 轮式康养机器人，康养垂域大模型，主打个性化记忆与主动关怀。</span><span class="bt">C115</span></div>
+          <div class="co"><span class="nm">手智创新</span><span class="ds">"远游"人形，整合灵巧执行手部与多维感知，可完成精细抓取、理疗艾灸等动作。</span><span class="bt">C115</span></div>
+          <div class="co"><span class="nm">超维动力</span><span class="ds">KAIBot 高拟人本体，兼顾体型/体格/体能/感官拟人，定位为承接人类动作数据与具身模型训练的载体。</span><span class="bt">B215</span></div>
+          <div class="co"><span class="nm">四川具身科技</span><span class="ds">爱湫 AIQ 运控版，135cm / 35kg / 23 自由度，面向教学、科研、<b>数据采集</b>与机器人训练。</span><span class="bt">D203</span></div>
+          <div class="co"><span class="nm">荆楚人形</span><span class="ds">荆楚小楚，约 85cm / 28kg / 12 自由度，旋转关节模组 + 轮毂电机，面向教育与文旅伴游。</span><span class="bt">C115</span></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- L2 -->
+  <details class="layer" id="L2">
+    <summary>
+      <span class="lcode"><b>L2</b><span>FIELD</span></span>
+      <span class="ltitle"><h3>足式与特种机器人</h3><p>被人形光环遮蔽，却是当下现金流最真实的一层：替代高危人力，ROI 可算。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <div class="lnote"><b>这一层的经济学：</b>目标场景是巡检、消防、安防、应急、矿山、电力，共同特征是"替代高危人力"——采购方是国企与政府，预算刚性，ROI 可写进 Excel。这是全行业最接近"正常生意"的部分。</div>
+      <details class="group" open>
+        <summary><span>四足 / 轮足 · 工业与巡检</span><span class="cnt">12 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">云深处科技</span><span class="ds">DR02 于 2026 年 7 月完成首秀（军体拳、空翻），公司表示已通过<b>变电站精准作业实地测试</b>；启动上市辅导。</span><span class="bt">—</span></div>
+          <div class="co"><span class="nm">开普勒机器人</span><span class="ds">麒麟系列长航重载四足骑行版，自研行星滚柱丝杠，宣称充电 1 次连走 <b>8 小时</b>，最大爬坡 45°，IPX5 整机 / IP67 核心部件。</span><span class="bt">A205</span></div>
+          <div class="co"><span class="nm">普渡机器人<i>PUDU</i></span><span class="ds">D5 / D5-W，点足与轮足双版本，主打全地形适应与恶劣环境作业。</span><span class="bt">A217</span></div>
+          <div class="co"><span class="nm">魔法原子</span><span class="ds">MagicDog Y1 工业级四足，航空级轻量化机身 + <b>IP67</b>，-20℃~55℃ 稳定运行，快速换电与自动充电。</span><span class="bt">C323</span></div>
+          <div class="co"><span class="nm">越甲灵动</span><span class="ds">YJ30 Max 大型四足/轮足，自重 45–55kg，静态负载 50–55kg，IP67，续航 3–4.5h，最大攀爬台阶 30–80cm。</span><span class="bt">D402</span></div>
+          <div class="co"><span class="nm">智身科技</span><span class="ds">钢镚 L1，业内首款 <b>15kg 级</b>行业四足，最大速度 3.7m/s，单关节峰值扭矩 48N·m，360° 全防护。</span><span class="bt">C109</span></div>
+          <div class="co"><span class="nm">高德动量</span><span class="ds">机器狗"途途"，依托高精地图实现开放环境全自主导航，96 线激光雷达 + <b>250+TOPS</b>，静态负载 60kg。</span><span class="bt">A504</span></div>
+          <div class="co"><span class="nm">灵锶智能</span><span class="ds">D50WS 重载轮足，<b>100kg 持续 / 200kg 瞬时</b>负载，自研关节热管理，续航 7.5 小时。</span><span class="bt">A107</span></div>
+          <div class="co"><span class="nm">璇玑动力</span><span class="ds">Hypertron-SW01 中型轮足平台，自研高扭矩高精度关节模组，面向安防、物流、勘探、工业巡检。</span><span class="bt">D309</span></div>
+          <div class="co"><span class="nm">伽利略</span><span class="ds">S1 系列重载仿生四足，面向工业巡检、高原物资运输与应急救援，可定制化载荷接口。</span><span class="bt">A225</span></div>
+          <div class="co"><span class="nm">维他动力<i>Vbot</i></span><span class="ds">超能机器狗"大头"EDU 版，开放算力/感知/运动/交互/外设五类接口。</span><span class="bt">C108</span></div>
+          <div class="co"><span class="nm">五八智能</span><span class="ds">工业巡检/处置四足，模块化作业能力，面向高风险、强干扰、无人区域。</span><span class="bt">C131</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>特种 · 消防、应急、安防、防爆</span><span class="cnt">7 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">中信重工<i>央企</i></span><span class="ds">速攻灭火机器人，<b>65kg 级</b>紧凑机身双人搬运，2m/s + 30° 爬坡，<b>30L/s</b> 大流量、60m 射程，支持集群协同。</span><span class="bt">A210</span></div>
+          <div class="co"><span class="nm">北京凌天</span><span class="ds">水陆两栖消防灭火机器人（轮式/两栖），面向隧道、地铁坍塌、毒气泄漏等灾害现场。</span><span class="bt">D206</span></div>
+          <div class="co"><span class="nm">航天凯特</span><span class="ds">激光拒止巡检机器狗，轮腿一体化，双光云台 + 可调功率定向激光拒止模组，低伤害驱离。</span><span class="bt">C116</span></div>
+          <div class="co"><span class="nm">杰创智能</span><span class="ds">智防 W1 轮足机器狗，自研<b>电磁网捕</b>，面向警用巡逻与突发事件处置闭环。</span><span class="bt">A405</span></div>
+          <div class="co"><span class="nm">申昊科技</span><span class="ds">室内挂轨巡检机器人，1.6m 伸缩升降，垂直定位 <b>±5mm</b>，滑触线 7×24 供电，红外全域测温。</span><span class="bt">A401</span></div>
+          <div class="co"><span class="nm">智易时代</span><span class="ds">防爆巡检机器人，面向石化、燃气储运、煤矿、制药等易燃易爆场所。</span><span class="bt">D107</span></div>
+          <div class="co"><span class="nm">润科具能</span><span class="ds">"半人马"机器人，上身人形 + 下身四足，支持 3D 跨楼层自主导航与多点位巡检。</span><span class="bt">A510</span></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- L3 -->
+  <details class="layer" id="L3">
+    <summary>
+      <span class="lcode"><b>L3</b><span>SERVICE</span></span>
+      <span class="ltitle"><h3>服务 · 商用 · 消费</h3><p>被低估的外骨骼藏在这里：不需要自主决策，ROI 直观，供应链成熟。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <div class="lnote"><b>值得单独盯住的信号：</b>外骨骼是唯一一个由<strong>服装、家电、军工</strong>三类完全不同背景的玩家同时进入、且面向普通消费者定价的品类。它不需要泛化能力，只需要意图识别与助力输出。如果 2026–2027 年有一个机器人品类真正跑出百万台级消费量，它比人形更有可能。</div>
+      <details class="group" open>
+        <summary><span>外骨骼 · 消费化最快的品类</span><span class="cnt">6 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">探路者<i>户外服装</i></span><span class="ds">智能运动外骨骼 Crest C3，第二代产品，面向普通人的户外场景人体增强，强调性价比与品控。</span><span class="bt">A220</span></div>
+          <div class="co"><span class="nm">海尔机器人<i>家电</i></span><span class="ds">W2 AI 运动外骨骼，大扭矩双电机至高 <b>16Nm</b> 助力，宣称能量消耗最高降 <b>39%</b>、耗氧量降 37%。</span><span class="bt">A101</span></div>
+          <div class="co"><span class="nm">程天科技</span><span class="ds">GoGo-H PRO 髋关节助力外骨骼（有源），<b>2.2kg</b> 轻量机身，主打无感化穿戴与零延迟计算。</span><span class="bt">A206</span></div>
+          <div class="co"><span class="nm">电科 21 所<i>军工</i></span><span class="ds">"白虹·探索"轻量型髋关节助力外骨骼，多模态传感识别运动意图，平地/上下坡/楼梯无缝切换。</span><span class="bt">A201</span></div>
+          <div class="co"><span class="nm">优龙机器人</span><span class="ds">游龙 1.0 pro，自研步态算法持续识别运动状态，实时调整助力输出。</span><span class="bt">A219</span></div>
+          <div class="co"><span class="nm">酷德智能<i>CubeMars</i></span><span class="ds">AKE 准直驱电机，超薄扁平化外骨骼动力模组，低阻抗设计实现顺应性辅助。</span><span class="bt">A436</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>商用服务 · 餐饮、零售、酒店、机场</span><span class="cnt">7 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">擎朗智能<i>Keenon</i></span><span class="ds">XMAN-R1 具身服务机器人，可完成配餐收餐、行李配送、客房清洁等<b>超长程</b>任务，支持与专用机器人岗位化协作。</span><span class="bt">A203</span></div>
+          <div class="co"><span class="nm">云迹科技</span><span class="ds">双臂咖啡机器人，<b>80 秒/双杯</b>，单日最高 500+ 杯产能，一体化点餐支付屏。</span><span class="bt">A202</span></div>
+          <div class="co"><span class="nm">安诺机器人</span><span class="ds">AI 双臂拉花印花咖啡吧，<b>70 秒</b>出杯，亚毫米级控制，支持 IP/人像扫码定制，24 小时无人值守。</span><span class="bt">D307</span></div>
+          <div class="co"><span class="nm">越凡创新</span><span class="ds">SENDBOT SPACE，宣称全球首个"具身智能零售分拣 + 配送"一体化系统，末端物流全流程无人化闭环。</span><span class="bt">C116</span></div>
+          <div class="co"><span class="nm">瑞为技术</span><span class="ds">晓蚁行李转运机器人 + 轮式双臂人形，针对背包/手提包等抓取点不确定的不规则行李。</span><span class="bt">D112</span></div>
+          <div class="co"><span class="nm">可安可</span><span class="ds">多媒体巡检机器人，面向机场、高铁、地铁站，融合安防巡逻与旅客服务，续航 6 小时。</span><span class="bt">A403</span></div>
+          <div class="co"><span class="nm">穿山甲机器人</span><span class="ds">精灵宾接待机器人，40kg，Lidar SLAM 自主避障，面向展厅、商超、酒店。</span><span class="bt">D301</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>康养陪伴与家庭</span><span class="cnt">5 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">瑞宏机器人<i>东港股份</i></span><span class="ds">AIYA 数字生命伙伴，毛绒仿生外观，5 自由度肢体；双向授权后可复刻亲人音色，记忆图谱分四阶段演进。</span><span class="bt">A107</span></div>
+          <div class="co"><span class="nm">盈迪曼德<i>INDEMIND</i></span><span class="ds">Donut 家庭智能体，纯视觉空间感知 + 自研 ROBOMIND 具身大脑，面向有老人/孩童/宠物的家庭。</span><span class="bt">B429</span></div>
+          <div class="co"><span class="nm">深朴智能</span><span class="ds">小朴 Simbot，操作基座大模型，具备意图与空间双维理解、记忆系统与主动触发。</span><span class="bt">C313</span></div>
+          <div class="co"><span class="nm">细胞壁科技</span><span class="ds">CyboPal ONE，全球首款 AI 桌面显示机器人，6 轴机械臂实现屏幕随动，27 寸 4K + 本地 AI 处理。</span><span class="bt">A508</span></div>
+          <div class="co"><span class="nm">科沃斯<i>ECOVACS</i></span><span class="ds">"八界"家庭具身智能开发平台，开放 ROS 2 与双语言 SDK（36 项原子能力），支持 PCIE 扩展至本地 <b>7B</b> 模型。</span><span class="bt">A215</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>教育科研平台</span><span class="cnt">6 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">乐聚机器人</span><span class="ds">Roban 2，<b>23+ 自由度</b>抗摔设计，配套仿真环境、VR 遥操作及夹爪/灵巧手多种末端。</span><span class="bt">B201</span></div>
+          <div class="co"><span class="nm">光谷盛创</span><span class="ds">NAO Mini，约 40cm / 1.6kg / 18 自由度，面向 K12 人工智能通识教育。</span><span class="bt">C115</span></div>
+          <div class="co"><span class="nm">大象机器人</span><span class="ds">myCobot Pro 450 协作机械臂，工作半径 450mm，负载 &gt;1kg，拖曳式编程。</span><span class="bt">D304</span></div>
+          <div class="co"><span class="nm">灵足时代</span><span class="ds">EDULITE A3 桌面 6 自由度机械臂，支持 MoveIt2、动力学标定与主从遥操作。</span><span class="bt">A435</span></div>
+          <div class="co"><span class="nm">陆吾智能</span><span class="ds">RIG-Arm 桌面具身智能机械臂，5 自由度 + 大模型交互，定位标准化具身交互平台。</span><span class="bt">D205</span></div>
+          <div class="co"><span class="nm">高擎</span><span class="ds">Mini π，59cm / 7kg，负载 10kg，开放 SDK 与开源算法涵盖 ZMP、MPC、强化学习。</span><span class="bt">D305</span></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- L4 -->
+  <details class="layer" id="L4">
+    <summary>
+      <span class="lcode"><b>L4</b><span>INDUSTRY</span></span>
+      <span class="ltitle"><h3>工业机器人与传统自动化</h3><p>产业真正的压舱石。1–5 月规上企业营收破 900 亿元，同比 +26.9%。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <table class="dtable">
+        <thead><tr><th>指标</th><th>数值</th><th>来源 / 口径</th></tr></thead>
+        <tbody>
+          <tr><td>2026 年 1–5 月机器人规上企业营收</td><td class="n">&gt;900 亿元 · +26.9%</td><td class="s">工信部装备工业一司</td></tr>
+          <tr><td>近 5 年年均增速</td><td class="n">&gt;20%</td><td class="s">同上</td></tr>
+          <tr><td>自主品牌工业机器人国内市占率</td><td class="n">&gt;50%</td><td class="s">中国电子学会</td></tr>
+          <tr><td>2024 年全球工业机器人新装机</td><td class="n">54.2 万台</td><td class="s">IFR《世界机器人报告 2025》</td></tr>
+          <tr><td>其中中国装机 / 占比</td><td class="n">29.5 万台 · 54%</td><td class="s">IFR，相当于其后四大市场之和</td></tr>
+          <tr><td>IFR 对 2025 / 2028 年全球装机预测</td><td class="n">57.5 万台 / &gt;70 万台</td><td class="s">IFR</td></tr>
+          <tr><td>中国连续保持全球最大工业机器人市场</td><td class="n">13 年</td><td class="s">中国电子学会理事长徐晓兰</td></tr>
+        </tbody>
+      </table>
+      <details class="group">
+        <summary><span>整机与集成 · 国内阵营</span><span class="cnt">10 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">新时达</span><span class="ds">SYNDA R2PRO 固定式人形，重复定位 ±0.05mm，头部 3D 工业相机视觉定位 ±0.1mm，EC 总线对接 PLC。</span><span class="bt">A101</span></div>
+          <div class="co"><span class="nm">京城机电<i>国企</i></span><span class="ds">超高速桌面型机器人，负载 3–15kg，臂展 560–1200mm，面向 3C、汽车电子、医疗耗材。</span><span class="bt">A209</span></div>
+          <div class="co"><span class="nm">非夕科技<i>Flexiv</i></span><span class="ds">ENLIGHT 初昕，自适应机器人系列，全身感知 + 本质安全与层级式控制架构。</span><span class="bt">A102</span></div>
+          <div class="co"><span class="nm">睿尔曼智能</span><span class="ds">RealBot-L2，升降行程 0.3m、工作范围直达 2.1m，升降过程单臂负载 5kg、升降承载 ≥60kg。</span><span class="bt">A121</span></div>
+          <div class="co"><span class="nm">视源股份<i>MAXHUB</i></span><span class="ds">A3 智能柔性机械臂，支持 VR 遥操，产线换线调试仅需 <b>2–3 天</b>。</span><span class="bt">A211</span></div>
+          <div class="co"><span class="nm">仙工智能</span><span class="ds">AI 配送机器人 P1500，兼容川字托盘，全电驱闭环控制，换电不停电设计。</span><span class="bt">C233</span></div>
+          <div class="co"><span class="nm">赛那德</span><span class="ds">物流场景重负载人形，基于端到端领域模型支持自主学习，用于供包、拣选。</span><span class="bt">A301</span></div>
+          <div class="co"><span class="nm">艾图科技</span><span class="ds">缝纫机器人 + 模板机协同，可识别拾取堆叠及零散柔性面料，适配服装小批量多品类柔性生产。</span><span class="bt">D308</span></div>
+          <div class="co"><span class="nm">伟景智能 / 绿控农业</span><span class="ds">人形采摘机器人与 Lu-P100，线激光双目立体视觉，识别准确率 ≥95%、采摘率 ≥90%，机械臂重复精度 0.05mm。</span><span class="bt">A315 / C116</span></div>
+          <div class="co"><span class="nm">软通天擎</span><span class="ds">建筑工地智能机器人 J1，履带式，北斗定位 + 激光雷达 + 放线装置，用于测量放线与安全监测。</span><span class="bt">A509</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>海外整机与装备</span><span class="cnt">5 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">纽罗美卡<i>Neuromeka · 韩</i></span><span class="ds">移动式焊接机器人，协作臂 + 自主移动平台，通过学习专家操作数据实现焊接过程自动优化。</span><span class="bt">B222</span></div>
+          <div class="co"><span class="nm">乐博益思<i>ROBOTIS · 韩</i></span><span class="ds">AI Worker 半人形工业机器人，7 自由度双臂 + 16–20 自由度灵巧手，Swerve Drive 全向底盘，<b>全链路开源</b>。</span><span class="bt">B221</span></div>
+          <div class="co"><span class="nm">原益机器人<i>WONIK · 韩</i></span><span class="ds">Allegro Hand 仿人型灵巧机械手，可与 AMR / AMMR 系统融合应用。</span><span class="bt">B222</span></div>
+          <div class="co"><span class="nm">埃马克<i>EMAG · 德</i></span><span class="ds">立式车床 VL 4，集成自动化系统与零件存储区，可完全独立运行。</span><span class="bt">B420</span></div>
+          <div class="co"><span class="nm">米思米<i>MISUMI · 日</i></span><span class="ds">SCARA 视觉上料模块，集视觉与机械臂于一体，可对不同形状材质物料精准识别上料。</span><span class="bt">B422</span></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- L5 -->
+  <details class="layer" id="L5">
+    <summary>
+      <span class="lcode"><b>L5</b><span>PARTS</span></span>
+      <span class="ltitle"><h3>核心零部件 · 运动 / 感知 / 触觉 / 计算</h3><p>信息密度最高、媒体关注最少。国产化率已超 90%，但高端力矩传感器仍依赖进口。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <table class="dtable">
+        <thead><tr><th>成本结构（轮式人形整机）</th><th>当前</th><th>进入 10 万元终端市场需压至</th></tr></thead>
+        <tbody>
+          <tr><td>整机 BOM 合计</td><td class="n">约 15 万元</td><td class="n">约 7 万元</td></tr>
+          <tr><td>协作臂</td><td class="n">约 6 万元</td><td class="n">约 3 万元</td></tr>
+          <tr><td>轮式底盘</td><td class="n">约 5 万元</td><td class="n">约 3 万元</td></tr>
+          <tr><td>灵巧手</td><td class="n">约 2 万元</td><td class="n">约 1 万元</td></tr>
+        </tbody>
+      </table>
+      <p class="sec-sub" style="margin:8px 0 0">来源：镧瞳 AI 对威迈尔、智身科技的采访（2026-06）。三大板块合计占 BOM 八成以上。另据同一来源，年内无框力矩电机、行星减速齿轮、精密机加工结构件三大核心部件成本降幅均超 <span class="num">10%</span>；券商测算丝杠占 BOM 近 <span class="num">20%</span>，行星滚柱丝杠单价已从数千元/根降至千元级。</p>
+
+      <details class="group">
+        <summary><span>传动与执行 · 关节、减速器、丝杠、轴承</span><span class="cnt">15 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">动易科技</span><span class="ds">PhyArc 一体化摆线关节模组，高精度摆线减速器 + 自研力矩电机 + 双编码器，毫秒级响应闭环。</span><span class="bt">A221</span></div>
+          <div class="co"><span class="nm">同川精密</span><span class="ds">HarmoCore 轻量化谐波关节，在不增加重量体积前提下集成<b>输出扭矩传感器</b>。</span><span class="bt">A306</span></div>
+          <div class="co"><span class="nm">意优科技</span><span class="ds">RHU 人形专用谐波一体化关节，同等扭矩下体积缩小 <b>30%</b>，CANFD/EtherCAT 双协议 + STO。</span><span class="bt">A408</span></div>
+          <div class="co"><span class="nm">雷赛智能</span><span class="ds">关节模组解决方案，谐波/行星/轮式三类共 <b>18 种</b>标准型号。</span><span class="bt">A413</span></div>
+          <div class="co"><span class="nm">舍弗勒<i>Schaeffler · 德</i></span><span class="ds">直线关节模组，滚珠/行星滚柱丝杠，用于腿部与躯干的大推力高刚度升降伸缩。</span><span class="bt">B211</span></div>
+          <div class="co"><span class="nm">哈默纳科<i>HD · 日</i></span><span class="ds">Harmonic Planetary 行星减速机，内齿圈形变工艺消除啮合背隙。</span><span class="bt">B110</span></div>
+          <div class="co"><span class="nm">来福谐波</span><span class="ds">FS 系列谐波减速器（FSS/FSN/FSG/FSD）；公司于 2026 年 4 月宣布达成国产谐波减速器首个<b>百万台交付</b>。</span><span class="bt">A316</span></div>
+          <div class="co"><span class="nm">科峰智能</span><span class="ds">高精密行星滚柱丝杠副，直径 8–100mm，精度 P1–P5，定位 <b>±0.005mm</b>，转速达 5000rpm。</span><span class="bt">A318</span></div>
+          <div class="co"><span class="nm">南方精工</span><span class="ds">滚珠丝杠副，圆周与直线运动转换，主打传动效率与寿命。</span><span class="bt">A312</span></div>
+          <div class="co"><span class="nm">鸿元轴承</span><span class="ds">高精密转台轴承，HRTGM 带角度测量系统系列，角度测量精度最高 <b>±1 角秒</b>。</span><span class="bt">A320</span></div>
+          <div class="co"><span class="nm">江苏日晟轴承</span><span class="ds">谐波减速器用柔性轴承，617 公制系列与英制系列。</span><span class="bt">D401</span></div>
+          <div class="co"><span class="nm">伟创动力</span><span class="ds">EM10 力控离合舵机，1722 铁芯电机，<b>10kg·cm</b> 扭矩、40rpm 转速，TTL 串口总线省 40% 走线。</span><span class="bt">A415</span></div>
+          <div class="co"><span class="nm">酷德智能</span><span class="ds">AKE 准直驱电机，超薄扁平化，面向穿戴设备与轻型协作机器人。</span><span class="bt">A436</span></div>
+          <div class="co"><span class="nm">乐恩自动化</span><span class="ds">伺服驱动器系列，覆盖航空级至工业级 20+ 核心型号。</span><span class="bt">C116</span></div>
+          <div class="co"><span class="nm">深圳领益</span><span class="ds">人形机器人<b>通用底盘</b>，标准版/Pro 版，10 秒电池快换，全向灵活、人形快速适配。</span><span class="bt">A410</span></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><span>感知与计算 · 激光雷达、视觉、芯片、SLAM</span><span class="cnt">14 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">禾赛科技<i>Hesai</i></span><span class="ds">JT 系列迷你超半球 3D 激光雷达，第四代自研芯片，<b>360°×189°</b> 视野，最高 256 线，零盲区。</span><span class="bt">B305</span></div>
+          <div class="co"><span class="nm">一径科技<i>ZVISION</i></span><span class="ds">NZ1 广角半固态雷达，SPAD 技术，水平 240°/垂直 80°，最远测距 115m。</span><span class="bt">B323</span></div>
+          <div class="co"><span class="nm">奥比中光</span><span class="ds">面向具身智能的视觉传感器组合，瞳距双目 + 单目 RGB + 惯性传感，接近人眼成像方式。</span><span class="bt">B313</span></div>
+          <div class="co"><span class="nm">思岚科技<i>SLAMTEC</i></span><span class="ds">Aurora S 全集成 AI 空间感知系统；另有 48V Hermes 通用底盘（48V30AH，1C 放电倍率）。</span><span class="bt">B322</span></div>
+          <div class="co"><span class="nm">留形科技</span><span class="ds">Odin1 "空间记忆模组"，LiDAR + 视觉融合 MindSLAM，主打"海马体级"持久空间记忆与开箱即用重定位。</span><span class="bt">B407</span></div>
+          <div class="co"><span class="nm">AMD<i>美</i></span><span class="ds">精锋微控基于 Embedded Ryzen 8840U 的双足机器人大脑平台，CPU+iGPU+NPU 异构，提供完整二次开发文档与开源代码。</span><span class="bt">B115</span></div>
+          <div class="co"><span class="nm">瑞芯微<i>Rockchip</i></span><span class="ds">RK182X AI 协处理芯片，多核 RISC-V，支持 <b>3B/7B</b> 大模型，内置 2.5GB/5GB 高带宽 DRAM，INT4–FP16 多精度。</span><span class="bt">B311</span></div>
+          <div class="co"><span class="nm">兆易创新<i>GigaDevice</i></span><span class="ds">GD32F50MxxG 电机控制 MCU，252MHz Cortex-M33 + FPU/DSP，2 路 CAN-FD 支持多关节同步组网。</span><span class="bt">B302</span></div>
+          <div class="co"><span class="nm">中亿具身</span><span class="ds">T38 核心板，RK3588 + <b>6TOPS</b> NPU，配底板即可量产，面向边缘 AI 与机器视觉。</span><span class="bt">A110</span></div>
+          <div class="co"><span class="nm">村田<i>Murata · 日</i></span><span class="ds">IMU 传感器，面向灵巧手与高精度装配，解决传统 IMU 噪声干扰力控算法的痛点。</span><span class="bt">B227</span></div>
+          <div class="co"><span class="nm">福尔哈贝<i>FAULHABER · 德</i></span><span class="ds">IERF3 L 光电编码器，22–42mm 直径内实现 <b>0.1°</b> 定位精度，抗磁干扰优于磁编码器 3 倍。</span><span class="bt">B223</span></div>
+          <div class="co"><span class="nm">苏州钧和</span><span class="ds">编码器（光电式与磁性式），增量式与绝对式，支持多圈系统跨旋转周期采集角度。</span><span class="bt">B402</span></div>
+          <div class="co"><span class="nm">SMC<i>日</i></span><span class="ds">EXW1/EX600-W 无线通信系统，2.4GHz 频段自动跳频（最快 2ms），体积削减约 81%、重量约 79%。</span><span class="bt">B111</span></div>
+          <div class="co"><span class="nm">宜鼎国际<i>Innodisk</i></span><span class="ds">CXL AIC 扩展卡，PCIe Gen5 x8，不占 DIMM 插槽实现边缘 AI 内存扩展；APEX-P200 紧凑计算系统。</span><span class="bt">B320</span></div>
+        </div>
+      </details>
+
+      <details class="group">
+        <summary><span>触觉与灵巧手 · 2026 年路线最分散的战场</span><span class="cnt">18 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">灵心巧手<i>Linker</i></span><span class="ds">Linker Hand L20，高自由度连杆结构，通用版/工业版双版本，全手装备自研电机近 <b>20 个</b>。</span><span class="bt">B205</span></div>
+          <div class="co"><span class="nm">因时机器人</span><span class="ds">RH5DG2 系列，<b>13 主动自由度 / 18 运动关节</b>，20N 指尖抓握力，8 组掌内高灵敏触觉传感。</span><span class="bt">B405</span></div>
+          <div class="co"><span class="nm">曦诺未来<i>Xynova</i></span><span class="ds">Flex 2 混驱灵巧手，<b>19 主动 + 4 被动</b>自由度，内置接触/防滑/柔顺抓握等"条件反射"机制。</span><span class="bt">B207</span></div>
+          <div class="co"><span class="nm">苏州智行腱</span><span class="ds">直驱肌腱灵巧手，15+ 自由度，重量仅为传统灵巧手的 <b>1/3</b>，集成触觉反馈。</span><span class="bt">A326</span></div>
+          <div class="co"><span class="nm">傲意科技<i>OYMotion</i></span><span class="ds">ROHand 系列，覆盖轻量消费级、触觉感知型、工业重载型，兼容主流开发平台。</span><span class="bt">B412</span></div>
+          <div class="co"><span class="nm">超维动力</span><span class="ds">KAIHand 高自由度灵巧手，兼顾拟人度、柔顺性、耐用性与多模态感知。</span><span class="bt">B215</span></div>
+          <div class="co"><span class="nm">中科硅纪</span><span class="ds">Casia Hand 体系，涵盖"部件—算法—整机—训练场"，行业级灵巧手系列化最早实现者之一。</span><span class="bt">B421</span></div>
+          <div class="co"><span class="nm">江淮中心</span><span class="ds">启江灵巧触控手，<b>20 自由度 / 215mm / 850g</b>，指尖视触觉空间分辨率优于 0.25mm、力分辨率优于 10mN。</span><span class="bt">C137</span></div>
+          <div class="co"><span class="nm">吉林省仿生创新中心</span><span class="ds">应手 Y-Hand M2，基于"仿生拉压体"理论与磁集电驱人工肌肉，重现生物关节三维 6 自由度运动。</span><span class="bt">C130</span></div>
+          <div class="co"><span class="nm">他山科技</span><span class="ds">E10A"绿宝石"，宣称全球首款<b>动态触觉感知芯片</b>，将触觉信号直接转为脉冲信号，事件驱动、微秒级时间分辨率。</span><span class="bt">B218</span></div>
+          <div class="co"><span class="nm">华威科<i>HIT</i></span><span class="ds">万象系列触觉传感器，压阻技术，<b>1%FS</b> 精度、0.05N 触发力、0.5%FS/h 时漂，七倍过载。</span><span class="bt">B426</span></div>
+          <div class="co"><span class="nm">赛感科技 × 英飞凌</span><span class="ds">柔性触觉灵巧手，离电型柔性电子皮肤 + PSOC 4 电容采集芯片（第五代 CAPSENSE），高密度点位同步采集。</span><span class="bt">B118</span></div>
+          <div class="co"><span class="nm">探源感知</span><span class="ds">柔性多维触觉传感器，支持三维力解析与六维力识别，0–100N 量程内 <b>0.01N</b> 精度，出厂自标定免校准。</span><span class="bt">B329</span></div>
+          <div class="co"><span class="nm">墨现科技</span><span class="ds">机器人电子皮肤，指尖压力传感器，主打高灵敏度与线性反馈。</span><span class="bt">A107</span></div>
+          <div class="co"><span class="nm">成都创新中心</span><span class="ds">AI 神经网络电子皮肤，创新性磁感应方案，宣称在力测量精度、分辨率、感知频率上达到全球最高水平。</span><span class="bt">C135</span></div>
+          <div class="co"><span class="nm">坤维科技</span><span class="ds">六维力传感器，独有六维联合加载标校技术（国标核心方法），精度优于 <b>0.1%FS</b>、准度优于 0.3%FS。</span><span class="bt">B306</span></div>
+          <div class="co"><span class="nm">蓝点触控</span><span class="ds">LE 系列拉压力传感器，结构解耦 + 多维标校，综合精度 0.5%FS，IP65，2 倍过载。</span><span class="bt">B308</span></div>
+          <div class="co"><span class="nm">航空工业电测</span><span class="ds">拉压力传感器，安装于机器人线性模组直接检测输出拉压力，主打高可靠与高定制化。</span><span class="bt">B326</span></div>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- L6 -->
+  <details class="layer" id="L6">
+    <summary>
+      <span class="lcode"><b>L6</b><span>DATA</span></span>
+      <span class="ltitle"><h3>数据与训练基础设施</h3><p>今年新长出来的一层。数据采集第一次成为有硬件、有展位、有客户的独立产业层。</p></span>
+      <span class="gauges">
+        <span class="g"><em>拥挤度</em><span class="bars"><i class="on"></i><i></i><i></i></span></span>
+        <span class="g"><em>现金流</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span>
+      </span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <div class="lnote"><b>为什么这一层最重要：</b>当"采集人类操作数据"从实验室里几个博士戴手套，变成有 SKU、有价格、有出货量的终端产品，说明模型侧的数据需求已形成稳定可预测的采购曲线。这比任何一台人形机器人的空翻视频都更能说明产业阶段。</div>
+      <details class="group" open>
+        <summary><span>数据采集硬件与训练平台</span><span class="cnt">8 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">灵巧智能</span><span class="ds">DexCap 穿戴式遥操数据采集系统，集成 <b>65 自由度</b>高精度传感器与下肢 IMU，操作者穿戴外骨骼远程控制机器人生成高频真机数据。</span><span class="bt">B415</span></div>
+          <div class="co"><span class="nm">章鱼动力</span><span class="ds">以 Bio2Robot 为理念分层构建 <b>DexUMI × EgoBio × Ego</b> 三大采集路径；硬件含 Ego 视觉头环、Bio 肌电手环、Dex 触觉手套。</span><span class="bt">C301</span></div>
+          <div class="co"><span class="nm">鹿明机器人</span><span class="ds">"数采全家福"：FastUMI Pro、Ego STD&amp;Lite、Touch R1、FastUMI Go，覆盖无本体、第一视角、桌面操作、移动采集四类场景。</span><span class="bt">C305</span></div>
+          <div class="co"><span class="nm">福莱新材</span><span class="ds">可穿戴触觉数据采集终端，指尖与手掌全手覆盖，<b>不绑定特定机器人本体</b>，可跨人群规模化部署。</span><span class="bt">B416</span></div>
+          <div class="co"><span class="nm">光轮智能</span><span class="ds">RoboStack，强调机器人在实际工作中学习——收集新经验与失败案例回流训练系统，实现持续进化。</span><span class="bt">C121</span></div>
+          <div class="co"><span class="nm">科大讯飞<i>iFLYTEK</i></span><span class="ds">具身智能采训推一体机，消费级与工规级融合方案，面向公共训练场、企业私有训练场与高校科研。</span><span class="bt">C228</span></div>
+          <div class="co"><span class="nm">中科硅纪</span><span class="ds">数据手套与动作捕捉产品，与其灵巧手系列配套构成采集—训练闭环。</span><span class="bt">B421</span></div>
+          <div class="co"><span class="nm">京东<i>大会全球战略合作伙伴</i></span><span class="ds">正建设具身数据采集中心，计划两年积累 <b>1000 万小时</b>真实场景数据；全国首个具身数据采集社区已在宿迁运营；已开源第一视角数据集 EgoLive。</span><span class="bt">—</span></div>
+        </div>
+      </details>
+      <details class="group">
+        <summary><span>渠道与售后 · 新出现的第七种角色</span><span class="cnt">1 家</span></summary>
+        <div class="colist">
+          <div class="co"><span class="nm">京东<i>渠道 / 售后 / 数据</i></span><span class="ds">已与 <b>200 余家</b>机器人品牌合作；以"赛博医疗体系"提供维修保养、故障诊断、换电补能、测试鉴定与设备回收，服务已延伸至欧洲、中东、北美；大会现场设 600㎡ 展区并发布机器人全场景一体化解决方案。</span><span class="bt">—</span></div>
+        </div>
+      </details>
+      <div class="flagbox"><b>为什么把售后单列</b>一个产业出现<strong>专业售后维修网络</strong>，是它从科技项目变成消费品类的标志性事件。手机、汽车、家电都经历过这一步。更关键的是：维修数据是目前<strong>唯一能反推真实在用工时</strong>的数据源——谁握住它，谁就可能定义这个行业的计量单位。</div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECTION 2: DEMAND ============ -->
+<section id="demand">
+  <div class="sec-head"><span class="idx">DEMAND</span><h2>需求侧：三条正在成形的第一曲线</h2></div>
+  <p class="sec-sub">本届大会主题的下半句是"产需共融"。一个产业只有在"造不出来"不再是主要矛盾时，才会把需求写进主题。</p>
+
+  <details class="layer" open>
+    <summary>
+      <span class="lcode"><b>D1</b><span>POWER</span></span>
+      <span class="ltitle"><h3>电力 · 最先跑通的垂直赛道</h3><p>国网 68 亿元 / 8500 台，第一次让机器人的 ROI 可以被写进一张 Excel。</p></span>
+      <span class="gauges"><span class="g"><em>确定性</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <table class="dtable">
+        <thead><tr><th>采购品类</th><th>数量</th><th>预算</th><th>场景</th></tr></thead>
+        <tbody>
+          <tr><td>四足巡检机器狗</td><td class="n">5000 台</td><td class="n">15 亿元</td><td>变电站、输电线路、山区电网</td></tr>
+          <tr><td>双臂巡检机器人</td><td class="n">3000 台</td><td class="n">18 亿元</td><td>变电站设备操作与故障处理</td></tr>
+          <tr><td>人形带电作业机器人</td><td class="n">500 台</td><td class="n">25 亿元</td><td>配网带电作业、特高压项目</td></tr>
+          <tr><td>技术研发与人才培养</td><td class="n">—</td><td class="n">12 亿元</td><td>研发 8 亿 + 人才 2 亿（口径略有出入）</td></tr>
+          <tr><td><strong>合计</strong></td><td class="n">约 8500 台</td><td class="n">约 68 亿元</td><td>分 Q1 试点 / Q3 规模化 / Q4 补充三批</td></tr>
+        </tbody>
+      </table>
+      <p class="sec-sub" style="margin:6px 0 18px">来源：界面新闻独家披露的国家电网《2026 年具身智能发展规划》，经 21 世纪经济报道、证券时报等转载。本体供应商涉及云深处、宇树、智元、优必选、傅利叶等。</p>
+      <div class="lnote"><b>ROI 为什么算得通：</b>巡检员年均成本约 30 万元，机器狗采购价 50–100 万元；国网测算单设备年均节省人工成本 50–80 万元，<strong>投资回收期 2–3 年</strong>，并减少 90% 以上高危作业人员暴露风险。规划要求 2026 年重点区域渗透率提至 30%，2027 年实现超 80% 智能体应用普及率。业内预计若计入南方电网与地方能源集团跟进，2026 年电力行业具身智能总投资有望突破 100 亿元。</div>
+      <div class="flagbox"><b>可复用的四条件模板</b>（1）买家高度同构——一家验证，全体跟进；（2）作业环境半结构化——布局标准、地面平整；（3）替代对象是高危高成本人力；（4）买家自己就能写标准。想找下一个百亿赛道，拿这四条去筛：石化、轨交、水利、港口、核电、矿山。</div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>
+      <span class="lcode"><b>D2</b><span>FACTORY</span></span>
+      <span class="ltitle"><h3>工业制造与物流</h3><p>确定性最高的首落场景，但要区分"产能替代订单"与"数据采集订单"。</p></span>
+      <span class="gauges"><span class="g"><em>确定性</em><span class="bars"><i class="on"></i><i class="on"></i><i></i></span></span></span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <p style="font-size:13.5px;color:#26333A">汽车工厂环境可控、ROI 清晰，是最先落地的场景。优必选 Walker 系列进入多家车厂实训，Walker S2 具备热插拔自主换电以支持 7×24 作业；智元、擎朗、鹿明、卡诺普、蜘蛛侠、赛那德等大量展品直指上下料、跨工位搬运、装配与分拣。</p>
+      <div class="flagbox"><b>需要清醒的地方</b>这是"数据采集付费"与"真实产能替代"混合的市场。有业内人士指出，当前部分工厂采购机器人的动机之一是获取场景数据与完成内部创新指标，而非纯粹产能需求。<strong>区分这两类订单，是判断一家整机厂质量的关键。</strong></div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>
+      <span class="lcode"><b>D3</b><span>CONSUMER</span></span>
+      <span class="ltitle"><h3>消费 · 被渠道商重新定义的一层</h3><p>机器人消费街、京东售后网络、外骨骼——消费化的基础设施正在到位。</p></span>
+      <span class="gauges"><span class="g"><em>确定性</em><span class="bars"><i class="on"></i><i></i><i></i></span></span></span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <p style="font-size:13.5px;color:#26333A">本届大会首次打造机器人消费街（ROBOT SHOPPING STREET），第二届 E-TOWN 机器人消费节同期举办；京东出任全球战略合作伙伴兼售后服务合作单位，覆盖渠道（200+ 品牌）、售后（赛博医疗体系）与数据（1000 万小时采集计划）三端。</p>
+      <div class="lnote"><b>需求侧的三项制度性动作：</b>（1）国务院国资委将在会上宣布成立<strong>中央企业机器人创新联合体</strong>，机制为"技术共研、<strong>场景共用</strong>、成果共享"；（2）大会发起"全球机器人应用探索计划"，面向全球征集量产的人形、四足、灵巧手产品，<strong>无偿</strong>提供给优秀创新团队试用；（3）主论坛首次专门邀请头部用户代表，为供给端提供真实的"需求地图"。当一个行业开始免费送出量产硬件求人来用，说明产能已经跑到需求前面。</div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECTION 3: CAPITAL ============ -->
+<section id="capital">
+  <div class="sec-head"><span class="idx">CAPITAL</span><h2>钱在往哪流：三重失衡</h2></div>
+  <p class="sec-sub">同一时段两套口径并列呈现，不择优取用。</p>
+
+  <table class="dtable">
+    <thead><tr><th>口径</th><th>统计区间与来源</th><th>金额 / 笔数</th></tr></thead>
+    <tbody>
+      <tr><td>较窄口径</td><td class="s">2026.01.01–06.04，IT桔子数据经钛媒体/投资界整理</td><td class="n">&gt;460 亿元 · 288 起</td></tr>
+      <tr><td>较宽口径</td><td class="s">2026 上半年，媒体快报引述</td><td class="n">935 亿元 · 322 笔</td></tr>
+      <tr><td>头部集中度</td><td class="s">前 5 家吸走约 171 亿元（占 37%）</td><td class="n">前 20 家 &gt; 七成</td></tr>
+      <tr class="warn"><td>种子轮 + 天使轮</td><td class="s">共 73 起，合计不到 13 亿元</td><td class="n">仅占 3%</td></tr>
+      <tr><td>国资参与率</td><td class="s">数亿元以上重磅交易中</td><td class="n">42%</td></tr>
+      <tr><td>百亿估值企业</td><td class="s">截至 2026 年 6 月底</td><td class="n">18 家（7 家 &gt;200 亿）</td></tr>
+      <tr><td>单笔最大</td><td class="s">智平方 B 轮</td><td class="n">约 50 亿元</td></tr>
+    </tbody>
+  </table>
+
+  <details class="layer" style="margin-top:26px">
+    <summary>
+      <span class="lcode"><b>IPO</b><span>688836</span></span>
+      <span class="ltitle"><h3>宇树科技：一级市场与二级市场的估值断层</h3><p>8 月 19 日登陆科创板——与大会开幕同一天。</p></span>
+      <span class="gauges"><span class="g"><em>定价张力</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <table class="dtable">
+        <thead><tr><th>指标</th><th>数值</th><th>参照</th></tr></thead>
+        <tbody>
+          <tr><td>发行价 / 发行后市值</td><td class="n">150.80 元 · 约 609.93 亿元</td><td class="s">发行 4044.64 万股，占发行后 10%</td></tr>
+          <tr class="warn"><td>发行市盈率</td><td class="n">219.23 倍</td><td class="s">通用设备制造业均值约 38 倍</td></tr>
+          <tr class="warn"><td>发行市销率</td><td class="n">35.89 倍</td><td class="s">招股文件所列可比公司 2025 年 PS 均值约 4.92 倍</td></tr>
+          <tr><td>募资总额</td><td class="n">约 60.99 亿元</td><td class="s">超募约 45%，近半投向具身智能模型研发</td></tr>
+          <tr><td>2025 年营收 / 扣非净利</td><td class="n">约 17 亿元 · 5.91 亿元</td><td class="s">毛利率超 60%</td></tr>
+          <tr class="warn"><td>2026Q1 营收 / 扣非净利</td><td class="n">+68.49% · −52.55%</td><td class="s">研发与销售费用增长较快</td></tr>
+          <tr class="warn"><td>2026H1 营收 / 扣非净利</td><td class="n">11.52 亿元（+48.54%） · −19.34%</td><td class="s">同上</td></tr>
+          <tr><td>机构目标市值分歧</td><td class="n">506–1090 亿元</td><td class="s">中信证券 506–559 亿 / 建银国际约 1090 亿</td></tr>
+        </tbody>
+      </table>
+      <div class="flagbox"><b>必须点破的结构</b>营收高增、扣非利润下滑，不是经营恶化，而是研发与销售费用的前置投入——公司在用当期利润购买未来的模型能力与渠道。问题在于，<strong>35.89 倍 PS 隐含的假设是"平台型公司"而非"硬件公司"</strong>，两种叙事的估值天花板差着一个数量级，而目前的证据还不足以区分它们。</div>
+    </div>
+  </details>
+
+  <details class="layer">
+    <summary>
+      <span class="lcode"><b>GAP</b><span>MISMATCH</span></span>
+      <span class="ltitle"><h3>收入与能力的三组错配</h3><p>产业还没有出现真正的整合者。</p></span>
+      <span class="gauges"><span class="g"><em>结构风险</em><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></span>
+      <span class="chev"></span>
+    </summary>
+    <div class="lbody">
+      <table class="dtable">
+        <thead><tr><th>错配</th><th>证据</th></tr></thead>
+        <tbody>
+          <tr><td><strong>有收入的没有大脑</strong></td><td>宇树招股书自认通用具身大模型尚未规模化应用于产品；星海图旗舰双足 Kengo 的官方文案写明大脑模型"后续"搭载。</td></tr>
+          <tr><td><strong>有大脑的没有收入</strong></td><td>智平方、自变量估值均已突破 200 亿元；跨维智能、极佳视界等世界模型方向公司在数月内跻身百亿独角兽。其逻辑是"无论哪家整机厂胜出都需要通用大脑"——但前提是大脑真能被解耦。</td></tr>
+          <tr><td><strong>有渠道的在亏损</strong></td><td>优必选 2025 上半年营收 6.21 亿元（+27.55%），股东应占亏损 4.14 亿元；2025 全年交付工业机器人 1079 台。U1 发布会当天宣布订单突破 1.3 万台，但预售定金仅 3000 元且可退，转化率是真实变量；U1 涉及 88 个高自由度关节与仿生皮肤，供应链复杂度远高于 Walker 系列。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECTION 4: JUDGMENTS ============ -->
+<section id="judge">
+  <div class="sec-head"><span class="idx">READ</span><h2>从展品清单读出的六个结构性判断</h2></div>
+  <p class="sec-sub">以下为编者判断，非官方结论。每条末尾标注支撑证据。</p>
+
+  <details class="judge">
+    <summary><span class="jn">01</span><span class="jt">双足是叙事，轮式是生意</span></summary>
+    <div class="jb">
+      <p>在官方预告的约 120 项整机展品中，明确以轮式底盘/轮足/半人形形态出现的<strong>作业型</strong>产品数量，明显多于全尺寸双足；而双足产品的宣传重点高度集中在运动能力（跳跃、一字马、空翻、拟人步态、舞台表演）与开放平台/科教属性，而非生产任务。</p>
+      <p>凡是面向真实作业场景的产品——上下料、分拣、装配、巡检、搬运、清洁、咖啡、缝纫、采摘——几乎清一色是轮式双臂、轮足或固定式双臂。新时达甚至直接推出<strong>固定式人形机器人</strong>：把人形的双臂协同能力留下，把腿去掉。</p>
+      <p>背后是一个冷静的工程判断：双足的价值是穿越非结构化地形，而绝大多数付费场景（工厂、仓库、变电站、商场、机场）地面是平的。<strong>为不存在的问题支付成本，是产品经理的失败而不是工程师的胜利。</strong></p>
+      <span class="ev">证据：WRC 2026 官方展品预告第一至第五弹（2026.08.04–08.11）</span>
+    </div>
+  </details>
+
+  <details class="judge">
+    <summary><span class="jn">02</span><span class="jt">触觉是 2026 年的"激光雷达"</span></summary>
+    <div class="jb">
+      <p>对比三个部件专题的企业密度：视觉与激光雷达赛道已收敛到少数几家（禾赛、一径、奥比中光、思岚），格局清晰；而触觉/电子皮肤/力觉赛道挤进了至少十余家<strong>路线完全不同</strong>的公司——压阻式（华威科）、离电型（赛感）、磁感应（成都创新中心）、视触觉（江淮中心）、事件驱动脉冲芯片（他山科技）、多维柔性（探源感知）。</p>
+      <p>技术路线越分散，说明离收敛越远，也说明这里是当下最激烈的价值捕获窗口。这与 2016–2019 年激光雷达赛道百家争鸣的形态高度同构。</p>
+      <p>特别值得注意他山科技的路线：把触觉信号直接转成脉冲信号、事件驱动稀疏计算——这是<strong>把触觉当作神经系统而非传感器</strong>来做。如果成立，它绕开的是"全身覆盖后数据带宽爆炸"这个尚未被公开讨论的硬约束。</p>
+      <span class="ev">证据：WRC 2026 官方部件专题"摸得到、抓得稳、学得会"（2026.08.01）</span>
+    </div>
+  </details>
+
+  <details class="judge">
+    <summary><span class="jn">03</span><span class="jt">海外厂商的角色发生了反转</span></summary>
+    <div class="jb">
+      <p>本届大会的海外面孔几乎全部集中在<strong>零部件与工具层</strong>：AMD（计算平台）、英飞凌（触觉采集芯片）、村田（IMU）、SMC（气动与无线通信）、舍弗勒（直线关节模组）、哈默纳科（减速机）、福尔哈贝（编码器）、埃马克（机床）、米思米（自动化部件）、宜鼎国际（存储）。整机层的海外参与者主要是韩国的纽罗美卡、乐博益思与原益机器人。</p>
+      <p>这与传统工业机器人时代的格局正好相反：过去是"四大家族"卖整机、中国是市场；现在是中国厂商卖整机、海外供应商卖水和铲子。</p>
+      <p>双重含义：<strong>短期是中国产业链的胜利，长期是一个风险敞口。</strong>价值链上真正的高毛利环节（高端力矩传感器、特定型号谐波减速器、高性能计算芯片）仍有相当部分掌握在对方手里，而整机层的毛利正被 680 家企业的竞争迅速摊薄。</p>
+      <span class="ev">证据：WRC 2026 官方展品预告全八批；前瞻经济学人关于国产化率的梳理</span>
+    </div>
+  </details>
+
+  <details class="judge">
+    <summary><span class="jn">04</span><span class="jt">国家队的三重身份：出资人、买家、标准制定者</span></summary>
+    <div class="jb">
+      <p><strong>作为出资人</strong>：钛媒体统计显示，2026 上半年数亿元以上重磅交易中国资背景机构参与率达 42%。2026 年 2 月北京人形机器人创新中心完成 A 轮 7 亿元融资，投资方几乎被亦庄国投、北工投资、顺禧基金、国科创投等北京本土国资与城投平台包揽。</p>
+      <p><strong>作为买家</strong>：国家电网 68 亿元 / 8500 台的集中采购。</p>
+      <p><strong>作为参展者与标准制定者</strong>：央企展团首次集中亮相（中信重工、电科 21 所、航空工业电测、航天凯特、京城机电等），并将成立中央企业机器人创新联合体；各地"人形/仿生机器人创新中心"（北京、吉林、成都、江淮、浙江、荆楚）以独立展商身份出现，本身就是一种新的产业组织形态。</p>
+      <p>三重身份叠加形成闭环：<strong>国资出钱投企业 → 央企出场景买产品 → 联合体定标准与接口。</strong>效率极高，但埋下路径依赖的问题（见开放问题 04）。</p>
+      <span class="ev">证据：钛媒体《2026年上半年，460亿砸向具身智能》；WRC 2026 新闻发布会通稿</span>
+    </div>
+  </details>
+
+  <details class="judge">
+    <summary><span class="jn">05</span><span class="jt">制造业在集体购买"机器人门票"</span></summary>
+    <div class="jb">
+      <p>奇瑞（墨甲）、广汽（慧仑科技）、海尔、科沃斯、探路者（户外服装）、东港股份（印刷）、中坚科技（园林机械）、视源股份（会议平板）、禾川（工控）、领益制造、京东、高德、科大讯飞——加上未在预告中但已官宣的小鹏（广州工厂规划产能 5 万台）与比亚迪。</p>
+      <p>这不是"跨界创新"，这是<strong>风险对冲</strong>。对一家已有制造能力和渠道的公司而言，成立一个机器人子公司的成本，远低于"如果这件事成了而我不在场"的期权损失。</p>
+      <p>理解这一点很重要：<strong>这批玩家的存在会显著抬高行业的产能与噪音，但不会同比例抬高需求。</strong></p>
+      <span class="ev">证据：WRC 2026 官方展品预告；MIR DATABANK 榜单解读中关于巨头入局的分析</span>
+    </div>
+  </details>
+
+  <details class="judge">
+    <summary><span class="jn">06</span><span class="jt">展品文案的"指标结构"，是产业成熟度的 X 光片</span></summary>
+    <div class="jb">
+      <p>一个产业的宣传指标结构会随成熟度系统性迁移：<strong>早期讲部件参数，中期讲系统性能，成熟期讲单位经济学。</strong></p>
+      <p>用这把尺子量本届大会：绝大多数整机展品的核心卖点是自由度数、峰值扭矩、扭矩密度、负载自重比、重复定位精度、IP 等级、续航小时——全部是<strong>部件级参数</strong>。</p>
+      <p>明确给出<strong>任务级指标</strong>的，在约 120 项整机预告中只有个位数：灵初智能（连续作业 &gt;30 分钟、中断后自主恢复、准确率 99.9%）、云栖处（复杂场景识别准确率 99%）、绿控农业（识别准确率 ≥95%、采摘率 ≥90%）、跨维智能（全自主完成咖啡制作、划火柴、打螺丝）。</p>
+      <p>明确点名自研基座模型/世界模型的约十余家，<strong>不到整机预告数量的十分之一</strong>。而<strong>没有任何一家</strong>公开披露：平均无故障时间（MTBF）、单位任务成本、人工介入率、自主运行小时数。</p>
+      <p>把星海图"后续搭载大脑模型"的官方表述，与宇树招股书"尚未规模化应用自研通用具身大模型"的承认放在一起，行业的真实状态就清楚了：<strong>本体先行，大脑后补。</strong>现在卖出去的机器人，绝大多数卖的是运动能力与遥操作能力，不是自主智能。</p>
+      <span class="ev">证据：编者对 WRC 2026 官方八批展品预告（约 120 项）的通读统计；宇树科技招股文件</span>
+    </div>
+  </details>
+</section>
+
+<!-- ============ SECTION 5: OPEN QUESTIONS ============ -->
+<section id="open">
+  <div class="sec-head"><span class="idx">OPEN</span><h2>五个开放问题</h2></div>
+  <p class="sec-sub">不做口号式展望。以下每一条都是编者认为尚未被解答、且会决定 2027 年格局的问题。</p>
+
+  <details class="judge"><summary><span class="jn">Q1</span><span class="jt">万台产能之后，谁来消化？</span></summary>
+    <div class="jb"><p>若全年国内产量真的接近 10 万台，而电力（8500 台）+ 汽车工厂 + 科教采购的总和显然消化不了这个量级，剩余产能的去向是什么？三个可能：出口、租赁运营、库存。前两者尚无成规模的基础设施，第三者会直接体现在 2027 年的现金流上。<strong>这是 2026 年下半年最值得盯的单一变量。</strong></p></div>
+  </details>
+  <details class="judge"><summary><span class="jn">Q2</span><span class="jt">"工时"口径何时出现？由谁来定？</span></summary>
+    <div class="jb"><p>第一个把"自主运行工时 / 人工介入率 / 单位任务成本"做成行业标准并被大客户接受的主体，会同时拿到定价权与话语权。候选者有三：<strong>央企联合体</strong>（因为它是买方）、<strong>中国电子学会</strong>（因为它办展会定标准）、<strong>京东</strong>（因为它握着售后维修数据——维修数据是唯一能反推真实在用工时的数据源）。这场竞争尚未开始，但它比任何一场技术竞赛都更能决定产业格局。</p></div>
+  </details>
+  <details class="judge"><summary><span class="jn">Q3</span><span class="jt">大脑层的商业模式尚未被证明</span></summary>
+    <div class="jb"><p>估值超 200 亿元的模型公司，商业模式有三种可能：卖模型授权（但整机厂都在自研）、卖整机（那就成了整机厂的竞争对手）、卖数据与训练服务（毛利低）。目前没有一条被验证。<strong>"无论谁胜出都需要通用大脑"成立的前提是大脑真能被解耦——而机器人的大脑与本体耦合度远高于软件与硬件。</strong>这是这批百亿独角兽最大的未证伪风险。</p></div>
+  </details>
+  <details class="judge"><summary><span class="jn">Q4</span><span class="jt">央企联合体：加速器，还是新的路径依赖？</span></summary>
+    <div class="jb"><p>"技术共研、场景共用、成果共享"在早期极其高效——它一次性解决场景稀缺、数据稀缺、订单稀缺三个问题。但它也可能让整个产业围绕<strong>央企场景的技术规格</strong>演化：高防护、高可靠、可本地化部署、适配特定行业大模型。这套规格与消费场景所需的低成本、高交互、快迭代几乎正交。如果第一批规模化经验全部沉淀在 B 端央企场景，进入 C 端时可能需要一次代价高昂的重新学习。</p></div>
+  </details>
+  <details class="judge"><summary><span class="jn">Q5</span><span class="jt">97% 全球份额的脆弱性在哪里？</span></summary>
+    <div class="jb"><p>中国厂商拿下 2026 上半年全球人形机器人出货量 97% 以上（Smart Analytics Global 数据，彭博社引述）。但这个份额的分母很小（1.91 万台），且几乎全部在国内消化。真正的考验是海外市场准入：认证（无界动力 K15 拿到工业级 CE 全指令认证是个信号）、安全标准、数据合规，以及潜在的技术出口管制。<strong>在分母还小的时候拿到 97%，与在分母变大后守住 97%，是两个完全不同难度的问题。</strong></p></div>
+  </details>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="src">
+  <div class="sec-head"><span class="idx">SOURCE</span><h2>来源</h2></div>
+  <p class="sec-sub">展品参数均为参展企业官方预告披露值，未经第三方验证；不同来源统计口径差异已在正文并列标注。本页不构成投资建议。</p>
+  <div class="srcs">
+    <p>· 2026世界机器人大会官网 <a href="https://www.worldrobotconference.com/">worldrobotconference.com</a>（展品预告第一至第五弹 /news/3240、3575、3576、3579、3580；部件专题 /news/3232、3234、3235；京东合作 /news/3597；展位图 /news/3587）</p>
+    <p>· 北京经济技术开发区管委会 <a href="https://kfqgw.beijing.gov.cn/ywdt/gzdt/202607/t20260708_4752119.html">大会启幕通稿</a></p>
+    <p>· 中国信息通信研究院《具身智能发展报告（2025年）》，2026年1月</p>
+    <p>· IFR《世界机器人报告 2025》，经上海市科学学研究所解读</p>
+    <p>· 证券时报：<a href="https://www.stcn.com/article/detail/4000997.html">中央企业机器人创新联合体即将成立</a></p>
+    <p>· 界面新闻 / 21世纪经济报道：<a href="https://www.21jingji.com/article/20260424/herald/4fc5c7a1fec21d94a27c9c41adaf2cdb.html">国家电网拟采购 8500 台具身智能设备</a></p>
+    <p>· IT之家引述彭博社 / Smart Analytics Global：<a href="https://www.ithome.com/0/987/989.htm">上半年中国厂商贡献全球超 97% 人形机器人出货量</a></p>
+    <p>· MIR DATABANK 2026 上半年人形产量/出货量 TOP 15 <a href="https://www.eet-china.com/mp/a513151.html">榜单解读</a></p>
+    <p>· 新浪财经引述 OFweek《2026年人形机器人行业洞察报告》</p>
+    <p>· 新华社 / 中国证券报：<a href="https://www.news.cn/tech/20260108/46b1220e159d4f80bc6a4240eb3b47b5/c.html">2026 人形机器人产业展望</a></p>
+    <p>· 钛媒体 / 投资界：<a href="https://news.pedaily.cn/202606/565245.shtml">2026年上半年，460亿砸向具身智能</a></p>
+    <p>· 财联社：<a href="https://www.cls.cn/detail/2449568">宇树科技 IPO 申购分析</a></p>
+    <p>· 腾讯新闻：<a href="https://news.qq.com/rain/a/20260701A05AAB00">1.3万台订单背后，优必选在赌什么</a></p>
+    <p>· 蓝鲸财经：<a href="https://www.lanjinger.com/d/1782378898801444370">2026年人形机器人关键零部件成本降了多少</a></p>
+    <p>· 前瞻经济学人：<a href="https://t.qianzhan.com/caijing/detail/260129-21db9065.html">2026 中国人形机器人产业链分析</a></p>
+    <p>· Technology.org：<a href="https://www.technology.org/2026/07/18/humanoid-robots-in-2026-what-is-actually-deployed/">Humanoid Robots in 2026 — What Is Actually Deployed</a></p>
+  </div>
+</section>
+
+<footer>
+  <div>世界机器人产业图谱 · WRC 2026 · 编制于 2026 年 8 月 18 日（大会开幕前一日）</div>
+  <div>本图谱基于中国电子学会官网 2026 年 7 月 28 日至 8 月 17 日发布的八批官方展品预告（约 120 项可核查展品）及公开产业数据编制。本届博览会展品总数超 2000 件，本图谱为可核查子集，非全集。现场实际展出以官方口径为准。</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  // ---------- hero divergence scale ----------
+  var data=[
+    {v:1.2,label:"1.2 万台",src:"高盛 · 2026 全球实际产能",hi:true,up:true},
+    {v:5.0,label:"5 万台",src:"OFweek · 2026 中国全年",up:false},
+    {v:6.0,label:"6 万台",src:"SAG · 2026 全球全年",up:true},
+    {v:6.25,label:"6.25 万台",src:"GGII · 2026 中国出货",up:false},
+    {v:10.0,label:"10 万台",src:"工信部口径 · 2026 中国产量",hi:true,up:true}
+  ];
+  var LO=1,HI=12,lo=Math.log10(LO),hi=Math.log10(HI);
+  function pos(v){return ((Math.log10(v)-lo)/(hi-lo))*94+3;}
+
+  var marks=document.getElementById('marks');
+  var ticks=document.getElementById('ticks');
+  if(marks){
+    [1,2,3,5,8,12].forEach(function(t){
+      var d=document.createElement('div');
+      d.className='tick';d.style.left=pos(t)+'%';
+      d.innerHTML='<i></i><span>'+t+'万</span>';
+      ticks.appendChild(d);
+    });
+    data.forEach(function(d,i){
+      var el=document.createElement('div');
+      el.className='mk '+(d.up?'up':'dn')+(d.hi?' hi':'');
+      el.style.left=pos(d.v)+'%';
+      el.style.animationDelay=(120+i*110)+'ms';
+      var val='<div class="val">'+d.label+'</div><div class="src">'+d.src+'</div>';
+      el.innerHTML=d.up?(val+'<div class="stem"></div><div class="dot"></div>')
+                       :('<div class="dot"></div><div class="stem"></div>'+val);
+      marks.appendChild(el);
+    });
+    var sp=document.getElementById('spread');
+    sp.style.left=pos(1.2)+'%';
+    sp.style.width=(pos(10)-pos(1.2))+'%';
+  }
+  var list=document.getElementById('scaleList');
+  if(list){
+    data.slice().sort(function(a,b){return a.v-b.v;}).forEach(function(d){
+      var li=document.createElement('li');
+      if(d.hi)li.className='hi';
+      li.innerHTML='<span class="l">'+d.src+'</span><span class="v">'+d.label+'</span>';
+      list.appendChild(li);
+    });
+  }
+
+  // ---------- expand / collapse all ----------
+  var all=function(){return document.querySelectorAll('details');};
+  document.getElementById('openAll').addEventListener('click',function(){
+    all().forEach(function(d){d.open=true;});
+  });
+  document.getElementById('closeAll').addEventListener('click',function(){
+    all().forEach(function(d){d.open=false;});
+    document.getElementById('q').value='';runSearch('');
+  });
+
+  // ---------- search ----------
+  var cos=Array.prototype.slice.call(document.querySelectorAll('.co'));
+  cos.forEach(function(c){c.dataset.raw=c.textContent;});
+  var hits=document.getElementById('hits');
+
+  function clearMarks(c){
+    c.querySelectorAll('mark').forEach(function(m){
+      m.replaceWith(document.createTextNode(m.textContent));
+    });
+    c.normalize();
+  }
+  function highlight(node,term){
+    if(node.nodeType===3){
+      var i=node.nodeValue.toLowerCase().indexOf(term);
+      if(i<0)return;
+      var m=document.createElement('mark');
+      var mid=node.splitText(i);
+      mid.splitText(term.length);
+      m.appendChild(mid.cloneNode(true));
+      mid.replaceWith(m);
+      return;
+    }
+    if(node.nodeType===1&&node.tagName!=='MARK'){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){highlight(n,term);});
+    }
+  }
+
+  function runSearch(term){
+    term=term.trim().toLowerCase();
+    cos.forEach(clearMarks);
+    if(!term){
+      cos.forEach(function(c){c.classList.remove('hidden');});
+      document.querySelectorAll('.group').forEach(function(g){g.style.display='';});
+      hits.textContent='';
+      return;
+    }
+    var n=0;
+    cos.forEach(function(c){
+      var match=c.dataset.raw.toLowerCase().indexOf(term)>=0;
+      c.classList.toggle('hidden',!match);
+      if(match){n++;highlight(c,term);}
+    });
+    document.querySelectorAll('.group').forEach(function(g){
+      var vis=g.querySelectorAll('.co:not(.hidden)').length;
+      g.style.display=vis?'':'none';
+      if(vis){g.open=true;var L=g.closest('.layer');if(L)L.open=true;}
+    });
+    hits.textContent=n?('匹配 '+n+' 条，已自动展开所在层级'):'没有匹配项。试试：灵巧手、丝杠、四足、外骨骼、数据采集';
+  }
+  var q=document.getElementById('q'),t;
+  q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){runSearch(q.value);},140);});
+})();
+</script>
+</body>
+</html>

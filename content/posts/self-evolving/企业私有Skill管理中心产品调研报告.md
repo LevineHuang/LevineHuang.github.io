@@ -2,13 +2,12 @@
 title: "企业私有 Skill 管理中心产品调研报告"
 date: 2026-06-19
 author: "黄绿君"
-draft: false
+draft: true
 ---
-
 # 企业私有 Skill 管理中心产品调研报告
 
-**调研时间**：2026 年 6 月  
-**调研视角**：为构建企业自有私有 Skill 管理中心提供产品参考与设计借鉴  
+**调研时间**：2026 年 6 月
+**调研视角**：为构建企业自有私有 Skill 管理中心提供产品参考与设计借鉴
 **报告结构**：市场全景 → 六类产品深度分析 → 横向对比 → 落地实践 → 建设建议
 
 ---
@@ -35,14 +34,15 @@ MCP（Model Context Protocol）协议自 2024 年 11 月发布后，已成为工
 
 根据定位和能力重心，将现有产品划分为六类：
 
-| 类别 | 典型产品 | 核心价值 |
-|------|---------|---------|
+
+| 类别                                             | 典型产品                                                                                 | 核心价值                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | **A 云原生 Agent 平台**（含内置 Skill Registry） | Google Gemini Enterprise Agent Platform、AWS Bedrock AgentCore、Microsoft Copilot Studio | 完整 Agent 生命周期，Skill Registry 是其中一个模块 |
-| **B 专用企业级 Skill/Asset Registry** | JFrog Agent Skills Registry、TrueFoundry Skills Registry | 把软件供应链治理范式移植到 AI Skill 领域 |
-| **C 开源 MCP 网关与 Registry** | Obot、agentic-community/mcp-gateway-registry、IBM ContextForge、Bifrost | 自托管、协议兼容、可深度定制 |
-| **D AI 应用开发与编排平台**（含工具管理） | Dify、Coze Studio、LangChain Hub | 以应用开发为主，工具管理是支撑功能 |
-| **E 中国云厂商 Agent 平台** | 阿里云百炼（Model Studio）、腾讯云 ADP 3.0 | 强调国内合规与私有化，集成国内企业系统 |
-| **F 传统 MLOps 平台扩展** | MLflow Model Registry（参考）、Weights & Biases（参考） | 提供模型版本管理的参考架构，部分能力可迁移 |
+| **B 专用企业级 Skill/Asset Registry**            | JFrog Agent Skills Registry、TrueFoundry Skills Registry                                 | 把软件供应链治理范式移植到 AI Skill 领域           |
+| **C 开源 MCP 网关与 Registry**                   | Obot、agentic-community/mcp-gateway-registry、IBM ContextForge、Bifrost                  | 自托管、协议兼容、可深度定制                       |
+| **D AI 应用开发与编排平台**（含工具管理）        | Dify、Coze Studio、LangChain Hub                                                         | 以应用开发为主，工具管理是支撑功能                 |
+| **E 中国云厂商 Agent 平台**                      | 阿里云百炼（Model Studio）、腾讯云 ADP 3.0                                               | 强调国内合规与私有化，集成国内企业系统             |
+| **F 传统 MLOps 平台扩展**                        | MLflow Model Registry（参考）、Weights & Biases（参考）                                  | 提供模型版本管理的参考架构，部分能力可迁移         |
 
 ### 1.2　能力维度框架
 
@@ -478,35 +478,36 @@ Dify 本身不是一个 Skill Registry，但其工具（Tool）管理机制提�
 
 ### 8.1　核心能力覆盖对比
 
-| 能力维度 | Google Gemini | AWS AgentCore | Microsoft Copilot | JFrog Registry | TrueFoundry | Obot/开源 Registry | 阿里云百炼 |
-|---------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Skill 注册与元数据** | ✅ | ✅ | ✅（Manifest） | ✅ | ✅ | ✅ | 部分 |
-| **命名空间隔离** | ✅ | ✅（IAM） | ✅（Tenant） | ✅ | ✅ | ✅ | 基础 |
-| **细粒度 RBAC** | ✅ | ✅ | ✅（Entra） | ✅ | ✅ | ✅ | 基础 |
-| **安全扫描** | ✅（Armor） | ✅（Cisco集成） | 部分 | ✅✅ | 部分 | 部分 | 部分 |
-| **语义化版本管理** | ✅ | 部分 | ❌ | ✅ | ✅ | ✅ | ❌ |
-| **灰度发布** | 部分 | 部分 | ❌ | 部分 | ✅（流量迁移） | 部分 | ❌ |
-| **运行时监控** | 部分 | ✅（CloudWatch） | ✅（Azure Monitor） | 部分 | ✅ | 部分 | 部分 |
-| **Token 费用归因** | ❌ | 部分 | 部分 | ❌ | ✅ | ❌ | ❌ |
-| **LLM-as-Judge 评估** | ✅（Anomaly） | ✅（Eval工具） | ❌ | ❌ | ✅（集成Langfuse） | ❌ | 部分 |
-| **MCP 协议支持** | 部分 | ✅ | 部分 | ❌ | ✅ | ✅✅ | 部分 |
-| **A2A 协议支持** | 部分 | ✅ | 部分 | ❌ | ❌ | ✅ | ❌ |
-| **私有云部署** | ❌（明确） | 部分 | 部分 | ✅ | ✅ | ✅✅ | ✅ |
-| **退役流程** | ❌ | ❌ | ❌ | ❌ | 部分 | 部分 | ❌ |
-| **Breaking Change 管理** | ❌ | ❌ | ❌ | ❌ | 部分 | 部分 | ❌ |
-| **跨组织联邦** | ❌ | ❌ | ✅（多租户） | ✅（多实例） | ❌ | ✅（IBM ContextForge） | ❌ |
+
+| 能力维度                 | Google Gemini |  AWS AgentCore  |  Microsoft Copilot  | JFrog Registry |    TrueFoundry    |   Obot/开源 Registry   | 阿里云百炼 |
+| -------------------------- | :-------------: | :----------------: | :-------------------: | :--------------: | :------------------: | :----------------------: | :----------: |
+| **Skill 注册与元数据**   |      ✅      |        ✅        |   ✅（Manifest）   |       ✅       |         ✅         |           ✅           |    部分    |
+| **命名空间隔离**         |      ✅      |    ✅（IAM）    |    ✅（Tenant）    |       ✅       |         ✅         |           ✅           |    基础    |
+| **细粒度 RBAC**          |      ✅      |        ✅        |     ✅（Entra）     |       ✅       |         ✅         |           ✅           |    基础    |
+| **安全扫描**             |  ✅（Armor）  | ✅（Cisco集成） |        部分        |      ✅✅      |        部分        |          部分          |    部分    |
+| **语义化版本管理**       |      ✅      |       部分       |         ❌         |       ✅       |         ✅         |           ✅           |     ❌     |
+| **灰度发布**             |     部分     |       部分       |         ❌         |      部分      |   ✅（流量迁移）   |          部分          |     ❌     |
+| **运行时监控**           |     部分     | ✅（CloudWatch） | ✅（Azure Monitor） |      部分      |         ✅         |          部分          |    部分    |
+| **Token 费用归因**       |      ❌      |       部分       |        部分        |       ❌       |         ✅         |           ❌           |     ❌     |
+| **LLM-as-Judge 评估**    | ✅（Anomaly） |  ✅（Eval工具）  |         ❌         |       ❌       | ✅（集成Langfuse） |           ❌           |    部分    |
+| **MCP 协议支持**         |     部分     |        ✅        |        部分        |       ❌       |         ✅         |          ✅✅          |    部分    |
+| **A2A 协议支持**         |     部分     |        ✅        |        部分        |       ❌       |         ❌         |           ✅           |     ❌     |
+| **私有云部署**           |  ❌（明确）  |       部分       |        部分        |       ✅       |         ✅         |          ✅✅          |     ✅     |
+| **退役流程**             |      ❌      |        ❌        |         ❌         |       ❌       |        部分        |          部分          |     ❌     |
+| **Breaking Change 管理** |      ❌      |        ❌        |         ❌         |       ❌       |        部分        |          部分          |     ❌     |
+| **跨组织联邦**           |      ❌      |        ❌        |    ✅（多租户）    |  ✅（多实例）  |         ❌         | ✅（IBM ContextForge） |     ❌     |
 
 > ✅✅ = 该领域最强；✅ = 具备该能力；部分 = 覆盖但不完整；❌ = 明确缺失
 
 ### 8.2　定位差异总结
 
-**安全治理最强**：JFrog（软件供应链安全 DNA）  
-**全平台集成最深**：Google Gemini（自家生态闭环）  
-**可观测性最全**：TrueFoundry（唯一同时覆盖 Token 追踪 + 评估集成）  
-**开源最灵活**：agentic-community/mcp-gateway-registry（功能最完整的开源 Registry）  
-**国内合规最优**：阿里云百炼  
-**Office 生态最优**：Microsoft Copilot Studio  
-**协议兼容最好**：AWS AgentCore（MCP + A2A 双协议原生支持）  
+**安全治理最强**：JFrog（软件供应链安全 DNA）
+**全平台集成最深**：Google Gemini（自家生态闭环）
+**可观测性最全**：TrueFoundry（唯一同时覆盖 Token 追踪 + 评估集成）
+**开源最灵活**：agentic-community/mcp-gateway-registry（功能最完整的开源 Registry）
+**国内合规最优**：阿里云百炼
+**Office 生态最优**：Microsoft Copilot Studio
+**协议兼容最好**：AWS AgentCore（MCP + A2A 双协议原生支持）
 
 ### 8.3　全行业共同短板
 
@@ -606,16 +607,17 @@ Registry 不仅是存储，还是工作流引擎：从 Skill 上传到审核到�
 
 ### 10.3　选型建议矩阵
 
-| 企业场景 | 推荐主方案 | 补充方案 |
-|---------|-----------|---------|
-| GCP 重度用户，无境外数据限制 | Google Gemini Enterprise Agent Platform | TrueFoundry（可观测性补充）|
-| AWS 主力，多 Agent 协作 | AWS Bedrock AgentCore + Agent Registry | JFrog（安全扫描）|
-| Microsoft 365 核心用户 | Copilot Studio + Azure AI Foundry | 开源 MCP 网关（补充 Registry）|
-| 供应链安全优先，NVIDIA GPU Agent | JFrog Agent Skills Registry | TrueFoundry AI Gateway |
-| 完全私有化，技术团队强 | agentic-community/mcp-gateway-registry | Obot（补充 Skill UI 管理）|
-| 需要 Prompt 版本管理 + 私有化 | TrueFoundry Skills Registry | Bifrost（高频场景低延迟网关）|
-| 中国市场，数据本地化，钉钉生态 | 阿里云百炼 + 开源 MCP 网关 | 自建审批工作流 |
-| 集团多子公司，联邦 Registry | IBM ContextForge + Obot | JFrog 多实例 |
+
+| 企业场景                         | 推荐主方案                              | 补充方案                       |
+| ---------------------------------- | ----------------------------------------- | -------------------------------- |
+| GCP 重度用户，无境外数据限制     | Google Gemini Enterprise Agent Platform | TrueFoundry（可观测性补充）    |
+| AWS 主力，多 Agent 协作          | AWS Bedrock AgentCore + Agent Registry  | JFrog（安全扫描）              |
+| Microsoft 365 核心用户           | Copilot Studio + Azure AI Foundry       | 开源 MCP 网关（补充 Registry） |
+| 供应链安全优先，NVIDIA GPU Agent | JFrog Agent Skills Registry             | TrueFoundry AI Gateway         |
+| 完全私有化，技术团队强           | agentic-community/mcp-gateway-registry  | Obot（补充 Skill UI 管理）     |
+| 需要 Prompt 版本管理 + 私有化    | TrueFoundry Skills Registry             | Bifrost（高频场景低延迟网关）  |
+| 中国市场，数据本地化，钉钉生态   | 阿里云百炼 + 开源 MCP 网关              | 自建审批工作流                 |
+| 集团多子公司，联邦 Registry      | IBM ContextForge + Obot                 | JFrog 多实例                   |
 
 ### 10.4　分阶段实施路径
 
@@ -645,13 +647,13 @@ Registry 不仅是存储，还是工作流引擎：从 Skill 上传到审核到�
 
 *附录 A：产品官方文档链接*
 
-- Google Gemini Enterprise Agent Platform Skill Registry: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-registry  
-- AWS Agent Registry (AgentCore): https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html  
-- Microsoft Copilot Studio Skills: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills  
-- JFrog Agent Skills Registry: https://jfrog.com/ai-catalog/skills-registry/  
-- TrueFoundry Skills Registry: https://www.truefoundry.com/blog/introducing-skills-registry-reusable-agent-skills-for-production-ai-systems  
-- Obot MCP Gateway: https://obot.ai/  
-- agentic-community/mcp-gateway-registry: https://github.com/agentic-community/mcp-gateway-registry  
-- IBM ContextForge: 开源项目，IBM GitHub organization  
-- Bifrost (Maxim AI): https://www.getmaxim.ai/  
-- 阿里云百炼: https://bailian.console.aliyun.com/  
+- Google Gemini Enterprise Agent Platform Skill Registry: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-registry
+- AWS Agent Registry (AgentCore): https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html
+- Microsoft Copilot Studio Skills: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills
+- JFrog Agent Skills Registry: https://jfrog.com/ai-catalog/skills-registry/
+- TrueFoundry Skills Registry: https://www.truefoundry.com/blog/introducing-skills-registry-reusable-agent-skills-for-production-ai-systems
+- Obot MCP Gateway: https://obot.ai/
+- agentic-community/mcp-gateway-registry: https://github.com/agentic-community/mcp-gateway-registry
+- IBM ContextForge: 开源项目，IBM GitHub organization
+- Bifrost (Maxim AI): https://www.getmaxim.ai/
+- 阿里云百炼: https://bailian.console.aliyun.com/
