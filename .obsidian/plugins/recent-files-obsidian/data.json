@@ -1,12 +1,68 @@
 {
   "recentFiles": [
     {
-      "basename": "_CLAUDE",
-      "path": "_CLAUDE.md"
+      "basename": "Untitled",
+      "path": "_archive/Untitled.md"
+    },
+    {
+      "basename": "Tasks",
+      "path": "Bases/Tasks.base"
+    },
+    {
+      "basename": "People",
+      "path": "Bases/People.base"
+    },
+    {
+      "basename": "Projects",
+      "path": "Bases/Projects.base"
     },
     {
       "basename": "CLAUDE",
       "path": "CLAUDE.md"
+    },
+    {
+      "basename": "_CLAUDE",
+      "path": "_CLAUDE.md"
+    },
+    {
+      "basename": "log",
+      "path": "log.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_3_该给它多大的自由度",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_2_session-log-deep-dive",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_2_一个不会失忆的助手",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_1_能自己拆自己的机器",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md"
+    },
+    {
+      "basename": "20260711-AgentLoop",
+      "path": "content/posts/self-evolving/20260711-AgentLoop.md"
+    },
+    {
+      "basename": "20260710-harness",
+      "path": "content/posts/self-evolving/20260710-harness.md"
+    },
+    {
+      "basename": "开源 Agent 项目投资跟踪",
+      "path": "Projects/开源 Agent 项目投资跟踪.md"
+    },
+    {
+      "basename": "自进化智能体写作连载",
+      "path": "Projects/自进化智能体写作连载.md"
+    },
+    {
+      "basename": "Daily",
+      "path": "Bases/Daily.base"
     },
     {
       "basename": "0.1.5.2.1-最近发展区_v4",
@@ -53,32 +109,12 @@
       "path": "content/posts/self-evolving/Skill经济.md"
     },
     {
-      "basename": "20260815-DeepSeek_Harness_3_该给它多大的自由度",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_2_session-log-deep-dive",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_2_一个不会失忆的助手",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md"
-    },
-    {
       "basename": "20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive",
       "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive.md"
     },
     {
-      "basename": "20260815-DeepSeek_Harness_1_能自己拆自己的机器",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md"
-    },
-    {
       "basename": "20260712-Agent环境感知",
       "path": "content/posts/self-evolving/20260712-Agent环境感知.md"
-    },
-    {
-      "basename": "20260710-harness",
-      "path": "content/posts/self-evolving/20260710-harness.md"
     },
     {
       "basename": "4_harnessX",
@@ -129,10 +165,6 @@
       "path": "Logs/2026-08-29.md"
     },
     {
-      "basename": "log",
-      "path": "log.md"
-    },
-    {
       "basename": "README.zh",
       "path": "README.zh.md"
     },
@@ -165,28 +197,8 @@
       "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_runtime-modes-deep-dive.md"
     },
     {
-      "basename": "20260711-AgentLoop",
-      "path": "content/posts/self-evolving/20260711-AgentLoop.md"
-    },
-    {
       "basename": "进化驱动力构建",
       "path": "content/posts/self-evolving/进化驱动力构建.md"
-    },
-    {
-      "basename": "1783868227351",
-      "path": "content/posts/self-evolving/image/Agent环境感知/1783868227351.png"
-    },
-    {
-      "basename": "1783868383476",
-      "path": "content/posts/self-evolving/image/Agent环境感知/1783868383476.png"
-    },
-    {
-      "basename": "未命名",
-      "path": "未命名.base"
-    },
-    {
-      "basename": "为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭",
-      "path": "content/posts/health/为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭.md"
     }
   ],
   "omittedPaths": [],

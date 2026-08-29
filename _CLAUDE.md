@@ -26,7 +26,7 @@
 **禁用 Unicode 替代字符。** 用 ASCII：破折号用 ` - `，引号用直引号，运算符用 `>=` 而不是 Unicode 符号。
 **唯一例外**：引用真实文件名时必须原样照抄  -  库中确有 3 个文件名内含中文弯引号（见 `index.md` 附录），写错就链接不上。
 
-**语言约定：** 写入本库的内容尽量用中文，专业术语（Transformer、RLHF、MLOps、frontmatter 等）保留英文。
+**语言约定：** 回答问题和写入本库的内容尽量用中文，专业术语（Transformer、RLHF、MLOps、frontmatter 等）保留英文。
 
 ---
 

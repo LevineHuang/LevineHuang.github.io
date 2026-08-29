@@ -133,7 +133,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_CLAUDE.md",
+                "file": "_archive/Untitled.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -148,7 +148,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "_CLAUDE"
+              "title": "Untitled"
             }
           },
           {
@@ -289,7 +289,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "_CLAUDE.md",
+                "file": "_archive/Untitled.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -318,13 +318,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "content/posts/03-大模型/self-evolving/20260711—AgentLoop.md",
+                "file": "_archive/Untitled.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "20260711—AgentLoop 的大纲"
+              "title": "大纲"
             }
           },
           {
@@ -364,7 +364,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -389,10 +389,27 @@
   },
   "active": "81d1edc6e7d6dbd6",
   "lastOpenFiles": [
+    "Bases/Tasks.base",
+    "Bases/People.base",
+    "Bases/Projects.base",
     "CLAUDE.md",
+    "_CLAUDE.md",
+    "log.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md",
+    "content/posts/self-evolving/20260711-AgentLoop.md",
+    "content/posts/self-evolving/20260710-harness.md",
+    "Projects/开源 Agent 项目投资跟踪.md",
+    "Projects/自进化智能体写作连载.md",
+    "_archive/LLMOps/LMOps.md",
+    "Logs/2026-08-30.md",
+    "Bases/Daily.base",
+    "Projects",
+    "未命名.base",
     "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
     "index.md",
-    "_CLAUDE.md",
     "content/posts/self-evolving/SkillLifeCycle.md",
     "content/posts/self-evolving/harness-engineering-科普.md",
     "content/posts/self-evolving/harness-engineering-survey.md",
@@ -402,35 +419,17 @@
     "content/posts/self-evolving/Openclaw 演进路线.md",
     "content/posts/self-evolving/proactive-memory-long-horizon-agents.md",
     "content/posts/self-evolving/Skill经济.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md",
     "content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md",
-    "content/posts/self-evolving/20260712-Agent环境感知.md",
-    "content/posts/self-evolving/20260710-harness.md",
-    "content/posts/self-evolving/4_harnessX.md",
-    "content/posts/self-evolving/3-MOSS.md",
-    "content/posts/self-evolving/2-SkillOpt.md",
     "content/posts/self-evolving/image/20260711-AgentLoop/1783813385924.png",
     "content/posts/self-evolving/image/4_harnessX/1785235291208.png",
     "content/posts/self-evolving/image/4_harnessX/1785235260356.png",
-    "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md",
-    "content/posts/产业洞察/从WRC2026看机器人产业发展.md",
-    "_archive/03-大模型/应用/1.1-TaxoAdapt构建多维分类体系.md",
     "Logs",
-    "Bases/Tasks.base",
-    "Bases/Projects.base",
-    "Bases/People.base",
-    "Bases/Daily.base",
     "Bases",
     "content/posts/self-evolving/image/Pasted image 20260823120856.png",
     "content/posts/self-evolving/image/Agent环境感知/1783868227351.png",
     "content/posts/self-evolving/image/Agent环境感知/1783868383476.png",
-    "未命名.base",
     "未命名 1.base",
     "未命名 4.base",
-    "未命名 2.base",
     "未命名.canvas",
     "image-20190113172225014.png",
     "autoML.png",
