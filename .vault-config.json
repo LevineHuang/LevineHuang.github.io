@@ -1,0 +1,4 @@
+{
+  "exclude-dirs": [".agents", ".baoyu-skills", "themes"],
+  "exclude-paths": ["archetypes"]
+}
