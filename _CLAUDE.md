@@ -21,7 +21,7 @@
 
 规范全文见 obsidian-second-brain skill 的 `references/ai-first-rules.md`。本规则适用于所有 `/obsidian-*` 和 `/research*` 命令、所有定时 agent，以及任何直接写入。
 
-**反编造（硬规则）。** 在没有穷尽搜索之前，绝不断言某篇笔记 / 某人 / 某文件"不存在"  -  误报不存在是本库最常见的失败模式，因为这里有 633 篇笔记，中英文标题大量重叠、还有 23 个重名 basename。绝不编造事实、日期或实体；未知就写 `TBD`。
+**反编造（硬规则）。** 在没有穷尽搜索之前，绝不断言某篇笔记 / 某人 / 某文件"不存在"  -  误报不存在是本库最常见的失败模式，因为这里有约 610 篇笔记，中英文标题大量重叠、还有 7 个重名 basename（2026-08-30 去重 `AI开放创新平台/` 前是 23 个）。绝不编造事实、日期或实体；未知就写 `TBD`。
 
 **禁用 Unicode 替代字符。** 用 ASCII：破折号用 ` - `，引号用直引号，运算符用 `>=` 而不是 Unicode 符号。
 **唯一例外**：引用真实文件名时必须原样照抄  -  库中确有 3 个文件名内含中文弯引号（见 `index.md` 附录），写错就链接不上。
@@ -32,7 +32,7 @@
 
 ## 第 0.5 节 - 行动前先核实真实状态
 
-在断言 bug、动手修改、或撰写架构文档之前：先去读真实的代码、schema、已部署分支、环境变量或线上数据。凭陈旧上下文猜测会浪费大量时间，产出与现实矛盾的草稿。
+在断言 bug、动手修改、或撰写架构文档之前：先去读真实的代码、schema、已部署分支、环境变量或线上数据。凭陈旧上下文猜测会浪费大量时间，产出与现实矛盾的草稿。**这条规则本身有实证**：本文件 2026-08-29 生成时记录的多个数字（篇数、重名 basename 数、"活跃项目"推断）在 24 小时内的高强度编辑后就已经和实际不符，2026-08-30 逐条核实后才发现——文档漂移比想象中快，写代码前/改库前先看一眼当下的真实状态。
 
 - 断言 bug 前先读 schema 或类型定义（真实字段名在代码里，不在记忆里）
 - 先 `git fetch origin` 再读已部署分支，而不是本地 `master`
@@ -40,16 +40,17 @@
 - 时间、日期、汇率一律实时获取，绝不从训练数据推断
 - 怪罪代码之前，先确认运行进程里的环境变量
 - Mock 测试发现不了 schema 漂移：宣布"完成"前先看一份真实 payload
+- 本文件里的篇数、状态等数字也遵守这条规则 - 引用前用 `find`/`grep` 复核一遍，不要直接信任本文件的旧数字
 
 ---
 
 ## Vault 身份
 
 - **库主：** LevineHuang（git 用户名 `LevineHuang`，ljhuang2008@gmail.com）
-- **主要用途：** 双重身份的仓库  -  一个**已发布的 Hugo 博客**（`content/`）架在一个**个人 AI/ML 研究档案库**（`_archive/`，591 篇，最早可追溯到 2017 年）之上
+- **主要用途：** 双重身份的仓库  -  一个**已发布的 Hugo 博客**（`content/`）架在一个**个人 AI/ML 研究档案库**（`_archive/`，约 564 篇，最早可追溯到 2017 年）之上
 - **Vault 根目录 == Hugo 站点根目录 == git 仓库根目录。** 这是本文件里最重要的一条事实，详见第 1 节。
-- **规模：** 633 篇笔记（`_archive/` 591 + `content/posts/` 42）
-- **最后更新：** 2026-08-29
+- **规模：** 约 610 篇笔记（`_archive/` 564 + `content/posts/` 42 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-08-30 核实；不含根目录说明文件）
+- **最后更新：** 2026-08-30
 
 ---
 
@@ -61,14 +62,15 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 |---|---|---|
 | `content/posts/**` | **是，公开** | 由 Hugo 构建，每次推送 `master` 即部署到 GitHub Pages |
 | `_archive/**` | 否 | 不在 Hugo 的 `content/` 根内，永不构建。这里是私有知识库 |
-| 根目录（`index.md`、`log.md`、`_CLAUDE.md`、`Logs/`、`Bases/`） | 否 | 不在 `content/` 内，仅 Obsidian 使用 |
+| 根目录（`index.md`、`log.md`、`_CLAUDE.md`、`Logs/`、`Bases/`、`Projects/`、`Daily/`、`Ideas/`） | 否 | 不在 `content/` 内，仅 Obsidian 使用 |
 
 - **部署触发：** 推送 `master` 会运行 `.github/workflows/hugo.yml` 部署到 GitHub Pages，**没有预发布环节**。
-- **draft 标记：** `content/posts/` 下的文章使用 Hugo frontmatter 的 `draft: true|false`。`draft: true` 不会发布。**未经确认绝不把 `draft: true` 改成 `false`**  -  那是一次发布行为。
+- **draft 标记：** `content/posts/` 下的文章使用 Hugo frontmatter 的 `draft: true|false`。`draft: true` 不会发布。**未经确认绝不把 `draft: true` 改成 `false`**  -  那是一次发布行为。**2026-08-30 已修复**：原有 25 篇缺 `draft:` 字段的文章（24 篇零 frontmatter + 1 篇缺字段）已全部补上 `draft: true`（commit `80c45c0`），提交前的这项检查目前是干净的，但新增文章仍要遵守这条规则。
 - **站点地址：** `https://levinehuang.github.io/`（库主确认于 2026-08-29）。`hugo.toml` 的 `baseURL` 已同步为该值。
 - **线上 baseURL 由 workflow 决定，不看 `hugo.toml`。** `.github/workflows/hugo.yml` 用 `--baseURL "${{ steps.pages.outputs.base_url }}/"` 覆盖配置文件，该值来自仓库 GitHub Pages 设置。`hugo.toml` 里的 `baseURL` 只影响本地 `hugo` / `hugo server` 构建。
-- **不要重建 `CNAME`。** 根目录原有的 `CNAME` 写的是 `huangxuan.me`，那是 Hux Blog Jekyll 模板作者（Huxpro / 黄玄）的域名，从来不属于本库库主，已于 2026-08-29 删除。而且它对 Hugo 部署本就无效：Hugo 只把 `static/` 的内容复制进 `public/`，根目录文件不会进构建产物（那是 Jekyll 的行为）。如果日后要启用自定义域名，正确做法是把 `CNAME` 放进 `static/`，或直接在仓库 Settings > Pages 里配置。
-- **`README.md`、`README.zh.md`、`_includes/`、`_config.yml`、`portfolio/` 中仍有大量 `huangxuan.me` 链接和模板作者的自我介绍**，均为 Jekyll 模板遗留，Hugo 不读取、不影响站点。不必逐一清理；若要清理，属于独立的"移除 Jekyll 遗留"任务。
+- **`CNAME` 已删除**（原值 `huangxuan.me`，是 Hux Blog Jekyll 模板作者的域名，从来不属于本库库主，2026-08-29 删除）。如果日后要启用自定义域名，正确做法是把 `CNAME` 放进 `static/`，或直接在仓库 Settings > Pages 里配置。
+- **Jekyll 遗留已于 2026-08-30 清理**：`package.json`、`Gemfile*`、`Gruntfile.js`、`_config*.yml`（4个）、`_includes/`、`_layouts/`、`css/`、`js/`、`less/`、`pwa/`、`portfolio/`、`sw.js`、`offline.html`、根目录 `404/about/archive/feed/index.html` 已全部删除（commit `f176c2f`）。`README.md`/`README.zh.md` 里可能仍有 Huxpro 模板作者的自我介绍残留，这项**没有**处理（独立任务，未获要求不动）。
+- **`layouts/`（无下划线，区别于已删除的 `_layouts/`）是 Hugo 真正读取的模板覆盖目录。** 曾被 `.gitignore` 整个忽略，本地自定义模板从未部署过；2026-08-30 已修复，该行从 `.gitignore` 移除并 `git add -f` 了 3 个文件（commit `f176c2f`）。
 - **新知识笔记的默认去处：** 写入 `_archive/` 或根目录下的功能文件夹，**不要**写 `content/posts/`。只有用户明确要求写博客文章时才写进去。
 
 ---
@@ -79,47 +81,59 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 | 目录 | 篇数 | 用途 |
 |---|---|---|
-| `_archive/03-大模型/` | 145 | LLM 研究：`AI_Agent/`(92)、`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`、`Prompt优化/`、`应用/`。**全库最活跃区** |
-| `_archive/AI开放创新平台/` | 126 | AI 平台建设与竞品调研（分布式训练、MLOps、模型服务） |
+| `_archive/03-大模型/` | 145 | LLM 研究：`AI_Agent/`(91)、`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`(2)、`Prompt优化/`(1)、根目录(2)。**全库最活跃区**，2026-08-30 已系统性补标签+建关联（见下方"标签体系"） |
+| `_archive/AI开放创新平台/` | 98 | AI 平台建设与竞品调研（分布式训练、MLOps、模型服务）。**2026-08-30 从 126 篇去重到 98 篇**：`AI分布式训练/` 竞品调研 root/v1/v2 三处重复的 16 组（44 个文件）已按"保留最新版"清理，删了 28 个旧版本，`分布式训练竞品调研/`（v1）目录已清空 |
 | `_archive/A04-Deep-Learning/` | 54 | 深度学习基础 |
 | `_archive/09-科技少年报/` | 29 | 少儿科普写作，与 `03-大模型/` 的研究笔记一一对应 |
 | `_archive/A06-NLP/` | 25 | 自然语言处理 |
-| `_archive/LLMOps/` | 22 | LLMOps、微调、data-centric AI |
+| `_archive/LLMOps/` | 23 | LLMOps、微调、data-centric AI（`LMOps.md` 2026-08-30 从仓库根目录移入，见"仓库风险"已解决项） |
 | `_archive/book/` | 21 | 书稿（`01-深渊之上/`、`02-认知的尽头/`、`06-时间之环/` 等） |
 | `_archive/A05-CV/` | 21 | 计算机视觉 |
 | `_archive/C01-Life/` | 15 | 个人生活与育儿 |
-| `_archive/B03-商业化/` | 14 | 商业化与内容变现 |
+| `_archive/B03-商业化/` | 13 | 商业化与内容变现 |
 | `_archive/01-车企数智化/` | 12 | 汽车行业数字化 |
 | `_archive/00-Meta/` | 12 | 方法论、写作、个人成长 |
-| `_archive/08-投资项目发现/` | 11 | 开源 AI Agent 项目尽调简报（2026 年新增） |
-| `_archive/A01-Math/` `A02-Python/` `A03-Machine-Learning/` `A07-GAN/` `A08-Reinforcement-Learning/` `A09-KG/` `B01-BigData/` `B02-K8S/` `B03-IDEA/` | 各 1-9 | 分主题技术参考 |
-| `_archive/00-APP/` `00-Seven/` `00-个人IP/` `02-数字化工厂/` `02-增长/` `04-知识管理/` `05-本体论/` `D01-Trends/` `FinTech/` `P01-ApprePaintings/` `robo-advisor/` `生产力工具/` `系统/` `芯片/` `搜索推荐/` `无监督学习/` | 各 1-7 | 长尾 |
+| `_archive/08-投资项目发现/` | 11 | 开源 AI Agent 项目尽调简报，已正式化为 [[Projects/开源 Agent 项目投资跟踪]]（status: stalled） |
+| `_archive/A03-Machine-Learning/` | 9 | 机器学习 |
+| `_archive/A01-Math/` | 8 | 数学与概率 |
+| `_archive/A02-Python/` | 7 | Python |
+| `_archive/B01-BigData/` | 6 | 大数据与 Scala |
+| `_archive/A07-GAN/` `A08-Reinforcement-Learning/` `A09-KG/` `B02-K8S/` `B03-IDEA/` | 各 1-9 | 分主题技术参考（2026-08-30 未逐一复核，沿用上次数字） |
+| `_archive/00-APP/` `00-Seven/` `00-个人IP/` `02-数字化工厂/` `02-增长/` `04-知识管理/` `05-本体论/` `D01-Trends/` `FinTech/` `P01-ApprePaintings/` `robo-advisor/` `生产力工具/` `系统/` `芯片/` `搜索推荐/` `无监督学习/` | 各 1-7 | 长尾（2026-08-30 未逐一复核，沿用上次数字） |
 | `_archive/image/` `imgs/` `assets/` | - | 附件 |
 
 ### 已发布站点
 
 | 目录 | 篇数 | 用途 |
 |---|---|---|
-| `content/posts/self-evolving/` | 35 | **当前主力写作项目**：自进化智能体、harness engineering、SkillOS |
+| `content/posts/self-evolving/` | 36 | **当前主力写作项目**：自进化智能体、harness engineering、SkillOS。已正式化为 [[Projects/自进化智能体写作连载]]（status: active）。2026-08-30 系统性补了标签+`## 相关笔记` 关联 |
 | `content/posts/06-OPC/` | 3 | 一人公司 (OPC) 工作流 |
 | `content/posts/产业洞察/` | 2 | 产业分析（机器人、WRC2026） |
 | `content/posts/health/` | 1 | 健康 |
 
-### Vault 操作面（由 `/obsidian-init` 创建）
+### 标签体系（2026-08-30 建立，覆盖 `content/posts/` + `_archive/03-大模型/`）
+
+约 30 个标签，按聚类：`self-evolving`/`harness-engineering`/`AI-Agent`/`memory`/`agent-architecture-search`/`context-engineering`/`unknown-unknowns`/`agent-survey`/`agent-tools`/`llm-reasoning`/`llm-fundamentals`/`autonomous-organization`/`vibe-coding`/`skill-lifecycle`/`skill-economy`/`llm-as-judge`/`llm-as-verifier`/`externalization`/`deterministic-offloading` 等。其他区（`AI开放创新平台/`、`LLMOps/`、`09-科技少年报/` 等）尚未做标签治理，按需扩展，不用一次做完。
+
+### Vault 操作面
 
 | 路径 | 用途 |
 |---|---|
-| `index.md` | 全部 633 篇笔记的分组目录。**导航时先读它**，比全库搜索更快更省 |
+| `index.md` | 全部笔记的分组目录。**导航时先读它**，比全库搜索更快更省 |
 | `log.md` | 指针文件，说明日志结构。本身不存放条目 |
 | `Logs/YYYY-MM-DD.md` | 按天追加的操作日志 |
 | `Bases/*.base` | Obsidian Bases 视图：`Projects`、`People`、`Tasks`、`Daily` |
+| `Projects/`（2 篇） | [[Projects/自进化智能体写作连载]]（active）、[[Projects/开源 Agent 项目投资跟踪]]（stalled）。2026-08-30 由 `/obsidian-project` 首次创建 |
+| `Daily/`（1 篇） | 2026-08-30 由 `/obsidian-daily` 首次创建 |
+| `Ideas/`（1 篇） | [[Ideas/自进化智能体 × 自治组织]]，`/obsidian-connect` 产出。2026-08-30 首次创建 |
+| `.vault-config.json` | `/obsidian-health` 的扫描排除配置，排除 `.agents/`、`.baoyu-skills/`、`themes/`、`archetypes/`（2026-08-30 新建，脚本内置排除列表没覆盖这几个目录） |
 | `_CLAUDE.md` | 本文件 |
 
 ### 尚不存在的目录
 
-`Daily/`、`Projects/`、`People/`、`Tasks/`、`Ideas/`、`Templates/`、`Boards/`。
+`People/`、`Tasks/`、`Templates/`、`Boards/`。
 
-四个 `Bases/*.base` 已分别指向 `Daily/`、`Projects/`、`People/`、`Tasks/`，在这些目录有笔记之前视图会是空的。**首次使用时再创建对应目录**（第一次 `/obsidian-daily` 就创建 `Daily/`，以此类推），使用上面的英文目录名，不要自创别名。
+`Bases/People.base` 和 `Bases/Tasks.base` 已存在但指向的目录还没有笔记，视图会是空的。**首次使用对应命令时再创建目录**（第一次 `/obsidian-person` 就创建 `People/`，以此类推），使用英文目录名，不要自创别名。未安装 Kanban 插件，`Boards/*.md` 不会渲染成看板，改用 `Bases/Tasks.base`。
 
 ---
 
@@ -135,8 +149,9 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 ## 当前上下文
 
-**当前重心：** `content/posts/self-evolving/`  -  关于自进化智能体、harness engineering、Skill 生命周期与经济、LLM-as-judge/verifier 的大型连载，共 35 篇，最近修改于 2026-08-23。
-**次要活跃区：** `_archive/03-大模型/AI_Agent/`（92 篇） -  为上述写作供给素材。
+**当前重心：** [[Projects/自进化智能体写作连载]] - 关于自进化智能体、harness engineering、Skill 生命周期与经济、LLM-as-judge/verifier 的大型连载，36 篇，status: active。
+**次要活跃区：** `_archive/03-大模型/AI_Agent/`（91 篇，已按 7 个子专题打好标签） - 为上述写作供给素材，可按标签筛"哪些还没写成博客"。
+**已知 stalled：** [[Projects/开源 Agent 项目投资跟踪]] - `_archive/08-投资项目发现/` 11 篇尽调简报（2026-05-15~2026-06-08），此后约 12 周无新增。
 **当前工作：** TBD（库中无记录）
 **汇报对象：** TBD
 **主要同事：** TBD
@@ -145,22 +160,45 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 ---
 
-## 第 2 节 - 已知的仓库风险
+## 第 2 节 - 已知的仓库风险与状态
 
-核实于 2026-08-29。信任前请先跑 `git status` 复查。
+核实于 2026-08-30。信任前请先跑 `git status` 复查 - 本节里"已解决"的项也应该抽样复核，不要盲信本文件。
 
-1. **【最高优先级】26 篇待发布文章缺 `draft` 字段，一旦提交推送会全部上线。** `content/posts/` 共 42 篇，其中 **26 篇没有 `draft:` 字段**。Hugo 的默认值是 `draft = false`，即**缺字段等于会发布**。这 26 篇目前大多是未跟踪（`??`）状态，所以 `git add . && git commit && git push` 会把它们一次性推上公网。更严重的是 `content/posts/06-OPC/` 三篇**完全没有 frontmatter**，Hugo 仍会构建（用文件名当标题）并发布。
-   **提交前必须逐篇确认发布意图**，或先补 `draft: true`。不要在未获确认的情况下代替库主决定这件事。
-2. **有一次大规模重命名尚未提交。** `_archive/03-大模型/AI Agent/`（带空格）已改名为 `AI_Agent/`（下划线）。由于重命名从未 stage，git 显示 **约 240 个删除 + 一个未跟踪的 `AI_Agent/`**。不要去"清理"这些删除记录  -  两边一起 stage 才能保留历史。
-3. **`_archive/06-OPC/` 已被移动到 `content/posts/06-OPC/`，即从私有区搬进了发布区。** 这个移动同样未提交。搬运方向是"私有 -> 公开"，属于需要确认的改动类别，与风险 1 叠加（这三篇既无 frontmatter 也无 `draft`）。另有 `content/posts/self-evolving/Agent 环境感知.md` 改名为 `20260712-Agent环境感知.md`。
-   其他未跟踪项：`.agents/`、`.baoyu-skills/`、`.obsidian/plugins/`、`content/posts/health/`、`content/posts/产业洞察/` 及约 20 个新的 `self-evolving/` 文件。
-4. **`.gitignore` 忽略了 `layouts/` 和 `*.sh`。** 写进 `layouts/` 的 Hugo 模板覆盖在本地生效、部署时却会悄无声息地消失。需要跟踪就用 `git add -f`。
-5. **Jekyll 时代的遗留物。** `_config.yml`、`_config1.yml`、`_config.yml.bak`、`_includes/`、`_layouts/`、`_posts的副本/`（130 篇）、`Gemfile`、`Gruntfile.js`、`css/`、`js/`、`less/`、`pwa/` 全是旧 Jekyll 站点的死代码，Hugo 不会读取。**`_posts的副本` 顾名思义是备份，不是活跃内容源**  -  不要把它当知识库索引，也不要编辑。
-6. **文件名含空格、中文和括号。** shell 循环一律用 null 分隔（`find -print0` / `read -r -d ''`），所有变量加引号。朴素的 `for f in $(find ...)` 在这里**一定会**出错。
-7. **`find -name "*.md"` 会匹配到目录。** `_archive/B03-商业化/AIGC-文章.md` 是一个**名字带 `.md` 后缀的目录**（内含 9 篇真文件）。直接读取该路径会报错。统计文件数请用 `find -type f`，否则会多算 1 个（634 vs 真实的 633）。
-8. **23 个重名 basename，涉及 59 个文件。** 主要集中在 `AI开放创新平台/` 的 v1/v2 竞品调研，另有 `思维模型`、`大模型自我进化`、`未来的AI Agent`、`prompt`、`test`、`Untitled` 等。只写裸 basename 会解析到错误文件  -  完整清单见 `index.md` 附录，这些必须用完整路径链接。
-9. **`未命名.base`** 是根目录下一个空的 Obsidian base，可忽略；用户要求时可删。
-10. **`themes/PaperMod` 是 git submodule**，绝不编辑其中文件。
+### 已解决（2026-08-30）
+
+1. ~~26 篇待发布文章缺 `draft` 字段~~ - 实测是 25 篇（24 篇零 frontmatter + 1 篇缺字段），已全部补上 `draft: true`，commit `80c45c0`。
+2. ~~`AI Agent/`→`AI_Agent/` 大规模重命名未提交~~ - 已提交，folder 现状干净。
+3. ~~`_archive/06-OPC/` 移入 `content/posts/06-OPC/` 未提交~~ - 已提交。
+4. ~~`.gitignore` 忽略 `layouts/`~~ - 已修复，见第 1 节。
+5. ~~Jekyll 时代遗留物（`_config*.yml`、`_includes/`、`css/`、`js/`、`less/`、`pwa/` 等）~~ - 已删除，commit `f176c2f`。
+6. ~~`_posts的副本/`（130+ 篇 Jekyll 备份）~~ - 已被库主自己删除并提交（`b928810 "delete 副本"`，非 Claude 操作）。
+7. ~~23 个重名 basename~~ - `AI开放创新平台/` 竞品调研去重后降到 7 个，见"标签体系"上方。
+8. ~~`未命名.base`（空 Obsidian base）~~ - 已删除。
+
+### 仍然存在，需要注意
+
+1. **`find -name "*.md"` 会匹配到目录。** `_archive/B03-商业化/AIGC-文章.md` 是一个**名字带 `.md` 后缀的目录**（内含 9 篇真文件）。直接读取该路径会报错。统计文件数请用 `find -type f`。
+2. **文件名含空格、中文和括号。** shell 循环一律用 null 分隔（`find -print0` / `read -r -d ''`），所有变量加引号。朴素的 `for f in $(find ...)` 在这里**一定会**出错。
+3. **剩余 7 个重名 basename**：`大纲-Keras深度学习入门与应用实践`、`大模型自我进化`、`未来的AI Agent`、`思维模型`、`prompt`、`test`、`Untitled`。完整清单见 `index.md` 附录，这些必须用完整路径链接。
+4. **`themes/PaperMod` 是 git submodule**，绝不编辑其中文件。
+5. **库主在 Obsidian 里直接编辑并通过 `obsidian-git` 自动提交，跟 Claude Code 会话并行发生，事先不会告知。** 2026-08-30 一天内发生两次（`b928810 "delete 副本"`、`69a27c2 "add tags"`），都是靠 `git log`/`git status` 事后发现，没造成冲突但也没有机制预警。看到未提交或意外的改动时，先 `git log` 确认是不是自己造成的，不要假设。
+6. **`_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/`（v1）目录清空后仍有一个 `assets/` 图片子目录残留**，未清理，不影响功能。
+7. **本机现在有本地语义搜索后端**：`ollama`（2026-08-30 通过 Homebrew 安装）+ `bge-m3` 模型，`.obsidian-semantic-index.json`（23MB，已 gitignore）是 `/obsidian-reindex` 的产物，覆盖率 650/650 建索引时是 100%，后续新增/改动笔记要记得重新跑 `/obsidian-reindex` 保持覆盖率。
+
+---
+
+## 批量改动的默认流程
+
+2026-08-30 一天内做了 6 次批量操作（补 draft、清 Jekyll 死代码、标签治理、health 修复、AI开放创新平台去重等），都遵循了同一套流程，值得固化下来供以后的会话直接遵守，而不是每次重新摸索：
+
+1. **先扫描/调研**，搞清楚真实范围（不要凭记忆或旧文档的数字）
+2. **列出分类方案**，标明每类的风险等级和处理建议
+3. **轻量确认**（AskUserQuestion 或直接问一句），尤其是涉及删除、批量改写已有笔记的操作
+4. **执行**，优先用脚本保证一致性，但对边界情况（frontmatter 格式各异、重名文件）要抽样验证，别假设脚本全对
+5. **diff 抽样自检**，跑一遍 YAML/链接有效性检查，确认没有引入新问题
+6. **写日志**（`Logs/YYYY-MM-DD.md`），并问是否要 `git commit`（默认不 push）
+
+适用范围：一次改动涉及 10 个以上文件，或涉及删除/批量改写既有笔记时。
 
 ---
 
@@ -191,7 +229,7 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 - **数字大纲前缀**是 `_archive/03-大模型/` 的主导约定：`0.1.5.2.1-最近发展区_v4.md`、`3.8_2507.18074v1_AlphaMoment.md`。数字表示在主题树中的位置，版本后缀用 `_v2`、`_v3`。
 - **论文笔记在文件名中内嵌 arXiv ID**：`2211.08234`、`2507.18074v1`。务必保留  -  那是复核的锚点。
 - **`content/posts/` 的博客文章**：要么用 `YYYYMMDD-` 日期前缀（`20260815-DeepSeek_Harness_1_...`），要么用纯描述性标题，两种都在用。
-- **新文件名优先用下划线而非空格。** 本库既是 git 仓库又是 Hugo 站点，路径含空格已经导致过一次混乱的重命名（见风险 1）。
+- **新文件名优先用下划线而非空格。** 本库既是 git 仓库又是 Hugo 站点，路径含空格已经导致过一次混乱的重命名。
 - 日记：`YYYY-MM-DD.md`
 - 人物：用全名，如 `Jane Smith.md`，不要 `Jane.md`
 - 日志：`Logs/YYYY-MM-DD.md`
@@ -200,7 +238,7 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 ## Frontmatter 要求
 
-**现存 633 篇中只有约 185 篇有 frontmatter，且没有任何一篇带 `ai-first: true`。** 现有 frontmatter 是 Hugo 风格（`title`、`date`、`author`、`draft`、`categories`、`tags`，外加 `typora-root-url` 等 Typora 遗留字段）。旧笔记按"标准建立前"处理，`/obsidian-health` 会把它们标出来。**未经要求不要批量迁移。**
+**约 619 篇 md 里 234 篇有 frontmatter（2026-08-30 `/obsidian-health` 核实），其中一小部分（`Projects/`、`Daily/`、`Ideas/` 下新建的 5 篇 + `_archive/03-大模型/` 今天补标签时新建 frontmatter 的 6 篇）带 `ai-first: true`，其余是标准建立前的旧笔记。** 现有旧 frontmatter 多是 Hugo 风格（`title`、`date`、`author`、`draft`、`categories`、`tags`，外加 `typora-root-url` 等 Typora 遗留字段）。`/obsidian-health` 会把缺 frontmatter 的笔记标出来（还剩约 350+ 篇）。**未经要求不要批量迁移** - 已经按需做过两次范围内的标签补充（`content/posts/` 全部 + `_archive/03-大模型/` 全部），其余区域按需扩展。
 
 **Claude 新写的每一篇：**
 ```yaml
@@ -223,18 +261,19 @@ tags: [...]
 ---
 ```
 
-笔记类型：`daily` | `project` | `task` | `person` | `idea` | `devlog` | `decision` | `adr` | `research` | `log` | `review`
+笔记类型：`daily` | `project` | `task` | `person` | `idea` | `connect` | `emerge` | `devlog` | `decision` | `adr` | `research` | `log` | `review`
 
 ---
 
-## Obsidian 环境（核实于 2026-08-29）
+## Obsidian 环境（核实于 2026-08-30）
 
 - **附件目录：** `./image`（见 `.obsidian/app.json`），新粘贴的图片落在这里。
 - **已启用核心插件：** bases、canvas、graph、backlink、daily-notes、templates、properties、sync、bookmarks、outline、slides。
 - **社区插件：** `omnisearch`、`obsidian-git`、`obsidian-excalidraw-plugin`、`wechat-publisher`、`notebook-navigator`、`recent-files-obsidian`、`editing-toolbar`、`table-editor-obsidian`、`novel-word-count`、`obsidian-minimal-settings`。
 - **未安装 Kanban 插件。** obsidian-second-brain 默认的看板约定在这里不适用。不要创建 `Boards/*.md` 指望它渲染成看板  -  改用 `Bases/Tasks.base`，或先让用户安装 Kanban。
-- **已装 `obsidian-git`**，Obsidian 可能在自动提交。看到未提交改动时，先 `git log` 确认是不是自己造成的。
+- **已装 `obsidian-git`，且库主确实在用它并行编辑。** 见"仍然存在，需要注意"第 5 条 - 看到未提交改动时先 `git log` 确认来源，不要假设是自己造成的，也不要假设不是。
 - **已装 `wechat-publisher`**  -  部分笔记是为微信公众号发布而写的。
+- **本地语义搜索后端已就位**：`ollama` + `bge-m3`（2026-08-30 安装），`/obsidian-find` 等语义检索命令现在可用。`ollama` 服务默认监听 `localhost:11434`；如果系统设了 `http_proxy`，本机 curl/脚本访问它可能需要 `--noproxy` 或 `NO_PROXY=localhost,127.0.0.1`，这台机器上确认踩过这个坑。
 
 ---
 
@@ -251,11 +290,13 @@ tags: [...]
 | 做出决策 | 项目笔记（Key Decisions）+ 当天日记 |
 | 新博客文章 | `content/posts/`（先询问）+ 当天日记 |
 
+**观察到的偏差（2026-08-30）：** 今天产生的几个真实决策（项目 status 判定、清理范围、去重策略）都记进了 `Logs/`/`Daily/`，但没有同步写进对应 `Projects/` 笔记自己的"Key Decisions"小节 - 两篇 Project 笔记目前那一节都还是空的。以后做决策时记得两处都更新，不要只写日志。
+
 ---
 
 ## 需要认识的人
 
-暂无记录。截至 2026-08-29，库中没有 `People/` 目录，也没有任何人物笔记。随着对话中出现人物再补充本表  -  **不要编造条目**。
+暂无记录。截至 2026-08-30，库中没有 `People/` 目录，也没有任何人物笔记。随着对话中出现人物再补充本表  -  **不要编造条目**。
 
 | 人物 | 角色 | 备注 |
 |---|---|---|
@@ -265,14 +306,15 @@ tags: [...]
 
 ## 当前活跃项目
 
-库中尚无 `type: project` 笔记。以下根据文件活动推断（置信度：medium，依据是截至 2026-08-23 的 mtime）：
+`Projects/` 目录已建立，不再需要靠文件活动推断：
 
-- **自进化智能体 / harness engineering 写作连载** - `content/posts/self-evolving/` 35 篇草稿，是仓库中最近改动最集中的一簇
-- **AI Agent 研究** - `_archive/03-大模型/AI_Agent/` 92 篇，为写作连载供给素材
-- **开源 Agent 项目投资跟踪** - `_archive/08-投资项目发现/` 11 篇尽调简报，均为 2026 年 5-6 月
-- **Hugo 站点迁移** - 从 Jekyll 迁移到 Hugo（提交 `80aa1af "Hugo Blog"`）；Jekyll 遗留物尚未清理，`baseURL` 仍未设置
+- [[Projects/自进化智能体写作连载]] - status: active，`content/posts/self-evolving/` 36 篇写作连载
+- [[Projects/开源 Agent 项目投资跟踪]] - status: stalled，`_archive/08-投资项目发现/` 11 篇尽调简报，2026-06-08 后无新增
 
-用户确认后，可用 `/obsidian-project` 把其中任意一项提升为正式的 `Projects/` 笔记。
+其他仍只是文件活动层面的观察，未正式化：
+- **Hugo 站点迁移** - 从 Jekyll 迁移到 Hugo（提交 `80aa1af "Hugo Blog"`）；主体 Jekyll 遗留已于 2026-08-30 清理，`README*.md` 里的模板作者自我介绍残留仍未处理
+
+用户确认后，可用 `/obsidian-project` 把其他候选提升为正式的 `Projects/` 笔记（比如 `_archive/03-大模型/AI_Agent/` 素材库、`_archive/03-大模型/AutoOrg/` 自治组织研究）。
 
 ---
 
@@ -280,13 +322,11 @@ tags: [...]
 
 - `themes/` - git submodule (PaperMod)，绝不编辑
 - `public/`、`resources/` - Hugo 构建产物与缓存，会被重新生成，绝不手改
-- `.agents/`（609 个 md）和 `.baoyu-skills/` - agent skill 定义，**不是** vault 笔记。**所有全库扫描、索引和搜索都要排除**，否则会淹没结果集
-- `_posts的副本/`（130 个 md）- Jekyll 时代备份，不是活跃知识，排除出索引
-- `_includes/`、`_layouts/`、`css/`、`js/`、`less/`、`pwa/`、`Gemfile*`、`Gruntfile.js`、`_config*.yml` - Jekyll 死资源
+- `.agents/`（约 609 个 md）和 `.baoyu-skills/` - agent skill 定义，**不是** vault 笔记。**所有全库扫描、索引和搜索都要排除**（`.vault-config.json` 已让 `/obsidian-health` 自动排除，但手动 grep/find 时仍要自己排除）
 - `_archive/C01-Life/` - 个人内容，仅在被明确要求时读取
 - `.git/` - 绝不
 
 ---
 
-*本文件由 obsidian-second-brain skill 于 2026-08-29 生成。*
+*本文件由 obsidian-second-brain skill 于 2026-08-29 生成，2026-08-30 首次重新生成。*
 *重新生成方式：对 Claude 说"更新我的 _CLAUDE.md"。*

@@ -822,6 +822,10 @@
 
 - [[Daily/2026-08-30]] - vault 第一篇日记（2026-08-30 由 `/obsidian-daily` 首次创建该目录）
 
+### `Ideas/`（1 篇）
+
+- [[Ideas/自进化智能体 × 自治组织]] - `/obsidian-connect` 撞出的 5 条连接，links `content/posts/self-evolving/` 与 `_archive/03-大模型/AutoOrg/`（2026-08-30 首次创建该目录）
+
 ---
 
 ## 附录
