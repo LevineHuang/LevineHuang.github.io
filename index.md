@@ -257,12 +257,12 @@
 
 ---
 
-## _archive/AI开放创新平台/ - AI 平台建设与竞品调研（126 篇）
+## _archive/AI开放创新平台/ - AI 平台建设与竞品调研（98 篇，2026-08-30 清理 28 篇 root/v1 版本化重复后）
 
 > 本区大量文件在三个目录下重名（根目录 / `分布式训练竞品调研/` / `分布式训练竞品调研-v2/`），
 > 全部使用完整路径链接。v2 为较新版本。
 
-### `_archive/AI开放创新平台/` 根目录 - 平台规划与深入调研（35 篇）
+### `_archive/AI开放创新平台/` 根目录 - 平台规划与深入调研（21 篇）
 
 - [[_archive/AI开放创新平台/思路|思路]] - 企业 AI 平台建设书籍的详细章节大纲草稿
 - [[_archive/AI开放创新平台/目录|目录]] - AI 开放创新平台架构与实践书籍的目录大纲
@@ -277,30 +277,16 @@
 - [[_archive/AI开放创新平台/分布式训练调研报告|分布式训练调研报告]] - 国内外分布式训练产品清单调研报告
 - [[_archive/AI开放创新平台/分布式训练调研报告-v2|分布式训练调研报告-v2]] - 分布式训练竞品与产品功能拆解调研报告 v2
 - [[_archive/AI开放创新平台/分布式训练-技术分享v2|分布式训练-技术分享v2]] - 分布式训练背景与数据/模型并行介绍 v2
-- [[_archive/AI开放创新平台/分布式训练产品调研-竞品清单_v2|分布式训练产品调研-竞品清单_v2（根目录版）]] - 分布式训练平台竞品清单与状态评级
 - [[_archive/AI开放创新平台/DAS深入调研|DAS深入调研]] - 京东 DAS 平台训练任务创建流程深入调研
-- [[_archive/AI开放创新平台/Google AI Platform|Google AI Platform（根目录版）]] - Google AI Platform 自定义容器分布式训练调研
 - [[_archive/AI开放创新平台/Google AI Platform深入调研|Google AI Platform深入调研]] - Google AI Platform 分布式训练深入调研
 - [[_archive/AI开放创新平台/Lambda深入调研|Lambda深入调研]] - 某 Lambda 平台数据集存储与训练任务创建深入调研
 - [[_archive/AI开放创新平台/UCloud深入调研|UCloud深入调研]] - UCloud 控制台镜像打包与分布式训练流程深入调研
-- [[_archive/AI开放创新平台/UCloud AI训练服务平台|UCloud AI训练服务平台（根目录版）]] - UCloud AI Train 对 TensorFlow/MXNet 分布式训练的支持
+- [[_archive/AI开放创新平台/UCloud AI训练服务平台|UCloud AI训练服务平台]] - UCloud AI Train 对 TensorFlow/MXNet 分布式训练的支持
 - [[_archive/AI开放创新平台/ModelArts|ModelArts]] - 华为 ModelArts 训练作业创建与配置
 - [[_archive/AI开放创新平台/PAI|PAI]] - 阿里 PAI-DLC 云原生深度学习训练平台架构概览
-- [[_archive/AI开放创新平台/Seldon Core|Seldon Core（根目录版）]] - Seldon Core 是在 Kubernetes 上部署模型的开放平台
-- [[_archive/AI开放创新平台/阿里机器学习平台PAI|阿里机器学习平台PAI（根目录版）]] - PAI-DLC Dashboard 使用与 Arena 命令行任务提交
-- [[_archive/AI开放创新平台/百度飞浆|百度飞浆（根目录版）]] - PaddlePaddle Fluid 分布式同步/异步训练 API
-- [[_archive/AI开放创新平台/百度机器学习BML|百度机器学习BML（根目录版）]] - 百度 BML 全生命周期 AI 平台与作业管理流程
-- [[_archive/AI开放创新平台/华为AI开发平台ModelArts|华为AI开发平台ModelArts（根目录版）]] - ModelArts 通过 MoXing 框架实现训练加速
-- [[_archive/AI开放创新平台/华为云容器实例CCI|华为云容器实例CCI（根目录版）]] - 华为云 CCI 无服务器容器运行 TF Job 分布式训练
-- [[_archive/AI开放创新平台/美团云深度学习平台|美团云深度学习平台（根目录版）]] - 美团云基于 PS 的多 GPU TensorFlow 训练实现
-- [[_archive/AI开放创新平台/腾讯智能钛机器学习平台|腾讯智能钛机器学习平台（根目录版）]] - 腾讯 TI-ONE SDK 分布式 TensorFlow/PyTorch 训练
-- [[_archive/AI开放创新平台/微软Azure机器学习平台|微软Azure机器学习平台（根目录版）]] - Azure ML SDK 的 Horovod 与参数服务器分布式训练
-- [[_archive/AI开放创新平台/小米生态云深度学习平台|小米生态云深度学习平台（根目录版）]] - 小米 Cloud-ML 分布式 TensorFlow 训练配置
-- [[_archive/AI开放创新平台/亚马逊Deeplearning AMI|亚马逊Deeplearning AMI（根目录版）]] - AWS Deep Learning AMI 与 Chainer 多 GPU 训练
-- [[_archive/AI开放创新平台/亚马逊SageMaker|亚马逊SageMaker（根目录版）]] - Amazon SageMaker 托管式训练与部署流程
 - [[_archive/AI开放创新平台/Untitled|Untitled（AI开放创新平台）]] - 模型管理、复用与存储取舍的截图草稿
 
-### `_archive/AI开放创新平台/AI分布式训练/` - 分布式训练主线（19 篇）
+### `_archive/AI开放创新平台/AI分布式训练/` - 分布式训练主线（18 篇）
 
 - [[AI分布式训练方案]] - 分布式训练测试、同步/异步模式与评测计划的会议纪要
 - [[分布式训练-汇报]] - 面向大模型的分布式训练平台建设简报
@@ -311,7 +297,6 @@
 - [[分布式训练评测实验设计]] - 分布式训练正确性、扩展性、稳定性的基准实验设计
 - [[分布式模型训练功能清单及初步解决方案]] - 合作团队提出的分布式训练功能需求与支持状态
 - [[分布式框架介绍]] - Angel 分布式 ML 框架与模型切分笔记，以图为主
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练产品调研-竞品清单_v2|分布式训练产品调研-竞品清单_v2（AI分布式训练版）]] - 国内外分布式训练平台竞品清单 v2
 - [[分布式训练产品调研-竞品清单]] - 国内外分布式训练平台竞品清单
 - [[Horovod]] - Horovod 分布式深度学习框架与 Ring-Allreduce 算法介绍
 - [[Kubeflow]] - Kubeflow 作为 Kubernetes 上机器学习平台的概览
@@ -321,21 +306,7 @@
 - [[阿里云分布式训练]] - 阿里云分布式训练、飞天 AI 加速器与 FastGPU 笔记
 - [[智源大会]] - 智源 (BAAI) 大会截图合集，无文字内容
 
-### `_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/` - 竞品调研 v1（13 篇）
-
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/UCloud AI训练服务平台|UCloud AI训练服务平台（v1）]] - UCloud AI Train 优劣势与 PS/Worker 部署模式
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/阿里机器学习平台PAI|阿里机器学习平台PAI（v1）]] - PAI-DLC 架构、性能基准与待解问题
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/百度飞浆|百度飞浆（v1）]] - PaddlePaddle Fluid 分布式同步/异步训练与待解问题
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/百度机器学习BML|百度机器学习BML（v1）]] - BML 作业创建与模型管理流程笔记及待解问题
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/华为AI开发平台ModelArts|华为AI开发平台ModelArts（v1）]] - ModelArts MoXing 加速框架与 PyCharm ToolKit 用法
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/华为云容器实例CCI|华为云容器实例CCI（v1）]] - CCI 优劣势、TF Job 用法与产品化思考
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/京东DAS平台|京东DAS平台（v1）]] - DAS 平台 TensorFlow/PyTorch/XGBoost 分布式训练模式
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/美团云深度学习平台|美团云深度学习平台（v1）]] - 美团云 PS 通信与基于队列的 worker 同步
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/腾讯智能钛机器学习平台|腾讯智能钛机器学习平台（v1）]] - TI SDK Estimator/Session 用法与优劣势
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/微软Azure机器学习平台|微软Azure机器学习平台（v1）]] - Azure 基于 Horovod 与参数服务器的分布式训练方法
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/小米生态云深度学习平台|小米生态云深度学习平台（v1）]] - 小米 Cloud-ML 通过 DISTRIBUTED_CONFIG 配置分布式训练
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/亚马逊Deeplearning AMI|亚马逊Deeplearning AMI（v1）]] - AWS DLAMI 基于 Chainer 的多 GPU 训练流程
-- [[_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研/分布式训练产品调研-竞品清单_v2|分布式训练产品调研-竞品清单_v2（v1目录版）]] - 竞品对比表，含调研详细度评级
+> `分布式训练竞品调研/`（v1）目录已于 2026-08-30 清空——13 篇均是 v2 目录同名文件的旧版本，已按用户决定「保留最新版即可」删除，仅保留下面的 v2 版本。
 
 ### `_archive/AI开放创新平台/AI分布式训练/分布式训练竞品调研-v2/` - 竞品调研 v2（16 篇）
 
@@ -855,15 +826,13 @@
 
 ## 附录
 
-### 重名 basename 清单（23 个，共 59 个文件）
+### 重名 basename 清单（7 个，共 15 个文件）
+
+2026-08-30：原 23 个重名 basename 里，16 个属于 `AI开放创新平台/` 竞品调研的 root/v1/v2 版本化重复（共 44 个文件），已按用户决定「保留最新版即可」清理为每个只保留 v2 版本（UCloud AI训练服务平台例外，保留的是内容更完整的根目录版），删除 28 个文件，详见 `Logs/2026-08-30.md`。以下是清理后仍然存在的重名 basename：
 
 以下 basename 在库中出现多次，引用时必须使用完整路径，否则 Obsidian 会解析到错误的文件：
 
-`Google AI Platform` · `Seldon Core` · `UCloud AI训练服务平台` · `阿里机器学习平台PAI` · `百度飞浆` ·
-`百度机器学习BML` · `华为AI开发平台ModelArts` · `华为云容器实例CCI` · `京东DAS平台` · `美团云深度学习平台` ·
-`腾讯智能钛机器学习平台` · `微软Azure机器学习平台` · `小米生态云深度学习平台` · `亚马逊Deeplearning AMI` ·
-`亚马逊SageMaker` · `分布式训练产品调研-竞品清单_v2` · `大纲-Keras深度学习入门与应用实践` ·
-`大模型自我进化` · `未来的AI Agent` · `思维模型` · `prompt` · `test` · `Untitled`
+`大纲-Keras深度学习入门与应用实践` · `大模型自我进化` · `未来的AI Agent` · `思维模型` · `prompt` · `test` · `Untitled`
 
 ### 空文件 / 无正文清单
 
