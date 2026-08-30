@@ -5,7 +5,7 @@ updated	: 2018-06-27 12:17:00
 permalink: abc
 tags:
 - Keras
-- Deep Learning
+- Deep-Learning
 - AI
 - MI
 categories:

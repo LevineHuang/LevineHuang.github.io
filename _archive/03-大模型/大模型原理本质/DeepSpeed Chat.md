@@ -3,6 +3,7 @@ title: "DeepSpeed Chat: 一键式RLHF训练，让你的类ChatGPT千亿大模型
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, rlhf]
 ---
 
 <div align="center">

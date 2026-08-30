@@ -3,6 +3,7 @@ title: "多智能体协作"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-survey]
 ---
 
 https://github.com/ysymyth/awesome-language-agents

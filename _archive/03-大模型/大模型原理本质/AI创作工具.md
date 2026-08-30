@@ -3,6 +3,7 @@ title: "新一代生产力工具"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals]
 ---
 
 ## 新一代生产力工具

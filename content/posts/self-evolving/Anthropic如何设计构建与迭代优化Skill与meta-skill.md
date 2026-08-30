@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [skill-design]
 ---
 
 # Anthropic 是如何设计、构建与迭代优化 Skill 以及 meta-skill 的

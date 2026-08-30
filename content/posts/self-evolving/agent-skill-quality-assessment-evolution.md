@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [skill-quality-assessment]
 ---
 
 # 技能本身也要被测试：Agent Skill 质量评估的技术演进

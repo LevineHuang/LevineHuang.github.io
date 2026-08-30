@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek, context-engineering]
 ---
 
 
@@ -469,3 +470,7 @@ dsh 在这一层反复用的是同一种手法：**先找出正交的维度，�
 - `docs/subsystems/approval.md`——四态结果、fail-closed 归一化、`never` 策略在派发前生效、请求体不带工具参数的理由
 - `docs/subsystems/tools.md`——工具执行五段管线与守卫的类型设计
 - 概念溯源：Yao et al.,《ReAct: Synergizing Reasoning and Acting in Language Models》, ICLR 2023, https://arxiv.org/abs/2210.03629
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_4_loop-engineering-deep-dive|20260815-DeepSeek_Harness_4_loop-engineering-deep-dive]]

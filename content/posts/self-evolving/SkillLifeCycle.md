@@ -3,6 +3,7 @@ title: "Claude Skill 生命周期管理:一层正在被重新发明的操作系�
 date: 2026-07-09
 author: "黄绿君"
 draft: false
+tags: [skill-lifecycle]
 ---
 
 # Claude Skill 生命周期管理:一层正在被重新发明的操作系统

@@ -3,6 +3,7 @@ title: "ChatGPT带来的潜在影响与机遇"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals]
 ---
 
 ## ChatGPT带来的潜在影响与机遇

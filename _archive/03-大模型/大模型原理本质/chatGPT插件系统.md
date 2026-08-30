@@ -3,6 +3,7 @@ title: "全面了解ChatGPT插件系统：OpenAI的AI生态帝国"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, chatgpt-ecosystem]
 ---
 
 # 全面了解ChatGPT插件系统：OpenAI的AI生态帝国

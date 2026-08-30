@@ -5,7 +5,8 @@ author: 黄绿君
 draft: false
 summary: 探讨AI Agent如何学会自我进化。
 tags:
-  - AI Agent
+  - AI-Agent
+  - self-evolving
 categories:
   - Skill
 ShowToc: true

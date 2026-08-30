@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek]
 ---
 
 # 该给模型多大的自由度
@@ -304,3 +305,7 @@ Minimal 的适用边界也很清楚：它是评测工具，不是日用配置。
 ---
 
 **Tags**: `DeepSeek Harness` · `runtime mode` · `agent preset` · `Code Mode` · `CodeAct` · `工具编排`
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度|20260815-DeepSeek_Harness_3_该给它多大的自由度]]

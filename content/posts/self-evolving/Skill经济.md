@@ -3,6 +3,7 @@ title: "OpenClaw Skill 经济深度解析：一场意外引爆的分布式淘金
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [skill-economy]
 ---
 
 # OpenClaw Skill 经济深度解析：一场意外引爆的分布式淘金潮

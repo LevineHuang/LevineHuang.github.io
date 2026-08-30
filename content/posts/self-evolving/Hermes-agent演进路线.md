@@ -3,6 +3,7 @@ title: "Hermes Agent 迭代演进深度解析：一个自我进化的 AI Agent �
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, case-study]
 ---
 
 # Hermes Agent 迭代演进深度解析：一个自我进化的 AI Agent 是如何炼成的

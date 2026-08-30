@@ -3,6 +3,7 @@ title: "从“手动炼丹”到“自我进化”：Prompt 优化技术演进�
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [prompt-engineering]
 ---
 
 # 从“手动炼丹”到“自我进化”：Prompt 优化技术演进路线梳理

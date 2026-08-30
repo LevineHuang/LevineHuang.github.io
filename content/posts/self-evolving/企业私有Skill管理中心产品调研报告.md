@@ -3,6 +3,7 @@ title: "企业私有 Skill 管理中心产品调研报告"
 date: 2026-06-19
 author: "黄绿君"
 draft: true
+tags: [skill-management-platform]
 ---
 # 企业私有 Skill 管理中心产品调研报告
 
@@ -657,3 +658,7 @@ Registry 不仅是存储，还是工作流引擎：从 Skill 上传到审核到�
 - IBM ContextForge: 开源项目，IBM GitHub organization
 - Bifrost (Maxim AI): https://www.getmaxim.ai/
 - 阿里云百炼: https://bailian.console.aliyun.com/
+
+## 相关笔记
+
+- [[content/posts/self-evolving/为企业打造私有的Skill管理中心（完整修订版）|为企业打造私有的Skill管理中心（完整修订版）]]

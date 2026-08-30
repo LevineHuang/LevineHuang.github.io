@@ -3,6 +3,7 @@ title: "GPT-4 是什么"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals]
 ---
 
 <!-- vscode-markdown-toc -->

@@ -3,6 +3,7 @@ title: "DeepRare：AI Agent系统破解罕见病迷局，大幅缩短“诊断�
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-survey, case-study]
 ---
 
 ### DeepRare：AI Agent系统破解罕见病迷局，大幅缩短“诊断长征”
@@ -74,3 +75,7 @@ DeepRare的问世，标志着AI在复杂医疗诊断领域的一次范式转变�
 #### 未完待续 ...
 
 关于DeepRare的商业化潜力分析，且听下回分解。
+
+## 相关笔记
+
+- [[_archive/03-大模型/AI_Agent/DeepRare商业化潜力分析|DeepRare商业化潜力分析]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek, memory]
 ---
 
 # 一个不会失忆的助
@@ -368,3 +369,7 @@ Photoshop 的图层、Git 的提交、dsh 的表面遮蔽，本质是同一件�
 - 概念溯源：Martin Fowler,《Event Sourcing》, 2005-12-12，https://martinfowler.com/eaaDev/EventSourcing.html
 
 需要说明的是：dsh 目前处于开发者预览阶段，官方明确警告会有破坏兼容性的变更；本文描述的是 2026 年 8 月的状态。
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive|20260815-DeepSeek_Harness_2_session-log-deep-dive]]

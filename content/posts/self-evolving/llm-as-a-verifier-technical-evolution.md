@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [llm-as-verifier]
 ---
 
 # 裁判之外：LLM-as-a-Verifier 的技术演进
@@ -96,3 +97,8 @@ LLM-as-a-Verifier 论文本身给出了一句值得单独引用的定义句:**�
 11. 匿名 (2026). Examining Reasoning LLMs-as-Judges in Non-Verifiable LLM Post-Training. https://arxiv.org/abs/2603.12246
 
 **Tags**: LLM-as-a-Verifier, process reward model, generative reward model, test-time scaling, verification scaling, representation-based verification, reinforcement learning
+
+## 相关笔记
+
+- [[content/posts/self-evolving/llm-as-a-judge-technical-evolution|llm-as-a-judge-technical-evolution]]
+- [[content/posts/self-evolving/从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由|从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由]]

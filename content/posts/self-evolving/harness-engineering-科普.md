@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering]
 ---
 
 # 给 AI 造一间好厨房
@@ -281,3 +282,7 @@ draft: true
 - *Evo-Bench: Can Language Models Improve Agent Harness?* (2026) — [arXiv:2608.09096](https://arxiv.org/abs/2608.09096)
 
 *波音 Model 299 与飞行检查单的历史，见于航空史通行记载。*
+
+## 相关笔记
+
+- [[content/posts/self-evolving/harness-engineering-survey|harness-engineering-survey]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [llm-as-judge]
 ---
 
 # 谁来评判裁判？LLM-as-a-Judge 的技术演进
@@ -112,3 +113,8 @@ Zheng 等人的研究已经指出,让模型直接比较两个答案、给出偏�
 14. 匿名 (2025). LLM-as-a-qualitative-judge: Automating Error Analysis in Natural Language Generation. https://arxiv.org/abs/2506.09147
 
 **Tags**: LLM-as-a-Judge, automated evaluation, reward model, bias mitigation, multi-agent debate, adversarial robustness, generative reward model
+
+## 相关笔记
+
+- [[content/posts/self-evolving/llm-as-a-verifier-technical-evolution|llm-as-a-verifier-technical-evolution]]
+- [[content/posts/self-evolving/从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由|从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由]]

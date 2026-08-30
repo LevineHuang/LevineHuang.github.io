@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [one-person-company, AI-Agent]
 ---
 
 # 4个人，2.5亿用户，80%自动化:Canva 客服团队给"小团队做大系统"的一份说明书

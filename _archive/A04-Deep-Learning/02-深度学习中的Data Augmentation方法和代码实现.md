@@ -4,7 +4,7 @@ date: 2017-02-23 08:47:00
 updated	: 2017-23 08:47:00
 permalink: abc
 tags:
-- Deep Learning
+- Deep-Learning
 - AI
 - MI
 categories:

@@ -3,7 +3,7 @@ title: DeepSeek Harness核心机制通俗理解（3/4）：从一个管理问题
 categories: AI Agent
 tags:
   - DeepSeek
-  - Harness
+  - harness-engineering
 date: 2026-08-17T22:15:00
 author: 黄绿君
 draft: true
@@ -372,3 +372,7 @@ Creator 模式给的答案是：**改随便改，但改的东西活在内存里�
 - 学术与工程溯源：Wang et al.,《Executable Code Actions Elicit Better LLM Agents》(CodeAct), ICML 2024, https://arxiv.org/abs/2402.01030 ；Anthropic Engineering,《Code execution with MCP》, 2025-11-04, https://www.anthropic.com/engineering/code-execution-with-mcp
 
 两处需要说明：官方发布页用的名字是 "Creator mode"，而 preset 文档列举出厂集合时用的 id 是 `cordis`，两者的对应关系是**我根据能力描述做的推断**，文档没有明说。另外，dsh 目前处于开发者预览阶段，官方明确警告会有破坏兼容性的变更；本文描述的是 2026 年 8 月的状态。
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_3_runtime-modes-deep-dive|20260815-DeepSeek_Harness_3_runtime-modes-deep-dive]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek, context-engineering]
 ---
 
 # 一次请求之前，发生了什么
@@ -417,3 +418,7 @@ dsh 在这一层的做法，反复出现同一种手法：**先找出正交的�
 ---
 
 **Tags**: `DeepSeek Harness` · `上下文工程` · `agent loop` · `ReAct` · `skill 渐进披露` · `subagent 委派`
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_4_模型每一步都在失忆|20260815-DeepSeek_Harness_4_模型每一步都在失忆]]

@@ -3,6 +3,7 @@ title: "GPT-4大模型在工业制造中的应用场景有哪些"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, enterprise-llm-application]
 ---
 
 打造一个培训课件？

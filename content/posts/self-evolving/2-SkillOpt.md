@@ -4,7 +4,7 @@ date: 2026-07-11
 author: 黄绿君
 draft: false
 summary: ""
-tags: ["self-evolving"]
+tags: [self-evolving, skill-lifecycle]
 categories: ["AI Agent"]
 ShowToc: true
 ---

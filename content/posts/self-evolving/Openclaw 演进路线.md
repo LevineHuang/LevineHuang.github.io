@@ -3,6 +3,7 @@ title: "OpenClaw 迭代演进深度解析：一个周末 hack 如何在 6 个月
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, case-study]
 ---
 
 # OpenClaw 迭代演进深度解析：一个周末 hack 如何在 6 个月内引爆全球 AI Agent 基础设施

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering]
 ---
 
 # Harness Engineering：当"模型外面那层壳"成为一等优化对象
@@ -298,3 +299,7 @@ Harness Engineering：当"模型外面那层壳"成为一等优化对象. 2026-0
 ---
 
 **Tags**: harness engineering · automated scaffold construction · test-time capability transfer · agent evaluation · deterministic offloading · LLM 系统设计
+
+## 相关笔记
+
+- [[content/posts/self-evolving/harness-engineering-科普|harness-engineering-科普]]

@@ -3,6 +3,7 @@ title: "LLaMA"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals]
 ---
 
 LLaMA2开源，大模型产业链上企业的行动策略

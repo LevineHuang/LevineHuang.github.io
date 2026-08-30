@@ -3,6 +3,7 @@ title: "大模型推理能力的\"思维幻象\"?Apple研究揭示LLM面对越�
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-reasoning]
 ---
 
 # 大模型推理能力的"思维幻象"?Apple研究揭示LLM**面对**越难问题越“懒惰”的反常现象

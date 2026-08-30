@@ -3,6 +3,7 @@ title: "test"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-tools]
 ---
 
 * **第一部分：OpenAI Gym——在数字沙盒中锻造智能的时代**

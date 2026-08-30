@@ -3,6 +3,7 @@ title: "一、GPT的缺点"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, rag]
 ---
 
 尽管GPT的能力很强，但是OpenAI认为，基于embeddings的搜索依然十分重要。甚至，这种方式比模型做fine-tuning更好。

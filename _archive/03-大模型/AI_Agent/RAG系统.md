@@ -3,6 +3,7 @@ title: "self-RAG数据提炼"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-tools]
 ---
 
 ### self-RAG数据提炼

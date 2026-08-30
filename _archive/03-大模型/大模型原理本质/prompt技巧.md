@@ -3,6 +3,7 @@ title: "prompt技巧"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, prompt-engineering]
 ---
 
 11个让你的ChatGPT提示更上一层楼的技巧

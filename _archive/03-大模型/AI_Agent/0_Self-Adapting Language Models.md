@@ -3,6 +3,7 @@ title: "MIT首次提出“自适应大语言模型”：让AI像学生一样自�
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, self-evolving, agent-experience-learning]
 ---
 
 ### MIT首次提出“自适应大语言模型”：让AI像学生一样自学成才

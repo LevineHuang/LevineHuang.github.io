@@ -4,7 +4,7 @@ date: 2026-07-12
 author: 黄绿君
 draft: false
 summary: ""
-tags: ["self-evolving"]
+tags: [self-evolving, agent-loop, harness-engineering]
 categories: ["AI Agent"]
 ShowToc: true
 ---

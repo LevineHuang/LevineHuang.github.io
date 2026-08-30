@@ -3,6 +3,7 @@ title: "破解智能体“等待焦虑”：PASTE通过“预判执行”将AI�
 date: 2026-07-11
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-serving]
 ---
 
 # 破解智能体“等待焦虑”：PASTE通过“预判执行”将AI任务处理提速43%

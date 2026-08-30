@@ -1,8 +1,92 @@
 {
   "recentFiles": [
     {
+      "basename": "2026-08-30",
+      "path": "Daily/2026-08-30.md"
+    },
+    {
+      "basename": "Hermes-agent演进路线",
+      "path": "content/posts/self-evolving/Hermes-agent演进路线.md"
+    },
+    {
+      "basename": "llm-as-a-judge-technical-evolution",
+      "path": "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md"
+    },
+    {
+      "basename": "llm-as-a-verifier-technical-evolution",
+      "path": "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md"
+    },
+    {
+      "basename": "Openclaw 演进路线",
+      "path": "content/posts/self-evolving/Openclaw 演进路线.md"
+    },
+    {
+      "basename": "proactive-memory-long-horizon-agents",
+      "path": "content/posts/self-evolving/proactive-memory-long-horizon-agents.md"
+    },
+    {
+      "basename": "Skill经济",
+      "path": "content/posts/self-evolving/Skill经济.md"
+    },
+    {
+      "basename": "SkillLifeCycle",
+      "path": "content/posts/self-evolving/SkillLifeCycle.md"
+    },
+    {
+      "basename": "为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭",
+      "path": "content/posts/health/为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭.md"
+    },
+    {
+      "basename": "中国机器人产业集群深度洞察报告",
+      "path": "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md"
+    },
+    {
+      "basename": "从WRC2026看机器人产业发展",
+      "path": "content/posts/产业洞察/从WRC2026看机器人产业发展.md"
+    },
+    {
+      "basename": "OPC-Claude-Code-Codex-best-workflow_v1.1",
+      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.pdf"
+    },
+    {
+      "basename": "OPC-Claude-Code-Codex-best-workflow_v1.1",
+      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.md"
+    },
+    {
+      "basename": "OPC-Claude-Code-Codex-best-workflow",
+      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow.md"
+    },
+    {
+      "basename": "canva-4人团队撑起2.5亿用户AI客服",
+      "path": "content/posts/06-OPC/canva-4人团队撑起2.5亿用户AI客服.md"
+    },
+    {
+      "basename": "1.1.2.2-自治组织与人在回路外",
+      "path": "_archive/03-大模型/AutoOrg/1.1.2.2-自治组织与人在回路外.md"
+    },
+    {
+      "basename": "0.1.5.2.1-最近发展区_v4",
+      "path": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md"
+    },
+    {
+      "basename": "hermes-agent_v0.16.0_2026-06-05",
+      "path": "_archive/08-投资项目发现/hermes-agent_v0.16.0_2026-06-05.md"
+    },
+    {
+      "basename": "AstrBot_panorama_2026-06-07",
+      "path": "_archive/08-投资项目发现/AstrBot_panorama_2026-06-07.md"
+    },
+    {
       "basename": "Untitled",
       "path": "_archive/Untitled.md"
+    },
+    {
+      "basename": "AI LeaderBoard",
+      "path": "_archive/AI LeaderBoard.md"
+    },
+    {
+      "basename": "default",
+      "path": "archetypes/default.md"
     },
     {
       "basename": "Tasks",
@@ -65,16 +149,8 @@
       "path": "Bases/Daily.base"
     },
     {
-      "basename": "0.1.5.2.1-最近发展区_v4",
-      "path": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md"
-    },
-    {
       "basename": "index",
       "path": "index.md"
-    },
-    {
-      "basename": "SkillLifeCycle",
-      "path": "content/posts/self-evolving/SkillLifeCycle.md"
     },
     {
       "basename": "harness-engineering-科普",
@@ -83,30 +159,6 @@
     {
       "basename": "harness-engineering-survey",
       "path": "content/posts/self-evolving/harness-engineering-survey.md"
-    },
-    {
-      "basename": "Hermes-agent演进路线",
-      "path": "content/posts/self-evolving/Hermes-agent演进路线.md"
-    },
-    {
-      "basename": "llm-as-a-judge-technical-evolution",
-      "path": "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md"
-    },
-    {
-      "basename": "llm-as-a-verifier-technical-evolution",
-      "path": "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md"
-    },
-    {
-      "basename": "Openclaw 演进路线",
-      "path": "content/posts/self-evolving/Openclaw 演进路线.md"
-    },
-    {
-      "basename": "proactive-memory-long-horizon-agents",
-      "path": "content/posts/self-evolving/proactive-memory-long-horizon-agents.md"
-    },
-    {
-      "basename": "Skill经济",
-      "path": "content/posts/self-evolving/Skill经济.md"
     },
     {
       "basename": "20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive",
@@ -141,64 +193,12 @@
       "path": "content/posts/self-evolving/image/4_harnessX/1785235260356.png"
     },
     {
-      "basename": "中国机器人产业集群深度洞察报告",
-      "path": "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md"
-    },
-    {
-      "basename": "从WRC2026看机器人产业发展",
-      "path": "content/posts/产业洞察/从WRC2026看机器人产业发展.md"
-    },
-    {
       "basename": "1.1-TaxoAdapt构建多维分类体系",
       "path": "_archive/03-大模型/应用/1.1-TaxoAdapt构建多维分类体系.md"
     },
     {
       "basename": "2018-11-06-Using_GPU_in_Deep_Learning",
       "path": "_archive/A04-Deep-Learning/2018-11-06-Using_GPU_in_Deep_Learning.md"
-    },
-    {
-      "basename": "1-SkillOS",
-      "path": "content/posts/self-evolving/1-SkillOS.md"
-    },
-    {
-      "basename": "2026-08-29",
-      "path": "Logs/2026-08-29.md"
-    },
-    {
-      "basename": "README.zh",
-      "path": "README.zh.md"
-    },
-    {
-      "basename": "EnvHarness",
-      "path": "content/posts/self-evolving/EnvHarness.md"
-    },
-    {
-      "basename": "AI",
-      "path": "_archive/03-大模型/AI.md"
-    },
-    {
-      "basename": "0.1.5.2.1-最近发展区_v2",
-      "path": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v2.md"
-    },
-    {
-      "basename": "0.1.5.2.1-最近发展区_v3",
-      "path": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v3.md"
-    },
-    {
-      "basename": "0.1.5.2-最近发展区",
-      "path": "_archive/03-大模型/AI_Agent/0.1.5.2-最近发展区.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_4_loop-engineering-deep-dive",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_4_loop-engineering-deep-dive.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_3_runtime-modes-deep-dive",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_runtime-modes-deep-dive.md"
-    },
-    {
-      "basename": "进化驱动力构建",
-      "path": "content/posts/self-evolving/进化驱动力构建.md"
     }
   ],
   "omittedPaths": [],

@@ -3,6 +3,7 @@ title: "击败LLaMA2，Stability AI开源新模型FreeWilly2登顶开源大模�
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals]
 ---
 
 # 击败LLaMA2，Stability AI开源新模型FreeWilly2登顶开源大模型排行榜

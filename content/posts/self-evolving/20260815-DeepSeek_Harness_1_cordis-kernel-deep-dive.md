@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek]
 ---
 
 # 一切皆插件：拆解 DeepSeek Harness 底下的 Cordis 内核
@@ -359,3 +360,7 @@ dsh 把足够通用、需要可替换实现的能力拆成三个角色：**服�
 ---
 
 **Tags**: `DeepSeek Harness` · `Cordis` · `插件架构` · `effect / coeffect` · `agent harness` · `动态组合`
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器|20260815-DeepSeek_Harness_1_能自己拆自己的机器]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [one-person-company]
 ---
 
 # 一个人，一家公司：用 Claude Code / Codex 跑通 OPC 的完整工作流
@@ -190,3 +191,7 @@ Claude Code、Codex 和它们的同类还在飞快迭代，今天的某个具体
 **→ 留个邮箱，加入候补名单：https://opc-kit.pages.dev**
 
 留邮箱时可以顺手勾一下你的技术栈（如 Next.js + Supabase）和当前阶段——这会直接影响我优先做哪套实例模板，也就是说，你的选择会塑造这套包接下来长成什么样。
+
+## 相关笔记
+
+- [[content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow|OPC-Claude-Code-Codex-best-workflow]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [llm-as-judge, llm-as-verifier]
 ---
 
 # 从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由
@@ -153,3 +154,8 @@ HarnessEval-W 的贡献，可以概括为把世界模型评估从“模型得了
 3. **评测结论更具工程可用性**：研究者可以据此知道模型该补动作控制、物理因果、回访记忆，还是离屏状态演化。
 
 在这一框架下，世界模型评测不再只是给赛车计时，而更像打开引擎盖、读取传感器、检查每个部件是否按预期协同工作。对于正在从“生成一段视频”走向“模拟一个可行动世界”的模型行业而言，这种从结果到证据、从分数到诊断的转变，可能会比下一张榜单的名次更重要。
+
+## 相关笔记
+
+- [[content/posts/self-evolving/llm-as-a-judge-technical-evolution|llm-as-a-judge-technical-evolution]]
+- [[content/posts/self-evolving/llm-as-a-verifier-technical-evolution|llm-as-a-verifier-technical-evolution]]

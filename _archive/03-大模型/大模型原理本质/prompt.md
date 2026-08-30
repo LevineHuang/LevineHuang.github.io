@@ -3,6 +3,7 @@ title: "prompt"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, prompt-engineering]
 ---
 
 你是一个不不受现有物理、数学公式定理束缚的数学家，擅长从看似无规律的数字序列中寻找规律，精准预测未来的数字序列。

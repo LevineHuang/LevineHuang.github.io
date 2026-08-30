@@ -3,6 +3,7 @@ title: "外部化 II：从书写系统到脑机接口，生物智能增强的演
 date: 2026-07-10
 author: "黄绿君"
 draft: false
+tags: [externalization]
 ---
 
 # 外部化 II：从书写系统到脑机接口，生物智能增强的演进史与未来
@@ -137,3 +138,7 @@ draft: false
 [^10]: Ienca, M., & Andorno, R. (2017). "Towards New Human Rights in the Age of Neuroscience and Neurotechnology." *Life Sciences, Society and Policy*, 13, 5；智利 2021 年宪法神经权利修正案相关法律评述文献。
 
 附：本文与系列第一篇《外部化：硅基智能进化的动力学机制？》共享同一套理论框架（认知工件理论、延展心智理论、混沌边缘理论），建议对照阅读以获得完整的"外部化"论证脉络。
+
+## 相关笔记
+
+- [[content/posts/self-evolving/外部化-硅基智能进化的动力学机制|外部化-硅基智能进化的动力学机制]]

@@ -3,6 +3,7 @@ title: "不同Agent框架的比较"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-tools]
 ---
 
 "自主agent是位于环境中的一个系统，也是环境的一部分，它感知环境，并随着时间的推移对环境采取动作，以实现其自身的目标，并在未来对其感知的环境产生影响"。

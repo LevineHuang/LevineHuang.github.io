@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "a4e43a29c7aab334",
+        "id": "36b5fdff8d1203c3",
         "type": "tabs",
         "children": [
           {
-            "id": "9662e27183f6ace3",
+            "id": "9782024c52d09a72",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
+                "file": "Daily/2026-08-30.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,141 +28,10 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "0.1.5.2.1-最近发展区_v4"
-            }
-          },
-          {
-            "id": "1b308adb29a2f819",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "index.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "index"
-            }
-          },
-          {
-            "id": "81b924a7b6ed6929",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "_archive/A04-Deep-Learning/2018-11-06-Using_GPU_in_Deep_Learning.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2018-11-06-Using_GPU_in_Deep_Learning"
-            }
-          },
-          {
-            "id": "75935e83e97fb82e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "index.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "index"
-            }
-          },
-          {
-            "id": "e8b579c339cd027f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "index.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "index"
-            }
-          },
-          {
-            "id": "81d1edc6e7d6dbd6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "_archive/Untitled.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Untitled"
-            }
-          },
-          {
-            "id": "a59fdc872c974932",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "title": "2026-08-30"
             }
           }
-        ],
-        "currentTab": 5
+        ]
       }
     ],
     "direction": "vertical"
@@ -196,7 +65,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "kanban",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -289,7 +158,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "_archive/Untitled.md",
+                "file": "Daily/2026-08-30.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -318,7 +187,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "_archive/Untitled.md",
+                "file": "Daily/2026-08-30.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -357,14 +226,14 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md"
+                "file": "Daily/2026-08-30.md"
               },
               "icon": "lucide-info",
               "title": "笔记属性"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
@@ -387,8 +256,31 @@
       "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "81d1edc6e7d6dbd6",
+  "active": "9782024c52d09a72",
   "lastOpenFiles": [
+    "content/posts/self-evolving/Hermes-agent演进路线.md",
+    "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md",
+    "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md",
+    "content/posts/self-evolving/Openclaw 演进路线.md",
+    "content/posts/self-evolving/proactive-memory-long-horizon-agents.md",
+    "content/posts/self-evolving/Skill经济.md",
+    "content/posts/self-evolving/SkillLifeCycle.md",
+    "content/posts/health/为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭.md",
+    "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md",
+    "content/posts/产业洞察/从WRC2026看机器人产业发展.md",
+    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.pdf",
+    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.md",
+    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow.md",
+    "content/posts/06-OPC/canva-4人团队撑起2.5亿用户AI客服.md",
+    "_archive/03-大模型/AutoOrg/1.1.2.2-自治组织与人在回路外.md",
+    "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
+    "_archive/08-投资项目发现/hermes-agent_v0.16.0_2026-06-05.md",
+    "_archive/08-投资项目发现/AstrBot_panorama_2026-06-07.md",
+    "Daily/2026-08-30.md",
+    "_archive/Untitled.md",
+    "Daily",
+    "_archive/AI LeaderBoard.md",
+    "archetypes/default.md",
     "Bases/Tasks.base",
     "Bases/People.base",
     "Bases/Projects.base",
@@ -397,29 +289,9 @@
     "log.md",
     "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
     "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md",
-    "content/posts/self-evolving/20260711-AgentLoop.md",
-    "content/posts/self-evolving/20260710-harness.md",
-    "Projects/开源 Agent 项目投资跟踪.md",
-    "Projects/自进化智能体写作连载.md",
-    "_archive/LLMOps/LMOps.md",
-    "Logs/2026-08-30.md",
     "Bases/Daily.base",
     "Projects",
     "未命名.base",
-    "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
-    "index.md",
-    "content/posts/self-evolving/SkillLifeCycle.md",
-    "content/posts/self-evolving/harness-engineering-科普.md",
-    "content/posts/self-evolving/harness-engineering-survey.md",
-    "content/posts/self-evolving/Hermes-agent演进路线.md",
-    "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md",
-    "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md",
-    "content/posts/self-evolving/Openclaw 演进路线.md",
-    "content/posts/self-evolving/proactive-memory-long-horizon-agents.md",
-    "content/posts/self-evolving/Skill经济.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive.md",
     "content/posts/self-evolving/image/20260711-AgentLoop/1783813385924.png",
     "content/posts/self-evolving/image/4_harnessX/1785235291208.png",
     "content/posts/self-evolving/image/4_harnessX/1785235260356.png",
@@ -428,8 +300,6 @@
     "content/posts/self-evolving/image/Pasted image 20260823120856.png",
     "content/posts/self-evolving/image/Agent环境感知/1783868227351.png",
     "content/posts/self-evolving/image/Agent环境感知/1783868383476.png",
-    "未命名 1.base",
-    "未命名 4.base",
     "未命名.canvas",
     "image-20190113172225014.png",
     "autoML.png",

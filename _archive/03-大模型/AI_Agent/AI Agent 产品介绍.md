@@ -3,6 +3,7 @@ title: "VoiceFlow"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [AI-Agent, agent-tools]
 ---
 
 商汤AI Agent,任务规划和工具使用能力

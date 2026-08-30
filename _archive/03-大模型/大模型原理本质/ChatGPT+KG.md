@@ -3,6 +3,7 @@ title: "AI 2.0时代现代企业知识管理与应用的新范式"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, knowledge-management]
 ---
 
 # AI 2.0时代现代企业知识管理与应用的新范式

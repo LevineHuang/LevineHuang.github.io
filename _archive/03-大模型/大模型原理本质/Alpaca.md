@@ -3,6 +3,7 @@ title: "Alpaca微调流程"
 date: 2026-06-22
 author: "黄绿君"
 draft: false
+tags: [llm-fundamentals, fine-tuning]
 ---
 
 ![图 2](images/2023-04-02_pic_1680432456626.png)  

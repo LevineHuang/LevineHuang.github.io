@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek, memory]
 ---
 
 # 模型看见的一切，都必须被记下来
@@ -332,3 +333,7 @@ seq: 0    1    2    3    4    5    6    7    8    9   10   11
 ---
 
 **Tags**: `DeepSeek Harness` · `event sourcing` · `会话日志` · `Trajectory` · `可回放性` · `agent 可观测性`
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手|20260815-DeepSeek_Harness_2_一个不会失忆的助手]]

@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [one-person-company]
 ---
 
 # 一个人，一家公司：用 Claude Code / Codex 跑通 OPC 的完整工作流
@@ -180,3 +181,7 @@ Claude Code、Codex 和它们的同类还在飞快迭代，今天的某个具体
 ---
 
 *如果这篇对你有用，我正在把上面提到的 `CLAUDE.md` 模板、CI 配置、内容流水线 SOP 等整理成一套开箱即用的工作流资产包。想要的话可以留个邮箱，做好后第一时间发你。*
+
+## 相关笔记
+
+- [[content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1|OPC-Claude-Code-Codex-best-workflow_v1.1]]

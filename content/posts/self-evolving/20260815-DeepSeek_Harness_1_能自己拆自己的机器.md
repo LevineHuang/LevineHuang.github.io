@@ -1,5 +1,6 @@
 ---
 draft: true
+tags: [harness-engineering, DeepSeek]
 ---
 
 # 能自己拆自己的机器
@@ -353,3 +354,7 @@ dsh 那个"把文件系统和子进程指向远程沙箱，Bash、终端、代�
 - Cordis 论文《A Programming Paradigm for Spatiotemporal Composability》，2026-08-13 草稿（预印本，未经同行评议）：https://github.com/cordiverse/paper
 - Cordis 代码仓库：https://github.com/cordiverse/cordis
 - 概念溯源：Gifford & Lucassen,《Integrating functional and imperative programming》, 1986；Petricek, Orchard & Mycroft,《Coeffects: a calculus of context-dependent computation》, ICFP 2014
+
+## 相关笔记
+
+- [[content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive|20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive]]

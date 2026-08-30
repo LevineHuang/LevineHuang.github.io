@@ -847,6 +847,10 @@
 - [[Projects/自进化智能体写作连载]] - `content/posts/self-evolving/` 写作连载的项目笔记（2026-08-30 由 `/obsidian-project` 创建）
 - [[Projects/开源 Agent 项目投资跟踪]] - `_archive/08-投资项目发现/` 尽调简报的项目笔记，status: stalled（2026-08-30 由 `/obsidian-project` 创建）
 
+### `Daily/`（1 篇）
+
+- [[Daily/2026-08-30]] - vault 第一篇日记（2026-08-30 由 `/obsidian-daily` 首次创建该目录）
+
 ---
 
 ## 附录

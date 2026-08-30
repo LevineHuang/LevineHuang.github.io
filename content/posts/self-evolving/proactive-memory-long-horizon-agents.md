@@ -4,7 +4,7 @@ date: 2026-07-09
 author: "黄绿君"
 draft: false
 summary: ""
-tags: ["self-evolving"]
+tags: [self-evolving, memory]
 categories: ["AI Agent"]
 ShowToc: true
 ---
