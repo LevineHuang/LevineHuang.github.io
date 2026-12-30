@@ -16,5 +16,9 @@ uglyURLs = true
           block = [['\[', '\]'], ['$$', '$$']]
           inline = [['\(', '\)'], ['$', '$']]
 
-# [security]
-#   allowContent = ['.*']
+# 允许 content/ 下的 text/html。Hugo 默认 allowContent = ['! ^text/html$']，
+# 即仅拒绝 text/html；白名单是整体替换的，故要放行 html 只能写 ['.*']。
+# 不启用的后果：content/posts/产业洞察/世界机器人产业图谱-WRC2026.html
+# 会让**整站构建中断**（Pages 部署 2026-07-12 至 2026-12-30 持续失败）。
+[security]
+  allowContent = ['.*']
