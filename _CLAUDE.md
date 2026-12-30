@@ -88,8 +88,8 @@ python3 scripts/vault_drift.py --apply    # 修 autoupdate 项，然后自验证
 - **库主：** LevineHuang（git 用户名 `LevineHuang`，ljhuang2008@gmail.com）
 - **主要用途：** 双重身份的仓库  -  一个**已发布的 Hugo 博客**（`content/`）架在一个**个人 AI/ML 研究档案库**（`_archive/`，约 564 篇，最早可追溯到 2017 年）之上
 - **Vault 根目录 == Hugo 站点根目录 == git 仓库根目录。** 这是本文件里最重要的一条事实，详见第 1 节。
-- **规模：** 约 655 篇笔记（`_archive/` 475 + `content/posts/` 176 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-12-30 由 `scripts/vault_drift.py` 重算；不含根目录说明文件）
-- **最后更新：** 2026-12-30
+- **规模：** 约 655 篇笔记（`_archive/` 475 + `content/posts/` 176 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-12-31 由 `scripts/vault_drift.py` 重算；不含根目录说明文件）
+- **最后更新：** 2026-12-31
 ---
 
 ## 第 1 节 - 这个 Vault 同时是一个网站（写任何东西之前必读）
