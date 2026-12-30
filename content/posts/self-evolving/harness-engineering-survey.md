@@ -1,6 +1,8 @@
 ---
 draft: true
-tags: [harness-engineering]
+tags:
+  - harness-engineering
+date: 2026-08-14T13:03:00
 ---
 
 # Harness Engineering：当"模型外面那层壳"成为一等优化对象
@@ -23,7 +25,7 @@ tags: [harness-engineering]
 
 ## 2. 先测量：这层壳到底有多重
 
-在讨论"怎么优化 harness"之前，值得先问一句：它值得优化吗？2026 年上半年有三项工作分别从分类、测量和统计三个角度回答了这个问题。
+在讨论"怎么优化 harness"之前，值得先问一句：**==它值得优化吗？==2026 年上半年有三项工作分别从分类、测量和统计三个角度回答了这个问题。
 
 ### 2.1 把 code 认定为 agent 的操作基底
 
@@ -37,7 +39,7 @@ tags: [harness-engineering]
 
 **评论**：综述的价值在于命名而非发现——它把散落在 code-as-action、program-aided reasoning、tool learning 三条线上的工作收进同一个框架。代价是分类法本身缺乏可证伪性：几乎任何 agent 系统都能被塞进"三层"中的某一层，这使得它更适合做入门地图，而不适合作为比较不同 harness 优劣的标尺。
 
-### 2.2 同一个模型，换个壳就换个名次
+### 2.2 同一个模型，换个Harness就换个名次
 
 **一句话**：Harness-Bench 把"模型–harness 配对"作为报告能力的最小单位，而不是模型本身。
 
@@ -45,17 +47,17 @@ tags: [harness-engineering]
 
 **机制**：在共享的任务环境、预算与评测协议下，让多种代表性 harness 配置跨多个模型后端运行，同时保留每种 harness 原生的执行行为——这一点很关键，因为把 harness 标准化到"公平"往往正好抹掉了要研究的变量。
 
-**关键结果**：106 个沙箱化离线任务，5194 条执行轨迹；在完成率、过程质量、效率与失败模式四个维度上，模型–harness 配对之间存在显著差异。作者据此建议：agent 能力应当在配置层面报告，而非归因于基座模型。
+**关键结果**：106 个沙箱化离线任务，5194 条执行轨迹；**在完成率、过程质量、效率与失败模式四个维度上，模型–harness 配对之间存在显著差异**。作者据此建议：agent 能力应当在配置层面报告，而非归因于基座模型。
 
 **评论**：106 个任务、离线沙箱，规模仍偏小，且"realistic"的判定依赖人工评审，难以排除任务构造与某类 harness 的耦合。但结论方向与下一项工作独立吻合，这让我倾向于相信效应本身是真的。
 
 ### 2.3 方差分解：壳的方差是模型方差的 7.8 倍
 
-**一句话**：一篇立场论文提出"约束瓶颈论"（Binding Constraint Thesis）——在长程任务上，harness 配置对性能方差的贡献超过模型选择。
+**一句话**：一篇立场论文提出"约束瓶颈论"（Binding Constraint Thesis）——**在长程任务上，harness 配置对性能方差的贡献超过模型选择。**
 
 **归属**：[Zhang et al., 2026](https://arxiv.org/abs/2605.23950)，*Stop Comparing LLM Agents Without Disclosing the Harness*。
 
-**机制**：作者给出一个控制论形式化，把 harness 视为闭环动力系统的控制器、把 LLM 视为它所调度的随机策略，并据此解释为什么微小的 harness 改动能产生超过换模型的性能位移。配套提出了披露标准与方差分解协议。
+**机制**：作者给出一个控制论形式化，把 harness 视为闭环动力系统的控制器、把 LLM 视为它所调度的随机策略，并据此解释**为什么微小的 harness 改动能产生超过换模型的性能位移**。配套提出了披露标准与方差分解协议。
 
 **关键结果**：在受控实验中，harness 方差平均 18.48 pp²，模型方差平均 2.37 pp²，比值 7.80×。
 
@@ -67,7 +69,7 @@ tags: [harness-engineering]
 
 ## 3. 优化的抽象阶梯
 
-如果 harness 值得优化，下一个问题是：优化什么？过去三年的答案沿着一条清晰的抽象阶梯向上爬——从字符串，到程序，到搜索程序的程序。
+如果 harness 值得优化，下一个问题是：==优化什么？==过去三年的答案沿着一条清晰的抽象阶梯向上爬——从字符串，到程序，到搜索程序的程序。
 
 ```mermaid
 graph TD
@@ -221,7 +223,7 @@ $$s^\star = \arg\max_{s\in\mathcal{S}} \; \mathrm{Acc}\big(\mathcal{H}_s(\text{t
 
 ---
 
-## 5. 我从这批工作里读出的三条判断
+## 5. 从这批工作里读出的三条判断
 
 第一，**harness engineering 正在从"提升手段"变成"评测协议问题"**。当 harness 方差是模型方差的数倍时，任何不披露 harness 的模型对比都退化成了噪声比较。这不是学术洁癖，而是工程决策的输入质量问题。
 
@@ -267,12 +269,13 @@ $$s^\star = \arg\max_{s\in\mathcal{S}} \; \mathrm{Acc}\big(\mathcal{H}_s(\text{t
 ## 引用本文
 
 ```
-Harness Engineering：当"模型外面那层壳"成为一等优化对象. 2026-08-14.
+Harness Engineering：当"模型外面那层壳"成为一等优化对象. 黄绿君, 2026-08-14.
 ```
 
 ```bibtex
 @misc{harness_engineering_survey_2026,
   title  = {Harness Engineering: When the Shell Around the Model Becomes a First-Class Optimization Target},
+  author = {Levine Huang},
   year   = {2026},
   month  = {August},
   note   = {Technical survey}

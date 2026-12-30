@@ -1,11 +1,12 @@
 {
-  "defaultThemeId": "classic",
+  "defaultThemeId": "techno",
   "defaultStyleId": "magazine",
   "styleOverrides": {
     "fontPreset": "sans",
-    "textAlign": "left",
+    "textAlign": "justify",
     "paragraphIndent": false,
-    "figureCaptionMode": "none"
+    "figureCaptionMode": "none",
+    "fontSize": "15px"
   },
   "preferredAccountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
   "accounts": [
@@ -14,7 +15,7 @@
       "name": "自进化智能体",
       "appId": "wx65a6f154787bc578",
       "appSecret": "84497604a683fc981378ee46be4f00bf",
-      "defaultAuthor": "黄绿君",
+      "defaultAuthor": "Levine Huang",
       "defaultCoverPath": ".obsidian/plugins/wechat-publisher/covers/f8cb8a3e-79f7-41b6-9a50-17e4a44d013b.png",
       "licenseCode": "",
       "licenseToken": "",
@@ -27,39 +28,44 @@
       "licenseLastValidatedAt": null
     }
   ],
-  "savedStylePresets": [],
+  "savedStylePresets": [
+    {
+      "id": "0d8a9215-964f-49ab-9d61-e175712a17d9",
+      "name": "技术论文解读",
+      "baseStyleId": "magazine",
+      "styleOverrides": {
+        "fontPreset": "sans",
+        "textAlign": "justify",
+        "paragraphIndent": false,
+        "figureCaptionMode": "none",
+        "fontSize": "15px"
+      }
+    }
+  ],
   "draftRecords": [
     {
-      "notePath": "content/posts/self-evolving/1-SkillOS.md",
+      "notePath": "content/posts/self-evolving/从成败中学习_自改进Harness与非权重RSI综述.md",
       "accountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
       "articleType": "news",
-      "mediaId": "9RSSMkiCt_DfL06_ij77TS9hADjcGHRGKJXFuCs43AVYDwKFl2qhBs7sTX-cQhS5",
-      "title": "打破\"遗忘症\"困境：SkillOS如何让AI智能体学会自我进化",
-      "updatedAt": "2026-08-19T13:30:18.053Z"
+      "mediaId": "9RSSMkiCt_DfL06_ij77TUeBmFy8kNSQlrFQDVc_KgQVR19gjtNVZtmmeCi9jqDx",
+      "title": "从成败中学习_自改进Harness与非权重RSI综述",
+      "updatedAt": "2026-12-18T14:07:07.729Z"
     },
     {
-      "notePath": "content/posts/产业洞察/从WRC2026看机器人产业发展.md",
+      "notePath": "content/posts/self-evolving/7.0-MedicalRSI.md",
       "accountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
       "articleType": "news",
-      "mediaId": "9RSSMkiCt_DfL06_ij77TcejqK2oaxIYoGFplFuPEwDKWTOCffXRaMTMyZ0G3Rrc",
-      "title": "从WRC2026看机器人产业发展",
-      "updatedAt": "2026-08-18T15:03:54.551Z"
+      "mediaId": "9RSSMkiCt_DfL06_ij77TejuDfTdLeVqIbmSxpjuUvHYvRTuXd8qwAm6jWK29vug",
+      "title": "7.0-MedicalRSI",
+      "updatedAt": "2026-12-15T14:12:38.291Z"
     },
     {
-      "notePath": "content/posts/self-evolving/20260815-DeepSeek_Harness_4_模型每一步都在失忆.md",
+      "notePath": "content/posts/self-evolving/6.0-freehand.md",
       "accountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
       "articleType": "news",
-      "mediaId": "9RSSMkiCt_DfL06_ij77TbDz2F4jBnDXj77c8Hmcu2UU-bSBRUrgCICsww2nW6oR",
-      "title": "# DeepSeek Harness核心机制通俗理解（4/4）：模型每一步都在失忆——那么，谁决定它每次能看到什么？",
-      "updatedAt": "2026-08-17T14:41:01.722Z"
-    },
-    {
-      "notePath": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
-      "accountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
-      "articleType": "news",
-      "mediaId": "9RSSMkiCt_DfL06_ij77TRYlxFBd1L067bCSnjI9ZRKHWFgJW0kK6r85tIgEXtpn",
-      "title": "DeepSeek Harness核心机制通俗理解（3/4）：从一个管理问题，看懂 AI agent 的四种运行模式",
-      "updatedAt": "2026-08-17T14:30:04.832Z"
+      "mediaId": "9RSSMkiCt_DfL06_ij77TV9eJke2ecvybsR8cxAhG7EUT0jZVTv5yUoTIgNpnryQ",
+      "title": "6.0-freehand",
+      "updatedAt": "2026-12-15T14:00:16.304Z"
     }
   ],
   "coverMediaRecords": [
@@ -67,7 +73,7 @@
       "accountId": "f8cb8a3e-79f7-41b6-9a50-17e4a44d013b",
       "sourceKey": "image/png:772591:f6f2dd5b4b4e1dc28f69aed2bd2a405a21429f3282b5a59db0e4353e81db61e1",
       "mediaId": "9RSSMkiCt_DfL06_ij77TTW5xu7zW2xtrma4j2MhfGBU74MHg9bDpgGTlwkDF_Lu",
-      "updatedAt": "2026-08-19T13:30:13.534Z"
+      "updatedAt": "2026-12-18T14:07:01.496Z"
     }
   ],
   "checkForUpdatesOnStartup": false,

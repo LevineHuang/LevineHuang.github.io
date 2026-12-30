@@ -44,14 +44,51 @@
 
 ---
 
+## 第 0.6 节 - 文档漂移：哪些自己改，哪些必须问
+
+第 0.5 节说"行动前先核实真实状态"。核实出来的偏差怎么处理，有唯一判据：
+
+> **这条陈述能不能由 `scripts/vault_drift.py` 从仓库现状重算出唯一答案？**
+> - 能 -> **autoupdate**，脚本自己改，不必问
+> - 不能，且涉及发布 / 删除 / 改写既有笔记 -> **ask**，只报不改，必须问库主
+> - 其余 -> **log**，只记 `Logs/YYYY-MM-DD.md`，等累积
+
+```bash
+python3 scripts/vault_drift.py --check   # 只报告，有 autoupdate 项则退出码 1
+python3 scripts/vault_drift.py --apply    # 修 autoupdate 项，然后自验证归零
+```
+
+**脚本不存任何基线，每次都从文件系统重算，所以它自己不会漂移。**
+
+| 类别 | 覆盖的检查 | 为什么是这一类 |
+|---|---|---|
+| autoupdate | `index-heading-count`（标题的"N 篇" vs 本段实际收录条数）、`claude-table-count`（目录表篇数，递归计）、`claude-scale`（规模行）、`dup-basename-count`、`claude-last-updated` | 纯记账，有唯一正确答案，改错了也只是数字 |
+| ask | `index-heading-path`（标题指向的目录不存在）、`index-heading-link-mismatch`（标题路径与段内 wikilink 前缀不一致）、`claude-table-breakdown-path`（内联明细里的子目录已不存在）、`publish-draft-missing`、`publish-draft-false` | 涉及"笔记该在哪"或"要不要公开"，错了不可逆 |
+| log | `index-coverage`（目录里有笔记没被收录）、`claude-table-breakdown-sum`、`bulk-uncommitted`、`*-ambiguous` | 补条目要写一句话描述、重写散文明细、判断未提交状态的成因 - 脚本编不出来 |
+
+**发布意图永远是 ask。** 脚本绝不自动补 `draft:` 字段：补 `true` 会悄悄改变发布意图，补 `false` 本身就是一次发布行为。
+
+**已知盲区**（2026-12-30 实测得出，写在这里是为了下次别再踩）：
+
+1. **`index.md` 的"N 篇"是收录条数，不是目录文件数。** `### `_archive/` 其他技术小类（13 篇）` 这类汇总段收的是跨目录的笔记；按目录文件数去比会把 13 改成 2，等于毁掉正确信息。脚本靠标题含"其他"识别汇总段。
+2. **`_archive/B03-商业化/AIGC-文章.md` 是名字带 `.md` 的目录**，内含 9 篇真文件。统计一律 `is_file()` 过滤 / `find -type f`。
+3. **脚本只拥有目录表的数字那一列**，不改同一行的内联明细。数字改了而明细没改会让整行自相矛盾，这种情况由 `claude-table-breakdown-*` 报出来，人工重写。
+4. **`Logs/` 与 `Daily/` 的 `YYYY-MM-DD.md` 按约定本来就同名**，已从重名 basename 统计中排除，否则每写一天日记数字就跳一次。
+5. **`.ipynb_checkpoints/` 等点目录是工具残留不是笔记**，脚本排除，所以它的篇数会比朴素的 `find` 少。以脚本为准。
+
+**用脚本结论前先抽样核对。** 上面第 1、3、4 条都是在 `--apply` 之前抽查发现的；第 1 条若直接应用就会改坏 `index.md`。新增检查项后同样要抽样。
+
+这一节本身是 [[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|poteto 金字塔]] 的应用：把反复出现的纠正从散文（第 4 层）搬到脚本（第 2 层），只在脚本算不出来的地方才留给人（第 5 层）。
+
+---
+
 ## Vault 身份
 
 - **库主：** LevineHuang（git 用户名 `LevineHuang`，ljhuang2008@gmail.com）
 - **主要用途：** 双重身份的仓库  -  一个**已发布的 Hugo 博客**（`content/`）架在一个**个人 AI/ML 研究档案库**（`_archive/`，约 564 篇，最早可追溯到 2017 年）之上
 - **Vault 根目录 == Hugo 站点根目录 == git 仓库根目录。** 这是本文件里最重要的一条事实，详见第 1 节。
-- **规模：** 约 610 篇笔记（`_archive/` 564 + `content/posts/` 42 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-08-30 核实；不含根目录说明文件）
-- **最后更新：** 2026-08-30
-
+- **规模：** 约 654 篇笔记（`_archive/` 474 + `content/posts/` 176 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-12-30 由 `scripts/vault_drift.py` 重算；不含根目录说明文件）
+- **最后更新：** 2026-12-30
 ---
 
 ## 第 1 节 - 这个 Vault 同时是一个网站（写任何东西之前必读）
@@ -81,11 +118,11 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 | 目录 | 篇数 | 用途 |
 |---|---|---|
-| `_archive/03-大模型/` | 145 | LLM 研究：`AI_Agent/`(91)、`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`(2)、`Prompt优化/`(1)、根目录(2)。**全库最活跃区**，2026-08-30 已系统性补标签+建关联（见下方"标签体系"） |
+| `_archive/03-大模型/` | 55 | LLM 研究：`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`(2)、`Prompt优化/`(1)、`应用/`(1)、`Agent工程/`(1)、根目录(2)。（原 `AI_Agent/` 91 篇已移至 `content/posts/AI_Agent/`，2026-12-30 核实）**全库最活跃区**，2026-08-30 已系统性补标签+建关联（见下方"标签体系"） |
 | `_archive/AI开放创新平台/` | 98 | AI 平台建设与竞品调研（分布式训练、MLOps、模型服务）。**2026-08-30 从 126 篇去重到 98 篇**：`AI分布式训练/` 竞品调研 root/v1/v2 三处重复的 16 组（44 个文件）已按"保留最新版"清理，删了 28 个旧版本，`分布式训练竞品调研/`（v1）目录已清空 |
 | `_archive/A04-Deep-Learning/` | 54 | 深度学习基础 |
 | `_archive/09-科技少年报/` | 29 | 少儿科普写作，与 `03-大模型/` 的研究笔记一一对应 |
-| `_archive/A06-NLP/` | 25 | 自然语言处理 |
+| `_archive/A06-NLP/` | 24 | 自然语言处理 |
 | `_archive/LLMOps/` | 23 | LLMOps、微调、data-centric AI（`LMOps.md` 2026-08-30 从仓库根目录移入，见"仓库风险"已解决项） |
 | `_archive/book/` | 21 | 书稿（`01-深渊之上/`、`02-认知的尽头/`、`06-时间之环/` 等） |
 | `_archive/A05-CV/` | 21 | 计算机视觉 |
@@ -150,7 +187,7 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 ## 当前上下文
 
 **当前重心：** [[Projects/自进化智能体写作连载]] - 关于自进化智能体、harness engineering、Skill 生命周期与经济、LLM-as-judge/verifier 的大型连载，36 篇，status: active。
-**次要活跃区：** `_archive/03-大模型/AI_Agent/`（91 篇，已按 7 个子专题打好标签） - 为上述写作供给素材，可按标签筛"哪些还没写成博客"。
+**次要活跃区：** `content/posts/AI_Agent/`（91 篇，已按 7 个子专题打好标签；2026-12-30 从 `_archive/03-大模型/AI_Agent/` 移来，现全部 `draft: true`） - 为上述写作供给素材，可按标签筛"哪些还没写成博客"。
 **已知 stalled：** [[Projects/开源 Agent 项目投资跟踪]] - `_archive/08-投资项目发现/` 11 篇尽调简报（2026-05-15~2026-06-08），此后约 12 周无新增。
 **当前工作：** TBD（库中无记录）
 **汇报对象：** TBD
@@ -314,7 +351,7 @@ tags: [...]
 其他仍只是文件活动层面的观察，未正式化：
 - **Hugo 站点迁移** - 从 Jekyll 迁移到 Hugo（提交 `80aa1af "Hugo Blog"`）；主体 Jekyll 遗留已于 2026-08-30 清理，`README*.md` 里的模板作者自我介绍残留仍未处理
 
-用户确认后，可用 `/obsidian-project` 把其他候选提升为正式的 `Projects/` 笔记（比如 `_archive/03-大模型/AI_Agent/` 素材库、`_archive/03-大模型/AutoOrg/` 自治组织研究）。
+用户确认后，可用 `/obsidian-project` 把其他候选提升为正式的 `Projects/` 笔记（比如 `content/posts/AI_Agent/` 素材库、`_archive/03-大模型/AutoOrg/` 自治组织研究）。
 
 ---
 

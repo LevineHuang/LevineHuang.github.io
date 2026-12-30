@@ -1,6 +1,7 @@
 {
   "accentColor": "",
-  "baseFontSize": 18,
-  "textFontFamily": "Apple SD Gothic Neo",
-  "baseFontSizeAction": true
+  "baseFontSize": 19,
+  "textFontFamily": "Lao MN,Lantinghei SC,Lao Sangam MN,LiHei Pro,Malayalam MN,Mishafi Gold,Times New Roman",
+  "baseFontSizeAction": true,
+  "showRibbon": true
 }

@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "36b5fdff8d1203c3",
+        "id": "4ef98f73f05fb96b",
         "type": "tabs",
         "children": [
           {
-            "id": "9782024c52d09a72",
+            "id": "b62078e1e6db0286",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Daily/2026-08-30.md",
+                "file": "content/posts/self-evolving/dsh-superagent-科普.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,10 +28,59 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-08-30"
+              "title": "dsh-superagent-科普"
+            }
+          },
+          {
+            "id": "a66bfd0bc0a22166",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "content/posts/self-evolving/5.0.2-AutoEnvScaling.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "5.0.2-AutoEnvScaling"
+            }
+          },
+          {
+            "id": "3f7f8039d7cffd3a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "content/posts/self-evolving/从成败中学习_自改进Harness与非权重RSI综述.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "从成败中学习_自改进Harness与非权重RSI综述"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -65,7 +114,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "kanban",
+                "query": "openskill",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": true,
@@ -123,7 +172,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 331.38671875
+    "width": 305.4375
   },
   "right": {
     "id": "fa6a24cbf18c30c8",
@@ -158,7 +207,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Daily/2026-08-30.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -187,7 +235,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Daily/2026-08-30.md",
+                "file": "content/posts/05-Ontology/本体（Ontology）回潮：2026 年它在解决什么问题，以及 Agent 落地的真实案例.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -226,18 +274,18 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Daily/2026-08-30.md"
+                "file": "content/posts/self-evolving/5.0.2-AutoEnvScaling.md"
               },
               "icon": "lucide-info",
               "title": "笔记属性"
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 203.4140625
+    "width": 827.42578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -256,55 +304,55 @@
       "notebook-navigator:Notebook Navigator": false
     }
   },
-  "active": "9782024c52d09a72",
+  "active": "7103c98a270f2651",
   "lastOpenFiles": [
-    "content/posts/self-evolving/Hermes-agent演进路线.md",
-    "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md",
-    "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md",
-    "content/posts/self-evolving/Openclaw 演进路线.md",
-    "content/posts/self-evolving/proactive-memory-long-horizon-agents.md",
-    "content/posts/self-evolving/Skill经济.md",
-    "content/posts/self-evolving/SkillLifeCycle.md",
-    "content/posts/health/为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭.md",
-    "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md",
-    "content/posts/产业洞察/从WRC2026看机器人产业发展.md",
-    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.pdf",
-    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.md",
-    "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow.md",
-    "content/posts/06-OPC/canva-4人团队撑起2.5亿用户AI客服.md",
-    "_archive/03-大模型/AutoOrg/1.1.2.2-自治组织与人在回路外.md",
-    "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md",
-    "_archive/08-投资项目发现/hermes-agent_v0.16.0_2026-06-05.md",
-    "_archive/08-投资项目发现/AstrBot_panorama_2026-06-07.md",
-    "Daily/2026-08-30.md",
-    "_archive/Untitled.md",
-    "Daily",
-    "_archive/AI LeaderBoard.md",
-    "archetypes/default.md",
-    "Bases/Tasks.base",
+    "scripts/__pycache__/vault_drift.cpython-314.pyc",
+    "scripts/__pycache__",
+    "scripts/vault_drift.py",
+    "scripts",
+    "Logs/2026-12-30.md",
+    "_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔.md",
+    "_archive/03-大模型/Agent工程",
+    "content/posts/self-evolving/自进化智能体的自进化机制-研究进展与演进趋势.md",
+    "_archive/00-个人IP/自动化工具.md",
+    "content/posts/self-evolving/从成败中学习_自改进Harness与非权重RSI综述.md",
+    "content/posts/self-evolving/RSIAgent-2.md",
+    "content/posts/self-evolving/RRSI.md",
+    "content/posts/self-evolving/harness-engineering-survey.md",
+    "content/posts/self-evolving/EvoBelief（下）.md",
+    "content/posts/self-evolving/EvoBelief（上）.md",
+    "content/posts/self-evolving/Evo².md",
+    "content/posts/self-evolving/7.1-RSI-Harness.md",
+    "content/posts/self-evolving/20260710-harness.md",
+    "content/posts/self-evolving/image/Pasted image 20261218005614.png",
+    "content/posts/self-evolving/image/Pasted image 20261218004935.png",
+    "content/posts/self-evolving/image/Pasted image 20261216221044.png",
+    "content/posts/self-evolving/7.0-MedicalRSI.md",
+    "content/posts/self-evolving/image/Pasted image 20261215221215.png",
+    "content/posts/self-evolving/image/Pasted image 20261215221119.png",
+    "content/posts/self-evolving/image/Pasted image 20261215221105.png",
+    "content/posts/self-evolving/image/Pasted image 20261215221011.png",
+    "content/posts/self-evolving/image/Pasted image 20261215220928.png",
+    "content/posts/self-evolving/image/Pasted image 20261215220852.png",
+    "_archive/00-个人IP/个人自媒体矩阵.md",
+    "content/posts/self-evolving/6.0-freehand.md",
+    "content/posts/self-evolving/image/Pasted image 20261215215434.png",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_4_模型每一步都在失忆.md",
+    "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
+    "未命名.base",
+    "content/posts/05-Ontology/AI 本体（Ontology）研究综述：基于 2026 年 arXiv 论文的系统梳理.md",
+    "content/posts/05-Ontology/本体（Ontology）回潮：2026 年它在解决什么问题，以及 Agent 落地的真实案例.md",
+    "content/posts/self-evolving/外部化II-从书写系统到脑机接口.md",
+    "content/posts/self-evolving/外部化-硅基智能进化的动力学机制.md",
+    "content/posts/self-evolving/5.0-20260712-Agent环境感知.md",
+    "Bases/Daily.base",
     "Bases/People.base",
     "Bases/Projects.base",
-    "CLAUDE.md",
-    "_CLAUDE.md",
-    "log.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md",
-    "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md",
-    "Bases/Daily.base",
-    "Projects",
-    "未命名.base",
-    "content/posts/self-evolving/image/20260711-AgentLoop/1783813385924.png",
-    "content/posts/self-evolving/image/4_harnessX/1785235291208.png",
-    "content/posts/self-evolving/image/4_harnessX/1785235260356.png",
-    "Logs",
-    "Bases",
-    "content/posts/self-evolving/image/Pasted image 20260823120856.png",
-    "content/posts/self-evolving/image/Agent环境感知/1783868227351.png",
-    "content/posts/self-evolving/image/Agent环境感知/1783868383476.png",
+    "Research/Web",
+    "Research",
     "未命名.canvas",
-    "image-20190113172225014.png",
-    "autoML.png",
-    "Pasted image 20230708105635.png",
-    "Pasted image 20230708125843.png",
     "未命名 1.canvas",
     "未命名 2.canvas",
     "未命名 13.canvas",

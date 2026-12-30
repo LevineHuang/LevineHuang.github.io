@@ -1,4 +1,6 @@
 {
   "vimMode": false,
-  "attachmentFolderPath": "./image"
+  "attachmentFolderPath": "./image",
+  "alwaysUpdateLinks": true,
+  "readableLineLength": false
 }

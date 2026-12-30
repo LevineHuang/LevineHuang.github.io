@@ -7,7 +7,7 @@
   "lineWidth": 40,
   "lineWidthWide": 50,
   "maxWidth": 88,
-  "textNormal": 18,
+  "textNormal": 19,
   "textSmall": 13,
   "imgGrid": false,
   "imgWidth": "img-default-width",
@@ -28,5 +28,5 @@
   "underlineExternal": true,
   "folding": true,
   "lineNumbers": false,
-  "readableLineLength": true
+  "readableLineLength": false
 }

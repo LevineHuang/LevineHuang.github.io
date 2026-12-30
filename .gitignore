@@ -15,3 +15,7 @@ npm-debug.log
 */*/.DS_Store
 *.sh
 .vscode
+
+# Python 缓存（scripts/ 下的工具脚本）
+__pycache__/
+*.pyc

@@ -1,96 +1,164 @@
 {
   "recentFiles": [
     {
+      "basename": "从成败中学习_自改进Harness与非权重RSI综述",
+      "path": "content/posts/self-evolving/从成败中学习_自改进Harness与非权重RSI综述.md"
+    },
+    {
+      "basename": "自进化智能体的自进化机制-研究进展与演进趋势",
+      "path": "content/posts/self-evolving/自进化智能体的自进化机制-研究进展与演进趋势.md"
+    },
+    {
+      "basename": "自动化工具",
+      "path": "_archive/00-个人IP/自动化工具.md"
+    },
+    {
+      "basename": "RSIAgent-2",
+      "path": "content/posts/self-evolving/RSIAgent-2.md"
+    },
+    {
+      "basename": "RRSI",
+      "path": "content/posts/self-evolving/RRSI.md"
+    },
+    {
+      "basename": "harness-engineering-survey",
+      "path": "content/posts/self-evolving/harness-engineering-survey.md"
+    },
+    {
+      "basename": "EvoBelief（下）",
+      "path": "content/posts/self-evolving/EvoBelief（下）.md"
+    },
+    {
+      "basename": "EvoBelief（上）",
+      "path": "content/posts/self-evolving/EvoBelief（上）.md"
+    },
+    {
+      "basename": "Evo²",
+      "path": "content/posts/self-evolving/Evo².md"
+    },
+    {
+      "basename": "7.1-RSI-Harness",
+      "path": "content/posts/self-evolving/7.1-RSI-Harness.md"
+    },
+    {
+      "basename": "20260710-harness",
+      "path": "content/posts/self-evolving/20260710-harness.md"
+    },
+    {
+      "basename": "7.0-MedicalRSI",
+      "path": "content/posts/self-evolving/7.0-MedicalRSI.md"
+    },
+    {
+      "basename": "个人自媒体矩阵",
+      "path": "_archive/00-个人IP/个人自媒体矩阵.md"
+    },
+    {
+      "basename": "6.0-freehand",
+      "path": "content/posts/self-evolving/6.0-freehand.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_1_能自己拆自己的机器",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_2_一个不会失忆的助手",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_4_模型每一步都在失忆",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_4_模型每一步都在失忆.md"
+    },
+    {
+      "basename": "20260815-DeepSeek_Harness_3_该给它多大的自由度",
+      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md"
+    },
+    {
+      "basename": "未命名",
+      "path": "未命名.base"
+    },
+    {
+      "basename": "AI 本体（Ontology）研究综述：基于 2026 年 arXiv 论文的系统梳理",
+      "path": "content/posts/05-Ontology/AI 本体（Ontology）研究综述：基于 2026 年 arXiv 论文的系统梳理.md"
+    },
+    {
+      "basename": "本体（Ontology）回潮：2026 年它在解决什么问题，以及 Agent 落地的真实案例",
+      "path": "content/posts/05-Ontology/本体（Ontology）回潮：2026 年它在解决什么问题，以及 Agent 落地的真实案例.md"
+    },
+    {
+      "basename": "外部化II-从书写系统到脑机接口",
+      "path": "content/posts/self-evolving/外部化II-从书写系统到脑机接口.md"
+    },
+    {
+      "basename": "外部化-硅基智能进化的动力学机制",
+      "path": "content/posts/self-evolving/外部化-硅基智能进化的动力学机制.md"
+    },
+    {
+      "basename": "5.0-20260712-Agent环境感知",
+      "path": "content/posts/self-evolving/5.0-20260712-Agent环境感知.md"
+    },
+    {
+      "basename": "5.0.3-EnvHarness",
+      "path": "content/posts/self-evolving/5.0.3-EnvHarness.md"
+    },
+    {
+      "basename": "5.0.2.1-AutoEnvScaling",
+      "path": "content/posts/self-evolving/5.0.2.1-AutoEnvScaling.md"
+    },
+    {
+      "basename": "5.0.2-AutoEnvScaling",
+      "path": "content/posts/self-evolving/5.0.2-AutoEnvScaling.md"
+    },
+    {
+      "basename": "Agent world-1",
+      "path": "content/posts/self-evolving/Agent world-1.md"
+    },
+    {
+      "basename": "Agent World-2",
+      "path": "content/posts/self-evolving/Agent World-2.md"
+    },
+    {
+      "basename": "EAU：环境-Agent-用户协同进化",
+      "path": "content/posts/self-evolving/EAU：环境-Agent-用户协同进化.md"
+    },
+    {
+      "basename": "EAU",
+      "path": "content/posts/self-evolving/EAU.md"
+    },
+    {
+      "basename": "5.0.1-RSIAgent把自主探索变成可复用的Memory",
+      "path": "content/posts/self-evolving/5.0.1-RSIAgent把自主探索变成可复用的Memory.md"
+    },
+    {
+      "basename": "进化驱动力构建",
+      "path": "content/posts/self-evolving/进化驱动力构建.md"
+    },
+    {
+      "basename": "我的专利申请记_202508",
+      "path": "_archive/00-个人IP/我的专利申请记_202508.md"
+    },
+    {
+      "basename": "输出驱动的知识构建之路_202508",
+      "path": "_archive/00-个人IP/输出驱动的知识构建之路_202508.md"
+    },
+    {
+      "basename": "Are Self-Evolving Agents Continual Learners?",
+      "path": "content/posts/self-evolving/Are Self-Evolving Agents Continual Learners?.md"
+    },
+    {
+      "basename": "dsh-superagent-科普",
+      "path": "content/posts/self-evolving/dsh-superagent-科普.md"
+    },
+    {
+      "basename": "dsh-superagent-深度调研",
+      "path": "content/posts/self-evolving/dsh-superagent-深度调研.md"
+    },
+    {
       "basename": "2026-08-30",
       "path": "Daily/2026-08-30.md"
     },
     {
-      "basename": "Hermes-agent演进路线",
-      "path": "content/posts/self-evolving/Hermes-agent演进路线.md"
-    },
-    {
-      "basename": "llm-as-a-judge-technical-evolution",
-      "path": "content/posts/self-evolving/llm-as-a-judge-technical-evolution.md"
-    },
-    {
-      "basename": "llm-as-a-verifier-technical-evolution",
-      "path": "content/posts/self-evolving/llm-as-a-verifier-technical-evolution.md"
-    },
-    {
-      "basename": "Openclaw 演进路线",
-      "path": "content/posts/self-evolving/Openclaw 演进路线.md"
-    },
-    {
-      "basename": "proactive-memory-long-horizon-agents",
-      "path": "content/posts/self-evolving/proactive-memory-long-horizon-agents.md"
-    },
-    {
-      "basename": "Skill经济",
-      "path": "content/posts/self-evolving/Skill经济.md"
-    },
-    {
-      "basename": "SkillLifeCycle",
-      "path": "content/posts/self-evolving/SkillLifeCycle.md"
-    },
-    {
-      "basename": "为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭",
-      "path": "content/posts/health/为什么越想睡，大脑越清醒？失眠有时不是睡眠出了问题，而是清醒系统没有关闭.md"
-    },
-    {
-      "basename": "中国机器人产业集群深度洞察报告",
-      "path": "content/posts/产业洞察/中国机器人产业集群深度洞察报告.md"
-    },
-    {
-      "basename": "从WRC2026看机器人产业发展",
-      "path": "content/posts/产业洞察/从WRC2026看机器人产业发展.md"
-    },
-    {
-      "basename": "OPC-Claude-Code-Codex-best-workflow_v1.1",
-      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.pdf"
-    },
-    {
-      "basename": "OPC-Claude-Code-Codex-best-workflow_v1.1",
-      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow_v1.1.md"
-    },
-    {
-      "basename": "OPC-Claude-Code-Codex-best-workflow",
-      "path": "content/posts/06-OPC/OPC-Claude-Code-Codex-best-workflow.md"
-    },
-    {
-      "basename": "canva-4人团队撑起2.5亿用户AI客服",
-      "path": "content/posts/06-OPC/canva-4人团队撑起2.5亿用户AI客服.md"
-    },
-    {
-      "basename": "1.1.2.2-自治组织与人在回路外",
-      "path": "_archive/03-大模型/AutoOrg/1.1.2.2-自治组织与人在回路外.md"
-    },
-    {
-      "basename": "0.1.5.2.1-最近发展区_v4",
-      "path": "_archive/03-大模型/AI_Agent/0.1.5.2.1-最近发展区_v4.md"
-    },
-    {
-      "basename": "hermes-agent_v0.16.0_2026-06-05",
-      "path": "_archive/08-投资项目发现/hermes-agent_v0.16.0_2026-06-05.md"
-    },
-    {
-      "basename": "AstrBot_panorama_2026-06-07",
-      "path": "_archive/08-投资项目发现/AstrBot_panorama_2026-06-07.md"
-    },
-    {
-      "basename": "Untitled",
-      "path": "_archive/Untitled.md"
-    },
-    {
-      "basename": "AI LeaderBoard",
-      "path": "_archive/AI LeaderBoard.md"
-    },
-    {
-      "basename": "default",
-      "path": "archetypes/default.md"
-    },
-    {
-      "basename": "Tasks",
-      "path": "Bases/Tasks.base"
+      "basename": "Daily",
+      "path": "Bases/Daily.base"
     },
     {
       "basename": "People",
@@ -101,104 +169,36 @@
       "path": "Bases/Projects.base"
     },
     {
-      "basename": "CLAUDE",
-      "path": "CLAUDE.md"
-    },
-    {
-      "basename": "_CLAUDE",
-      "path": "_CLAUDE.md"
-    },
-    {
-      "basename": "log",
-      "path": "log.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_3_该给它多大的自由度",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_3_该给它多大的自由度.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_2_session-log-deep-dive",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_session-log-deep-dive.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_2_一个不会失忆的助手",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_2_一个不会失忆的助手.md"
-    },
-    {
-      "basename": "20260815-DeepSeek_Harness_1_能自己拆自己的机器",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_能自己拆自己的机器.md"
-    },
-    {
-      "basename": "20260711-AgentLoop",
-      "path": "content/posts/self-evolving/20260711-AgentLoop.md"
-    },
-    {
-      "basename": "20260710-harness",
-      "path": "content/posts/self-evolving/20260710-harness.md"
+      "basename": "自进化智能体写作连载",
+      "path": "Projects/自进化智能体写作连载.md"
     },
     {
       "basename": "开源 Agent 项目投资跟踪",
       "path": "Projects/开源 Agent 项目投资跟踪.md"
     },
     {
-      "basename": "自进化智能体写作连载",
-      "path": "Projects/自进化智能体写作连载.md"
+      "basename": "2026-11-01 - dsh-superagent-prototype",
+      "path": "Research/Web/2026-11-01 - dsh-superagent-prototype.md"
     },
     {
-      "basename": "Daily",
-      "path": "Bases/Daily.base"
+      "basename": "2026-11-01",
+      "path": "Logs/2026-11-01.md"
     },
     {
-      "basename": "index",
-      "path": "index.md"
+      "basename": "2026-08-30",
+      "path": "Logs/2026-08-30.md"
     },
     {
-      "basename": "harness-engineering-科普",
-      "path": "content/posts/self-evolving/harness-engineering-科普.md"
+      "basename": "README.zh",
+      "path": "README.zh.md"
     },
     {
-      "basename": "harness-engineering-survey",
-      "path": "content/posts/self-evolving/harness-engineering-survey.md"
+      "basename": "README",
+      "path": "README.md"
     },
     {
-      "basename": "20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive",
-      "path": "content/posts/self-evolving/20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive.md"
-    },
-    {
-      "basename": "20260712-Agent环境感知",
-      "path": "content/posts/self-evolving/20260712-Agent环境感知.md"
-    },
-    {
-      "basename": "4_harnessX",
-      "path": "content/posts/self-evolving/4_harnessX.md"
-    },
-    {
-      "basename": "3-MOSS",
-      "path": "content/posts/self-evolving/3-MOSS.md"
-    },
-    {
-      "basename": "2-SkillOpt",
-      "path": "content/posts/self-evolving/2-SkillOpt.md"
-    },
-    {
-      "basename": "1783813385924",
-      "path": "content/posts/self-evolving/image/20260711-AgentLoop/1783813385924.png"
-    },
-    {
-      "basename": "1785235291208",
-      "path": "content/posts/self-evolving/image/4_harnessX/1785235291208.png"
-    },
-    {
-      "basename": "1785235260356",
-      "path": "content/posts/self-evolving/image/4_harnessX/1785235260356.png"
-    },
-    {
-      "basename": "1.1-TaxoAdapt构建多维分类体系",
-      "path": "_archive/03-大模型/应用/1.1-TaxoAdapt构建多维分类体系.md"
-    },
-    {
-      "basename": "2018-11-06-Using_GPU_in_Deep_Learning",
-      "path": "_archive/A04-Deep-Learning/2018-11-06-Using_GPU_in_Deep_Learning.md"
+      "basename": "4.1.1-RSI 综述",
+      "path": "content/posts/self-evolving/4.1.1-RSI 综述.md"
     }
   ],
   "omittedPaths": [],

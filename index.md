@@ -15,15 +15,17 @@
 
 > 推送 `master` 会触发 GitHub Actions 部署。改动此目录前先确认。
 
-### `content/posts/self-evolving/` - 自进化智能体系列（当前主力写作项目，35 篇）
+### `content/posts/self-evolving/` - 自进化智能体系列（当前主力写作项目，38 篇）
 
-- [[1-SkillOS]] - SkillOS 让 AI 智能体突破一次性问题解决者角色实现持续自我进化 (date: 2026-06-22, draft: false)
+- [[dsh-superagent-深度调研]] - DeepSeek Super-agent 长文与原型的综述：架构、代码对照、实验重算、授权缺口 (date: 2026-11-01, draft: true)
+- [[dsh-superagent-科普]] - 科普版：把 Super-agent 拆成六个零件逐个讲，每个零件横向对比同类框架 (date: 2026-11-01, draft: true)
+- [[1.0.1-SkillOS]] - SkillOS 让 AI 智能体突破一次性问题解决者角色实现持续自我进化 (date: 2026-06-22, draft: false)
 - [[2-SkillOpt]] - 微软文本空间优化器 SkillOpt 为冻结智能体训练外挂大脑，52 项评测夺冠 (date: 2026-07-11, draft: false)
 - [[3-MOSS]] - MOSS 系统让智能体改写自身"基因"，突破文本层进化天花板 (date: 2026-06-22, draft: false)
 - [[4_harnessX]] - HarnessX 让 AI 智能体自我进化的运行时框架，平均性能提升 14.5%
 - [[20260710-harness]] - Lilian Weng 关于递归自我提升与 harness engineering 的综述 (date: 2026-07-12, draft: false)
 - [[20260711-AgentLoop]] - Agent Loop 生成-执行-观察核心循环的工程设计模式解析 (date: 2026-07-12, draft: false)
-- [[20260712-Agent环境感知]] - AI Agent 如何在运行时感知物理世界与信息系统拓扑 (date: 2026-07-09, draft: false)
+- [[5.0-20260712-Agent环境感知]] - AI Agent 如何在运行时感知物理世界与信息系统拓扑 (date: 2026-07-09, draft: false)
 - [[20260815-DeepSeek_Harness_1_能自己拆自己的机器]] - 从软件卸载残留问题类比讲解 DeepSeek Harness 插件内核设计
 - [[20260815-DeepSeek_Harness_1_cordis-kernel-deep-dive]] - 拆解 DeepSeek Harness 底下 Cordis 插件内核的技术深挖
 - [[20260815-DeepSeek_Harness_2_一个不会失忆的助手]] - DeepSeek Harness 为何把过程而非结果当作真相来记录
@@ -34,17 +36,17 @@
 - [[20260815-DeepSeek_Harness_4_loop-engineering-deep-dive]] - DeepSeek Harness 的上下文与循环工程，从 ReAct 讲起
 - [[agent-skill-quality-assessment-evolution]] - Agent Skill 质量评估技术演进：效能增益、测试充分性、安全信任三条主线
 - [[Anthropic如何设计构建与迭代优化Skill与meta-skill]] - Anthropic Agent Skills 的渐进式披露设计原则与三层加载结构
-- [[EnvHarness]] - EnvHarness 给静态训练环境装上可编程改造器，让 Agent 在自身弱点上迭代
+- [[5.0.3-EnvHarness]] - EnvHarness 给静态训练环境装上可编程改造器，让 Agent 在自身弱点上迭代
 - [[harness-engineering-survey]] - Harness Engineering 技术综述：模型外面那层壳如何成为一等优化对象
 - [[harness-engineering-科普]] - 科普 Harness Engineering，49 分学生两天靠换考场考到 91 分的案例
 - [[Hermes-agent演进路线]] - Hermes Agent 项目迭代演进深度解析 (date: 2026-06-22, draft: false)
-- [[llm-as-a-judge-technical-evolution]] - LLM-as-a-Judge 演进综述，从 BLEU/ROUGE 到位置/冗长/自我偏爱偏差
-- [[llm-as-a-verifier-technical-evolution]] - LLM-as-a-Verifier 演进综述，从判别式打分头到生成式验证
+- [[2.1-llm-as-a-judge-technical-evolution]] - LLM-as-a-Judge 演进综述，从 BLEU/ROUGE 到位置/冗长/自我偏爱偏差
+- [[2.2-llm-as-a-verifier-technical-evolution]] - LLM-as-a-Verifier 演进综述，从判别式打分头到生成式验证
 - [[Openclaw 演进路线]] - OpenClaw 迭代演进深度解析，一个周末 hack 引爆 AI Agent 基础设施 (date: 2026-06-22, draft: false)
 - [[proactive-memory-long-horizon-agents]] - 主动记忆 (prospective memory) 如何决定 Agent 何时主动开口 (date: 2026-07-09, draft: false)
 - [[SkillLifeCycle]] - Claude Skill 生命周期管理，技能市场 20 天暴涨 18.5 倍现象解析 (date: 2026-07-09, draft: false)
 - [[Skill经济]] - OpenClaw Skill 经济深度解析，184 家创业公司的产品逻辑与商业策略 (date: 2026-06-22, draft: false)
-- [[从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由]] - HarnessEval-W 代理化评测流水线，为世界模型评测给出可追溯理由
+- [[2.3-从“打分器”到“审计员”：HarnessEval-W 试图让世界模型评测给出可追溯的理由]] - HarnessEval-W 代理化评测流水线，为世界模型评测给出可追溯理由
 - [[进化驱动力构建]] - AI Agent 系统进化信号提取与进化梯度构建，聚焦信度分配难题 (date: 2026-07-09, draft: false)
 - [[企业私有Skill管理中心产品调研报告]] - 企业私有 Skill 管理中心市场全景与六类产品对比 (date: 2026-06-19, draft: true)
 - [[为企业打造私有的Skill管理中心（完整修订版）]] - 基于 SkillOps 理念的企业级私有 Skill 管理中心全生命周期方案 (date: 2026-06-19, draft: true)
@@ -71,9 +73,7 @@
 
 ---
 
-## _archive/03-大模型/ - 大模型研究（145 篇，全库最活跃）
-
-### `_archive/03-大模型/AI_Agent/` - 智能体研究（92 篇，核心区）
+### `content/posts/AI_Agent/` - 智能体研究（91 篇，核心区）
 
 **自我进化与经验学习**
 - [[0_Self-Adapting Language Models]] - MIT SEAL 框架，让 LLM 像学生自学一样生成笔记并自我更新参数
@@ -177,8 +177,14 @@
 - [[Humanoid Agent]] - Humanoid Agent 项目链接笔记
 - [[AutoGen]] - 仅有 frontmatter，无正文内容
 - [[1.agent项目]] - 仅有 frontmatter，无正文内容
-- [[_archive/03-大模型/AI_Agent/test|test]] - 测试笔记，OpenAI Gym 与环境模拟器大纲草稿（重名，需路径限定）
-- [[_archive/03-大模型/AI_Agent/未来的AI Agent|未来的AI Agent]] - 斯坦福报告审计 AI 代理对美国劳动力自动化与增强潜力（重名）
+- [[content/posts/AI_Agent/test|test]] - 测试笔记，OpenAI Gym 与环境模拟器大纲草稿（重名，需路径限定）
+- [[content/posts/AI_Agent/未来的AI Agent|未来的AI Agent]] - 斯坦福报告审计 AI 代理对美国劳动力自动化与增强潜力（重名）
+
+## _archive/03-大模型/ - 大模型研究（145 篇，全库最活跃）
+
+### `_archive/03-大模型/Agent工程/` - Agent 编码工程实践（1 篇）
+
+- [[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|Agent 编码质量工程 - poteto 金字塔]] - Lauren Tan（@poteto, SpaceXSI）《All Code Is Slop (Except Mine)》演讲方法论：agent 写代码快过人读代码时，把判断从人脑搬到机器可强制执行的层级（倒金字塔：codebase > static analysis > verification > prose > human review）；含 183 个 timer 扩散案例、纠正台账实践路线，以及 design-principles / project-goals / empirical-research 三个元 skill 的机制分析
 
 ### `_archive/03-大模型/AutoOrg/` - 自治组织 / Vibe Coding（12 篇）
 
@@ -286,7 +292,7 @@
 - [[_archive/AI开放创新平台/PAI|PAI]] - 阿里 PAI-DLC 云原生深度学习训练平台架构概览
 - [[_archive/AI开放创新平台/Untitled|Untitled（AI开放创新平台）]] - 模型管理、复用与存储取舍的截图草稿
 
-### `_archive/AI开放创新平台/AI分布式训练/` - 分布式训练主线（18 篇）
+### `_archive/AI开放创新平台/AI分布式训练/` - 分布式训练主线（17 篇）
 
 - [[AI分布式训练方案]] - 分布式训练测试、同步/异步模式与评测计划的会议纪要
 - [[分布式训练-汇报]] - 面向大模型的分布式训练平台建设简报
@@ -360,7 +366,7 @@
 - [[资源计费]] - BML 在线服务部署的公有云计费开通与充值指南
 - [[预置模型调参]] - 无可读内容
 
-### `_archive/AI开放创新平台/` 其他专题（15 篇）
+### `_archive/AI开放创新平台/` 其他专题（20 篇）
 
 - [[AI可解释性]] - ML/MLOps 可解释性提纲，引用 DataRobot Explainable AI
 - [[NLP平台]] - Cohere 公司简介，由 Transformer 论文合著者 Aidan Gomez 创立
@@ -693,7 +699,7 @@
 - [[如何挖掘数据要素的潜在价值]] - 数据作为新型生产要素的特点与价值释放路径
 - [[汽车工业发展史]] - 1956 年中国第一辆解放牌汽车下线，开启汽车工业历史
 
-### `_archive/B03-商业化/` - 商业化与内容变现（14 篇）
+### `_archive/B03-商业化/` - 商业化与内容变现（13 篇）
 
 - [[AI生产力工具课程大纲]] - AI 生产力工具课程认知篇与实战篇大纲（`01-AI生产力工具课程打造/`）
 - [[如何打造AI生产力工具课程]] - 课程内容形式、目标受众及付费价值的思考（同上目录）
@@ -792,7 +798,7 @@
 - [[001-梵高-03-红色葡萄园]] - 梵高《红色葡萄园》生命脉搏与色彩交织解读
 - [[002-惠斯勒-01-母亲的肖像]] - 惠斯勒《母亲的肖像》静谧与永恒主题解读
 
-### `_archive/` 其他小类（11 篇）
+### `_archive/` 其他小类（12 篇）
 
 - [[1-Palantir的Ontology究竟是什么]] - Palantir 本体论作为组织动态数字孪生的核心元素解析（`05-本体论/`）
 - [[2-本体论-1]] - 本体论驱动的 AI 战略与 Agent 落地，企业数字化转型范式革命（`05-本体论/`）
