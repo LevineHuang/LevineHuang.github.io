@@ -25,8 +25,10 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -487,6 +489,103 @@ def check_claude_last_updated(findings):
             only_with_others=True))
 
 
+def check_build_health(findings):
+    """跑一次真实构建，并核对最近一次 Pages 部署结论。
+
+    加这项的缘由很具体：2026-07-12 至 2026-12-30，Pages 部署连续四次 failure，
+    整站构建被 content/ 下一个 .html 文件卡死，**五个月没人发现** -
+    因为没有任何机制去核对它。这和 CLAUDE.md 里那三处过时四个月的数字是同一个病。
+
+    与其余检查的分工：那些管"文档说的话对不对"，这项管"东西还能不能构建、
+    有没有真的发布出去"。构建坏了脚本不会也不该自己修（可能是内容、配置或主题），
+    所以一律归 ask。
+    """
+    if not os.path.isfile(os.path.join(ROOT, "hugo.toml")):
+        return
+
+    hugo = shutil.which("hugo")
+    if not hugo:
+        findings.append(dict(
+            cls=LOG, check="build-hugo-missing", file="(build)", line=0,
+            what="本机没有 hugo，无法验证构建", claimed="", actual="hugo not on PATH",
+            note="CI 仍会构建。要本地验证：brew install hugo。"))
+    else:
+        # 构建到临时目录，绝不碰仓库的 public/
+        tmp = tempfile.mkdtemp(prefix="vault_drift_hugo_")
+        try:
+            r = subprocess.run([hugo, "--destination", tmp],
+                               cwd=ROOT, capture_output=True, text=True, timeout=300)
+            if r.returncode != 0:
+                errs = [l for l in (r.stdout + r.stderr).split("\n")
+                        if l.startswith("ERROR") or "access denied" in l]
+                findings.append(dict(
+                    cls=ASK, check="build-fails", file="(build)", line=0,
+                    what="**Hugo 构建失败 - 整站不会部署**",
+                    claimed="应能构建", actual="退出码 %d" % r.returncode,
+                    sample=errs[:3],
+                    note="构建坏了 content/posts/ 就发布不出去，而且 CI 会一直红。"
+                         "成因可能在内容、hugo.toml 或主题，脚本不猜也不自己改。"))
+            else:
+                m = re.search(r"Pages\s*\|\s*(\d+)", r.stdout)
+                if m and int(m.group(1)) == 0:
+                    findings.append(dict(
+                        cls=ASK, check="build-empty", file="(build)", line=0,
+                        what="构建成功但产出 0 页",
+                        claimed="应有产出", actual="Pages 0",
+                        note="常见原因是 themes/ 这个 submodule 没检出 - "
+                             "git worktree 里测构建就会这样（2026-12-30 踩过）。"))
+        except subprocess.TimeoutExpired:
+            findings.append(dict(
+                cls=LOG, check="build-timeout", file="(build)", line=0,
+                what="构建超时（>300s）", claimed="", actual="timeout", note=""))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    # --- 最近一次 Pages 部署的结论（需要 gh 且联网；拿不到就降级为 log）
+    gh = shutil.which("gh")
+    if not gh:
+        return
+    try:
+        r = subprocess.run(
+            [gh, "run", "list", "--limit", "1", "--json",
+             "conclusion,status,headSha,createdAt"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30)
+        if r.returncode != 0 or not r.stdout.strip():
+            return
+        runs = json.loads(r.stdout)
+    except Exception:
+        return
+    if not runs:
+        return
+
+    run = runs[0]
+    concl = run.get("conclusion") or run.get("status") or "unknown"
+    sha = (run.get("headSha") or "")[:7]
+    when = (run.get("createdAt") or "")[:10]
+
+    if concl == "failure":
+        findings.append(dict(
+            cls=ASK, check="deploy-failing", file="(deploy)", line=0,
+            what="**最近一次 Pages 部署失败 - 线上站点可能是旧的**",
+            claimed="应为 success", actual="%s @ %s (%s)" % (concl, sha, when),
+            note="跑 `gh run view --log-failed` 看原因。部署一直红就等于没在发布，"
+                 "而这件事本身不会有人通知你。"))
+
+    # 本地有未推送的提交时，提醒线上还不是当前状态
+    try:
+        r = subprocess.run(["git", "rev-list", "--count", "@{u}..HEAD"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=15)
+        ahead = int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else 0
+    except Exception:
+        ahead = 0
+    if ahead:
+        findings.append(dict(
+            cls=LOG, check="deploy-behind-local", file="(deploy)", line=0,
+            what="本地有未推送的提交，线上不是当前状态",
+            claimed="", actual="领先远端 %d 个提交；远端最近一次部署 %s @ %s" % (ahead, concl, sha),
+            note="本库硬约束是绝不 git push，推送由库主自己决定。"))
+
+
 def check_uncommitted(findings):
     try:
         out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
@@ -519,6 +618,7 @@ def collect():
     check_root_claude(findings)
     check_claude_last_updated(findings)
     check_uncommitted(findings)
+    check_build_health(findings)
     return findings
 
 

@@ -63,8 +63,8 @@ python3 scripts/vault_drift.py --apply    # 修 autoupdate 项，然后自验证
 | 类别 | 覆盖的检查 | 为什么是这一类 |
 |---|---|---|
 | autoupdate | `index-heading-count`（标题的"N 篇" vs 本段实际收录条数）、`claude-table-count`（目录表篇数，递归计）、`claude-scale`（规模行）、`dup-basename-count`、`claude-last-updated` | 纯记账，有唯一正确答案，改错了也只是数字 |
-| ask | `index-heading-path`（标题指向的目录不存在）、`index-heading-link-mismatch`（标题路径与段内 wikilink 前缀不一致）、`claude-table-breakdown-path`（内联明细里的子目录已不存在）、`publish-draft-missing`、`publish-draft-false` | 涉及"笔记该在哪"或"要不要公开"，错了不可逆 |
-| log | `index-coverage`（目录里有笔记没被收录）、`claude-table-breakdown-sum`、`bulk-uncommitted`、`*-ambiguous` | 补条目要写一句话描述、重写散文明细、判断未提交状态的成因 - 脚本编不出来 |
+| ask | `index-heading-path`（标题指向的目录不存在）、`index-heading-link-mismatch`（标题路径与段内 wikilink 前缀不一致）、`claude-table-breakdown-path`（内联明细里的子目录已不存在）、`publish-draft-missing`、`publish-draft-false`、**`build-fails`**（Hugo 构建失败）、**`build-empty`**（构建成功但 0 页）、**`deploy-failing`**（最近一次 Pages 部署失败） | 涉及"笔记该在哪"或"要不要公开"，错了不可逆 |
+| log | `index-coverage`（目录里有笔记没被收录）、`claude-table-breakdown-sum`、`bulk-uncommitted`、`deploy-behind-local`（本地有未推送提交）、`build-hugo-missing`、`*-ambiguous` | 补条目要写一句话描述、重写散文明细、判断未提交状态的成因 - 脚本编不出来 |
 
 **发布意图永远是 ask。** 脚本绝不自动补 `draft:` 字段：补 `true` 会悄悄改变发布意图，补 `false` 本身就是一次发布行为。
 
@@ -74,7 +74,8 @@ python3 scripts/vault_drift.py --apply    # 修 autoupdate 项，然后自验证
 2. **`_archive/B03-商业化/AIGC-文章.md` 是名字带 `.md` 的目录**，内含 9 篇真文件。统计一律 `is_file()` 过滤 / `find -type f`。
 3. **脚本只拥有目录表的数字那一列**，不改同一行的内联明细。数字改了而明细没改会让整行自相矛盾，这种情况由 `claude-table-breakdown-*` 报出来，人工重写。
 4. **`Logs/` 与 `Daily/` 的 `YYYY-MM-DD.md` 按约定本来就同名**，已从重名 basename 统计中排除，否则每写一天日记数字就跳一次。
-5. **`.ipynb_checkpoints/` 等点目录是工具残留不是笔记**，脚本排除，所以它的篇数会比朴素的 `find` 少。以脚本为准。
+5. **在 `git worktree` 里测构建会得到假结果。** `themes/PaperMod` 是 submodule，新建 worktree 不会检出它，主题缺失导致几乎不渲染（2026-12-30 曾因此误报 35 页，真实 176 页）。`build-empty` 这项检查就是为这个坑设的。
+6. **`.ipynb_checkpoints/` 等点目录是工具残留不是笔记**，脚本排除，所以它的篇数会比朴素的 `find` 少。以脚本为准。
 
 **用脚本结论前先抽样核对。** 上面第 1、3、4 条都是在 `--apply` 之前抽查发现的；第 1 条若直接应用就会改坏 `index.md`。新增检查项后同样要抽样。
 
