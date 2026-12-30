@@ -3,7 +3,7 @@
 本仓库同时是 **Obsidian vault** 和**会自动部署的 Hugo 站点**。
 
 - 完整操作手册：`_CLAUDE.md`（AI-first 规则、目录地图、命名与 frontmatter 约定、传播规则）
-- 导航目录：`index.md`（612 篇笔记的分组清单，**先读它**，比全库搜索更快更省）
+- 导航目录：`index.md`（613 篇笔记的分组清单，**先读它**，比全库搜索更快更省）
 - 操作日志：`log.md` -> `Logs/YYYY-MM-DD.md`（每次修改本库都要追加一条）
 
 ## 硬约束（每个会话都适用）
@@ -13,7 +13,7 @@
 - 绝不把 `draft: true` 改为 `false`，那是一次发布行为。
 - 绝不 `git push`，推送 `master` 会部署线上站点。
 - `_archive/**` 不会被 Hugo 构建，新知识笔记默认写这里。
-- **`content/posts/` 当前 draft 状态：`draft: true` 71 篇 / `draft: false` 105 篇 / 缺字段 0 篇。**Hugo 默认 `draft=false`，**缺字段即会发布**，新增文章必须显式标注。那 105 篇 `draft: false` 一旦推送 `master` 即公开 - 提交前逐篇确认发布意图。
+- **`content/posts/` 当前 draft 状态：`draft: true` 160 篇 / `draft: false` 16 篇 / 缺字段 0 篇。**Hugo 默认 `draft=false`，**缺字段即会发布**，新增文章必须显式标注。那 105 篇 `draft: false` 一旦推送 `master` 即公开 - 提交前逐篇确认发布意图。
 
 **扫描与搜索**
 - 排除 `.agents/`（609 个 md，是 skill 定义不是笔记）、`_posts的副本/`（130 个 md，Jekyll 备份）、`public/`、`themes/`、`resources/`，否则会淹没结果集。
