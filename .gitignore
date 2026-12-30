@@ -19,3 +19,7 @@ npm-debug.log
 # Python 缓存（scripts/ 下的工具脚本）
 __pycache__/
 *.pyc
+
+# 本地密钥，严禁提交（2026-12-31）
+.env
+.env.*

@@ -37,5 +37,6 @@ ai-first: true
 
 ## 近期日志
 
+- [[Logs/2026-12-31]] - 配置 pstack per-role 模型；`env-local.md` 改名 `.env` 并加入 .gitignore
 - [[Logs/2026-08-30]] - 补齐 draft 字段；创建 `Projects/` 与自进化智能体写作连载项目笔记
 - [[Logs/2026-08-29]] - vault 初始化
