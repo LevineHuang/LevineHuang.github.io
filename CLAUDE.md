@@ -13,6 +13,7 @@
 - 绝不把 `draft: true` 改为 `false`，那是一次发布行为。
 - 绝不 `git push`，推送 `master` 会部署线上站点。
 - `_archive/**` 不会被 Hugo 构建，新知识笔记默认写这里。
+- **`draft: true` 只挡文章，不挡附件。** Hugo 的 `draft` 控制页面渲染；`content/` 下的非页面文件（图片、PDF、pptx 等）一律按静态资源原样拷贝，与 draft 无关，可按 URL 直接取得。现状：全站 214 个此类文件已公开，其中 `posts/AI_Agent/` 151 个（该目录 89 篇文章页因 draft 全部隐藏，附件却在）。**往 `content/` 搬带附件的笔记 = 一次附件发布，`draft` 救不了。**2026-12-30 经库主确认接受这一暴露面（无链接指向、仓库本就公开），不作改动。
 - **`content/posts/` 当前 draft 状态：`draft: true` 160 篇 / `draft: false` 16 篇 / 缺字段 0 篇。**Hugo 默认 `draft=false`，**缺字段即会发布**，新增文章必须显式标注。那 105 篇 `draft: false` 一旦推送 `master` 即公开 - 提交前逐篇确认发布意图。
 
 **扫描与搜索**
