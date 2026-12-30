@@ -2,7 +2,7 @@
 title: "未来工作“导航图”出炉：斯坦福重磅报告揭示AI时代的人机协作新大陆"
 date: 2026-06-22
 author: "黄绿君"
-draft: false
+draft: true
 tags: [AI-Agent, agent-tools]
 ---
 

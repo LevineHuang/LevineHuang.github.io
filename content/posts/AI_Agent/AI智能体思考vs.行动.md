@@ -2,7 +2,7 @@
 title: "思考 vs. 行动：AI Agent深度思考不如躬身实践？"
 date: 2026-06-22
 author: "黄绿君"
-draft: false
+draft: true
 tags: [AI-Agent, agent-survey]
 ---
 

@@ -2,7 +2,7 @@
 title: "关于“DeepRare”研究——下一代AI医疗诊断引擎的商业化潜力分析"
 date: 2026-06-22
 author: "黄绿君"
-draft: false
+draft: true
 tags: [AI-Agent, case-study]
 ---
 
