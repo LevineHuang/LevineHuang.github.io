@@ -352,7 +352,7 @@ Claude Code 没有 Cursor Automations、Bugbot、Cursor 云端 agent 和内置 P
 
 ## 待核实 / 开放问题
 
-- **[[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|金字塔那篇]] 第 9 节写的"60+ skills，含 23 条 `principle-*`"需要更正为 24 条**（2026-12-30 实测：`skills/` 下 60 个目录 = 24 个 `principle-*` + 36 个其他）。**本篇未代为修改** - 按本库规则，依据外部信源改写既有笔记须先询问库主。
+- ~~[[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|金字塔那篇]] 第 9 节的 `principle-*` 条数~~ - **已于 2026-12-30 经库主同意改正为 24 条**（实测 `skills/` 下 60 个目录 = 24 个 `principle-*` + 36 个其他）。
 - pstack 的效果本库未实测，所有质量收益均为作者主张（`confidence: stated`）。
 - `cursor-team-kit` 插件（含 `/deslop`、`control-cli`、`control-ui`）未读，`confidence: TBD`。
 - `automations/benny/` 自动化包未细读，只知其用途与 Cursor 专属限制。

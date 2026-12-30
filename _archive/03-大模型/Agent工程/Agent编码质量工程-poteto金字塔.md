@@ -235,7 +235,7 @@ Grok Bot 的实际形态：**切一个版本就自动开一个新 Cursor project
 - `/project-goals` - 如何衡量整体项目及其子系统的成功
 - `/empirical-research` - 拿新需求和想法对照你的原则与 skill 做研究，并经实证检验
 
-**重要事实（核实于 2026-12-30）：她本人没有发布这三个 skill 的源文件。** 其公开 skill 集 pstack（https://github.com/cursor/plugins/tree/main/pstack ，60+ skills，含 23 条 `principle-*`）中不含这三个。GitHub 上可搜到的十余个同名仓库全部创建于推文当天、0-2 星，是第三方按 skill-creator 规范的复刻。下述机制分析基于其中内容最完整的一套（https://github.com/reksmeysrey/pstack-shrink ，MIT，纯 Markdown 无脚本），`confidence: medium`（复刻版本，非作者原作）。
+**重要事实（核实于 2026-12-30）：她本人没有发布这三个 skill 的源文件。** 其公开 skill 集 pstack（https://github.com/cursor/plugins/tree/main/pstack ，60 个 skill 目录，含 24 条 `principle-*`）中不含这三个。GitHub 上可搜到的十余个同名仓库全部创建于推文当天、0-2 星，是第三方按 skill-creator 规范的复刻。下述机制分析基于其中内容最完整的一套（https://github.com/reksmeysrey/pstack-shrink ，MIT，纯 Markdown 无脚本），`confidence: medium`（复刻版本，非作者原作）。
 
 ### 9.1 三者构成闭环
 
@@ -297,6 +297,7 @@ Grok Bot 的实际形态：**切一个版本就自动开一个新 Cursor project
 
 ## 相关笔记
 
+- [[_archive/03-大模型/Agent工程/pstack-插件拆解|pstack 插件拆解]] - **直接配套**，本篇所引 pstack 插件的结构拆解（22 playbook / 35 情境 skill / 24 原则逐条中译）；其第 9 节论证 pstack 为本篇第 4 层 prose 的最完整公开实例
 - [[content/posts/self-evolving/harness-engineering-survey|harness-engineering-survey]] - harness engineering 的系统性综述，本篇是其工程实践侧的补充
 - [[content/posts/self-evolving/确定性卸载-科普长文|确定性卸载]] - 把可确定化的判断移出概率系统，与金字塔第 1-2 层同构
 - [[content/posts/self-evolving/2.2-llm-as-a-verifier-technical-evolution|llm-as-a-verifier 技术演进]] - 验证侧的模型能力线
