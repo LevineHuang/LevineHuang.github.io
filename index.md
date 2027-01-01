@@ -182,10 +182,11 @@
 
 ## _archive/03-大模型/ - 大模型研究（145 篇，全库最活跃）
 
-### `_archive/03-大模型/Agent工程/` - Agent 编码工程实践（2 篇）
+### `_archive/03-大模型/Agent工程/` - Agent 编码工程实践（3 篇）
 
 - [[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|Agent 编码质量工程 - poteto 金字塔]] - Lauren Tan（@poteto, SpaceXSI）《All Code Is Slop (Except Mine)》演讲方法论：agent 写代码快过人读代码时，把判断从人脑搬到机器可强制执行的层级（倒金字塔：codebase > static analysis > verification > prose > human review）；含 183 个 timer 扩散案例、纠正台账实践路线，以及 design-principles / project-goals / empirical-research 三个元 skill 的机制分析
 - [[_archive/03-大模型/Agent工程/pstack-插件拆解|pstack 插件拆解]] - 同一作者开源的 Cursor 官方插件 pstack（v0.15.51，MIT）的完整结构拆解：1 个入口 `/poteto-mode` + 22 个 playbook + 35 个情境 skill + 24 条工程原则 + 2 个 subagent，含四层架构、`worker.md` 规则传染协议、默认模型路由、三张逐条中译全表、Cursor 与 Claude Code 两边的安装用法；第 9 节论证它是 poteto 金字塔第 4 层 prose 的最完整公开实例
+- [[_archive/03-大模型/Agent工程/pstack-个人项目落地手册|pstack 个人项目落地手册]] - 三篇里的落地篇：装哪些/跳过哪些（含 skill 间依赖）、走 `backnotprop/pstack` mirror 而非 Cursor marketplace 的理由（四个未进上游的社区修复，含 Claude Code 模型名修复）、三周上手路径与五要素 prompt 范式、Claude Code 下的实际落差（cross-judge 近乎失效，本库已实测）、`/reflect`+`/correct`+`/no-prose`+`/automate-me` 四级修复顺序的沉淀闭环与其在本 vault 的对应物、四个成本旋钮
 
 ### `_archive/03-大模型/AutoOrg/` - 自治组织 / Vibe Coding（12 篇）
 

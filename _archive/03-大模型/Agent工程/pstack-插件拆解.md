@@ -362,6 +362,7 @@ Claude Code 没有 Cursor Automations、Bugbot、Cursor 云端 agent 和内置 P
 ## 相关笔记
 
 - [[_archive/03-大模型/Agent工程/Agent编码质量工程-poteto金字塔|Agent 编码质量工程 - poteto 金字塔]] - **直接配套**，同一作者的方法论演讲；那篇是"为什么"，本篇是"长什么样、怎么用"
+- [[_archive/03-大模型/Agent工程/pstack-个人项目落地手册|pstack 个人项目落地手册]] - **直接后续**，回答本篇第 8 节与「待核实」里的两个悬置问题（Claude Code 实际可用度、`/correct` 台账在本库的对应物）；含三周上手路径与成本旋钮
 - [[content/posts/self-evolving/harness-engineering-survey|harness-engineering-survey]] - harness engineering 系统性综述，pstack 是一个可运行的 harness 实例
 - [[content/posts/self-evolving/确定性卸载-科普长文|确定性卸载]] - 把可确定化的判断移出概率系统，与本篇第 9 节同构
 - [[content/posts/self-evolving/2.2-llm-as-a-verifier-technical-evolution|llm-as-a-verifier 技术演进]] - 验证侧模型能力线；`/blast-radius` 的五级证据梯度可补其"分级"维度

@@ -88,8 +88,8 @@ python3 scripts/vault_drift.py --apply    # 修 autoupdate 项，然后自验证
 - **库主：** LevineHuang（git 用户名 `LevineHuang`，ljhuang2008@gmail.com）
 - **主要用途：** 双重身份的仓库  -  一个**已发布的 Hugo 博客**（`content/`）架在一个**个人 AI/ML 研究档案库**（`_archive/`，约 564 篇，最早可追溯到 2017 年）之上
 - **Vault 根目录 == Hugo 站点根目录 == git 仓库根目录。** 这是本文件里最重要的一条事实，详见第 1 节。
-- **规模：** 约 655 篇笔记（`_archive/` 475 + `content/posts/` 176 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2026-12-31 由 `scripts/vault_drift.py` 重算；不含根目录说明文件）
-- **最后更新：** 2026-12-31
+- **规模：** 约 656 篇笔记（`_archive/` 476 + `content/posts/` 176 + `Projects/` 2 + `Daily/` 1 + `Ideas/` 1，2027-01-01 由 `scripts/vault_drift.py` 重算；不含根目录说明文件）
+- **最后更新：** 2027-01-01
 ---
 
 ## 第 1 节 - 这个 Vault 同时是一个网站（写任何东西之前必读）
@@ -119,7 +119,7 @@ Vault 根目录是一个会自动部署的 Hugo 站点。把笔记写错目录�
 
 | 目录 | 篇数 | 用途 |
 |---|---|---|
-| `_archive/03-大模型/` | 56 | LLM 研究：`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`(2)、`Prompt优化/`(1)、`应用/`(1)、`Agent工程/`(1)、根目录(2)。（原 `AI_Agent/` 91 篇已移至 `content/posts/AI_Agent/`，2026-12-30 核实）**全库最活跃区**，2026-08-30 已系统性补标签+建关联（见下方"标签体系"） |
+| `_archive/03-大模型/` | 57 | LLM 研究：`AutoOrg/`(12)、`LLM_reasoning/`(8)、`大模型原理本质/`(28)、`benchmarks/`(2)、`Prompt优化/`(1)、`应用/`(1)、`Agent工程/`(1)、根目录(2)。（原 `AI_Agent/` 91 篇已移至 `content/posts/AI_Agent/`，2026-12-30 核实）**全库最活跃区**，2026-08-30 已系统性补标签+建关联（见下方"标签体系"） |
 | `_archive/AI开放创新平台/` | 98 | AI 平台建设与竞品调研（分布式训练、MLOps、模型服务）。**2026-08-30 从 126 篇去重到 98 篇**：`AI分布式训练/` 竞品调研 root/v1/v2 三处重复的 16 组（44 个文件）已按"保留最新版"清理，删了 28 个旧版本，`分布式训练竞品调研/`（v1）目录已清空 |
 | `_archive/A04-Deep-Learning/` | 54 | 深度学习基础 |
 | `_archive/09-科技少年报/` | 29 | 少儿科普写作，与 `03-大模型/` 的研究笔记一一对应 |
